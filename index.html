@@ -148,7 +148,7 @@ html[data-pressure="3"] body:after{box-shadow:inset 0 0 12vmin #a40f0fb3;animati
 .online .wheel{max-height:calc(100% - 108px)!important}.online .hunt .wheel{max-height:calc(100% - 150px)!important}
 #modal input[type=text],#roomInput,#wsBase{border:1px solid #916534;background:#322217;color:#fff0ce;padding:10px;border-radius:6px;width:60%;font:inherit}
 #modal details{margin-top:16px}#wsBase{width:100%;margin-top:8px}#netError{color:#921d11}
-#modal .connect{width:100%;margin-top:12px;background:#204955;color:#fff1d5}
+
 @media(max-width:720px){#onlineBar{gap:5px;font-size:11px}#onlineBar button{padding:4px 6px}}
 dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;padding:0;border-radius:14px;overflow:hidden;border:2px solid #8a6533;background:linear-gradient(#f3e5c5,#e1c896);box-shadow:0 24px 60px #000a,inset 0 0 0 1px #fff4d699;color:#2c2218}
 .lobby-modal[open]{display:flex;flex-direction:column}
@@ -221,18 +221,18 @@ dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;paddin
  .seat-top{font-size:11px}
  .seat-middle{flex-direction:column;text-align:center}
 }
-#crew .portrait,.seat-middle .portrait,.role-pick .portrait,.role-line .portrait,.result-face .portrait{
+#crew .portrait,.seat-middle .portrait,.role-pick .portrait,.result-face .portrait{
  position:relative;display:inline-block;vertical-align:middle;flex:none;width:56px;height:64px;border:2px solid #c9913f;border-radius:10px;overflow:hidden;background:#dec9a0;box-shadow:0 2px 4px #25160742}
 .portrait img,.portrait svg,.portrait:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .portrait:after{content:"";box-shadow:inset 0 0 8px #2b1e1459;border-radius:8px;pointer-events:none}
 #crew .captain .portrait{width:64px;height:74px}
-.role-pick .portrait,.role-line .portrait{width:46px;height:52px;float:none;margin:0}
+.role-pick .portrait{width:46px;height:52px;float:none;margin:0}
 .role-pick.selected .portrait{border-color:#ffe19a;box-shadow:0 0 9px #ffbf5266}
 .role-pick.taken:after{z-index:2}
-.role-line,.result-face{display:flex;gap:10px;align-items:center;margin:6px 0}
-.role-line select{min-width:0;flex:1}
+.result-face{display:flex;gap:10px;align-items:center;margin:6px 0}
+
 .result-face .portrait{float:none;margin:0}
-.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:#1f1610;border-radius:10px;margin:14px 0;gap:3px}
+.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;background:#1f1610;border-radius:10px;margin:14px 0;gap:3px}
 .channels button{border:1px solid transparent;background:none;padding:9px 2px;font-size:13px;font-weight:bold}
 .channels button[aria-pressed=true]{border-color:#f3c46d;background:linear-gradient(#f5d38d,#c48736);color:#281a0b}
 .channels span{display:block;font-weight:400;font-size:11px;margin-top:4px}
@@ -265,6 +265,66 @@ dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;paddin
 }
 @media(max-width:370px){.channels button{font-size:11px}#crew .info .row small{display:none}}
 
+dialog.setup-modal{width:min(560px,94vw);max-width:100vw;max-height:96dvh;padding:0;overflow:hidden;border-radius:14px;border:2px solid #8A6533;background:linear-gradient(#F3E5C5,#E1C896);box-shadow:0 24px 60px #000a;color:#2C2218}
+.setup-modal[open],.setup-body,.setup-role-card{display:flex;flex-direction:column}
+.setup-head,.setup-head strong,.setup-actions,.seat-selector,.setup-card-title{display:flex;align-items:center}
+.setup-head{justify-content:space-between;padding:14px 18px;background:linear-gradient(#3A2A1E,#261A12);border-bottom:2px solid #8A6533}
+.setup-head strong{font:bold 18px var(--font-display);color:#F7D488;letter-spacing:.1em;gap:10px}
+.setup-head button{width:34px;height:34px;background:#4a3422;border:1px solid #b58742;border-radius:50%;font-size:22px;padding:0}
+.setup-body{padding:16px 20px 18px;gap:14px;overflow:auto;overscroll-behavior:contain}
+.mode-cards,.online-entries,.setup-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.setup-roles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mode-card,.setup-role-card,.online-entries button{padding:12px 14px;border-radius:9px;background:#faf1dc;border:1.5px solid #c5a875;text-align:left;color:#2c2218;transition:border-color .15s,transform .15s,box-shadow .15s}
+.setup-card-title{justify-content:space-between;font:bold 16px var(--font-display);gap:3px}
+.setup-card-title em{font:700 11px var(--font-ui);padding:2px 7px;border-radius:20px;background:#ead3a7;color:#715023}
+.setup-body small{display:block;font-size:12px;color:#66523c;margin-top:4px}
+.mode-card.selected{border:2px solid #f3c46d;background:linear-gradient(#3a2a1e,#261a12);color:#f6ecd8;box-shadow:0 4px 12px #2b1e1438}
+.mode-card.selected small{color:#d8c39c}
+.mode-card.selected em{background:#8a6533;color:#fff0c4}
+.setup-body button:hover:enabled{filter:brightness(1.04);transform:translateY(-1px)}
+.setup-body button:focus-visible{outline:2px solid #2f6b82;outline-offset:1px}
+.setup-body .lobby-title{gap:8px;margin-bottom:9px}
+.setup-body .lobby-title span{font-size:11px}
+.seat-selector{justify-content:center;gap:6px;font-size:12px;color:#66523c;margin-bottom:10px}
+.seat-selector button{padding:4px 10px;border-radius:18px;font-size:12px;background:#f7eacb;border:1px solid #b89662;color:#65472c}
+.seat-selector button[aria-pressed=true],.seat-marker{background:#f3c46d;color:#39210a;font-weight:bold;border-color:#a97832}
+.seat-selector button:last-child[aria-pressed=true],.seat-marker.second{background:#2f6b82;color:white;border-color:#204658}
+.setup-role-card{position:relative;text-align:center;align-items:center;padding:10px 6px 8px;gap:4px}
+.setup-role-card .portrait{position:relative;display:block;float:none;overflow:hidden;width:52px;height:58px;margin:0;border-radius:8px;border:1.5px solid #b89662}
+.setup-role-card strong{font:700 14px var(--font-display)}
+.setup-role-card small{margin:0;font-size:11px}
+.setup-role-card.selected{border:2px solid #d19636;background:linear-gradient(#fff9ea,#f8e1b1);box-shadow:0 2px 6px #76461730,inset 0 0 0 1px #ffd884}
+.setup-role-card.second{border-color:#2f6b82;background:linear-gradient(#f8f7ee,#d6e6df);box-shadow:0 2px 6px #23465630,inset 0 0 0 1px #97c3d1}
+.seat-marker,.setup-medal{position:absolute;top:5px;right:5px;min-width:20px;line-height:20px;padding:0 4px;border-radius:10px;font-size:11px;box-shadow:0 1px 3px #41250855}
+.setup-medal{left:5px;right:auto;border-radius:50%;background:radial-gradient(#945420,#683718);color:#ffdb80;box-shadow:0 0 0 1px #d89c43,inset 0 0 0 2px #fec867}
+.setup-note,.event-choice{text-align:center;font-size:12px;color:#66523c}
+.event-choice{display:block;margin-top:10px;cursor:pointer}
+.event-choice input{vertical-align:middle;accent-color:#8a5326}
+.setup-actions{gap:12px;justify-content:center;margin-top:9px;padding-bottom:4px}
+.setup-actions button{height:44px;padding:0 22px;background:#3d2b1f;border:1px solid #8a6533;color:#e8d6b0;border-radius:8px}
+.setup-actions .gold{min-width:196px;padding:0 28px;background:linear-gradient(#f8d488,#d9963a 55%,#b57224);border:2px solid #fff0c4;color:#2a1a0b;font-weight:700;box-shadow:0 4px 0 #5e3a12,0 0 14px #f3c46d52}
+.online-entries button{padding:10px 12px;border-radius:8px;background:#17364aeb;border:1.5px solid #4b89a8;color:#f6ecd8}
+.online-entries button:last-child{background:linear-gradient(#58402c,#3e2c1d);border-color:#996833}
+.online-entries em{background:#102c3a;color:#f9d18a}
+.online-entries button:last-child em{background:#322112}
+.online-entries small{color:#e8dabc}
+@media(max-width:560px){
+ dialog.setup-modal{width:96vw}
+ .setup-body{padding:14px;gap:12px}
+ .setup-roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .setup-role-card{padding:8px 6px;gap:3px}
+ .mode-card,.online-entries button{padding:10px 8px}
+ .setup-card-title{font-size:14px}
+ .setup-card-title em{padding:2px 5px;font-size:10px}
+ .mode-card small,.online-entries small{font-size:11px}
+ .seat-selector button{padding:4px 7px}
+}
+@media(max-width:359px){
+ .mode-cards,.online-entries{grid-template-columns:1fr}
+ .setup-actions .gold{min-width:0;flex:1}
+ .setup-actions button{padding:0 12px}
+ .seat-selector{flex-wrap:wrap}
+}
 </style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
 let ONLINE_WS_BASE=''
 try{ONLINE_WS_BASE=localStorage.getItem('isle-ws-base')||''}catch{}
@@ -300,7 +360,7 @@ function makeDeck(){
  return deck
 }
 let s,busy=false
-const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),cost=p=>[1,solo()?2:3,3][s.w]-2*((s.w==1&&has(p,1))||(s.w==2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal","setup-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),cost=p=>[1,solo()?2:3,3][s.w]-2*((s.w==1&&has(p,1))||(s.w==2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
 const solo=()=>s.mode==='solo', req=id=>solo()?({0:'木木绳',2:'木木草布',4:'木绳布布',7:'木木木布布食食食食'}[id]||ideas[id][2]):ideas[id][2]
 const stock=k=>P().bag.reduce((a,c)=>a+(c.k==k?c.q:0),0)
 const inCamp=()=>s.phase===(solo()?'营地建造':'建造')
@@ -488,21 +548,84 @@ function uncover(i){
 function reveal(i){if(!uncover(i))return;render();$('rail').scrollLeft=$('rail').scrollWidth}
 function more(){if(busy)return;if(Net.active)return Net.act('reveal');if(!solo()&&inCamp())return reveal(s.i);if(!ideaCost())return reveal(0);pop('<h2>翻开一个新点子</h2><p>选择谁支付 1 份食物</p><nav>'+s.p.map((p,i)=>btn(name(p)+' · '+p.f+' 粮','closeM();reveal('+i+')',!p.alive||!p.f)).join('')+'</nav><nav>'+btn('取消','closeM()')+'</nav>')}
 const modes={coop:'双人生存',solo:'孤岛求生'}
-const modeHints={coop:'默认 · 原版同屏桌游',solo:'单人 · 12天魔改'}
+
 function skill(r,mode=s.mode){return r===3&&mode==='solo'?'每晚免费转换 1 材料':skills[r]}
 function setup(){
  if(Net.active)return Net.room()
- if(busy)return
- let opts=i=>roles.map((r,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+r+' · '+skills[j]+(meta.stamps.includes(j)?'（已通关）':'')+'</option>').join('')
- pop('<h2>新航程</h2><p>游戏模式</p><select id="mode" onchange="modeUI()">'+Object.entries(modes).map(([k,v])=>'<option value="'+k+'">'+v+'（'+modeHints[k]+'）</option>').join('')+'</select><p>你的角色</p><select id="r0">'+opts(s.p[0].r)+'</select><div id="mate"><p>搭档角色</p><select id="r1">'+opts(s.p[1]?.r??(s.p[0].r+1)%4)+'</select></div><p id="opt"><label><input id="events" type="checkbox"> 启用荒岛事件（扩展）</label><br>12 天内造船或集齐 3 条线索。每逢偶数日清晨可遇到事件。</p><p id="tip">开局将替换本局进度，印章和成就会保留。</p><nav>'+btn('取消','closeM()')+btn('开始新局','start()',false,'gold')+'</nav>')
- $('modal').insertAdjacentHTML('beforeend',btn('线上联机 · 创建或加入房间','Net.setup()',false,'connect'))
- for(const sel of [$('r0'),$('r1')]){sel.onchange=()=>rolePreview(sel);rolePreview(sel)}
- $('mode').value=s.mode;modeUI()
+ if(!busy)Voyage.open()
 }
-function modeUI(){
- for(let id of ['r0','r1'])Array.from($(id).options).forEach((o,j)=>o.textContent=roles[j]+' · '+skill(j,$('mode').value)+(meta.stamps.includes(j)?'（已通关）':''))
- $('mate').hidden=$('mode').value=='solo';$('opt').hidden=!$('mate').hidden}
-function start(){let a=+$('r0').value,b=+$('r1').value,m=$('mode').value;if(m!='solo'&&a==b){$('tip').textContent='请选择两个不同角色';return}let e=$('events').checked;closeM();fresh(a,b,m,e);window.scrollTo(0,0)}
+const Voyage={
+ open(relay=false){
+  this.relay=relay
+  this.mode=relay?'coop':s.mode
+  this.seat=0
+  this.picks=[s.p[0].r,s.p[1]?.r??(s.p[0].r+1)%4]
+  this.events=false
+  const modal=$('modal')
+  modal.classList.remove('lobby-modal')
+  modal.classList.add('setup-modal')
+  const tile=(name,badge,caption)=>`<div class="setup-card-title">${name}<em>${badge}</em></div><small>${caption}</small>`
+  modal.innerHTML=`<header class="setup-head"><strong><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" fill="none"/><path d="M12 0l2 9 7-6-6 7 9 2-9 2 6 7-7-6-2 9-2-9-7 6 6-7-9-2 9-2-6-7 7 6Z"/><circle cx="12" cy="12" r="1.6" fill="#382119"/></svg>${relay?'回合接力':'新航程'}</strong>
+   <button aria-label="关闭" onclick="closeM()">×</button></header>
+   <div class="setup-body">
+    ${relay?'':`<div class="mode-cards">
+     <button class="mode-card" data-mode="coop" onclick="Voyage.switchTo('coop')">${tile('双人生存','默认','原版同屏 · 合作与争夺')}</button>
+     <button class="mode-card" data-mode="solo" onclick="Voyage.switchTo('solo')">${tile('孤岛求生','12天','纯单人 · 海啸倒计时')}</button>
+    </div>`}
+    <section id="voyagers"></section>
+    <section><div class="setup-note">${relay?'玩家一先行动，换人时发送链接或口令。':'开局将替换本局进度，印章与成就永久保留。'}</div>
+    <div class="setup-actions"><button onclick="${relay?'Net.setup()':'closeM()'}">${relay?'返回':'取消'}</button>
+    <button class="gold" onclick="Voyage.launch()">${relay?'开始接力':'开始新局'}</button></div></section>
+    ${relay?'':`<section><div class="lobby-title">或与异地朋友线上联机</div><div class="online-entries">
+     <button data-route="relay" onclick="Net.setup()">${tile('回合接力','¥0 必通','微信 / 4G 发链接接力玩')}</button>
+     <button data-route="ws" onclick="Net.setup('','ws')">${tile('云端房间','实时','创建房号或输入房号加入')}</button>
+    </div></section>`}
+   </div>`
+  this.render()
+  if(!modal.open)modal.showModal()
+ },
+ switchTo(mode){
+  this.mode=mode
+  this.seat=0
+  this.render()
+ },
+ assign(r){
+  const seat=this.seat
+  // Picking the other player's role swaps the two seats, never duplicating it.
+  if(this.picks[1-seat]===r)this.picks[1-seat]=this.picks[seat]
+  this.picks[seat]=r
+  if(this.mode==='coop')this.seat=1-seat
+  this.render()
+ },
+ render(){
+  const pair=this.mode==='coop'
+  document.querySelectorAll('.mode-card').forEach(b=>{
+   const active=b.dataset.mode===this.mode
+   b.classList.toggle('selected',active)
+   b.setAttribute('aria-pressed',active)
+  })
+  const selector=this.picks.map((r,i)=>`<button aria-pressed="${this.seat===i}" onclick="Voyage.seat=${i};Voyage.render()">${playerName(i)} · ${roles[r]}</button>`).join('')
+  const cards=roles.map((name,i)=>{
+   const pos=this.picks.indexOf(i),chosen=pos===0||pair&&pos===1
+   return `<button aria-pressed="${chosen}" class="setup-role-card${chosen?' selected':''}${chosen&&pos?' second':''}" onclick="Voyage.assign(${i})">
+    ${portrait(i)}<strong>${name}</strong><small>${['探索上限 +2','每日食物 +1','捕猎点数 +4',pair?'1 粮转换物资':'每晚免费转换'][i]}</small>
+    ${meta.stamps.includes(i)?'<span class="setup-medal" title="已通关" aria-label="已通关">★</span>':''}
+    ${chosen?`<span class="seat-marker${pos?' second':''}">${pair?'P'+(pos+1):'✓'}</span>`:''}</button>`
+  }).join('')
+  const root=$('voyagers')
+  root.innerHTML=`<div class="lobby-title">挑选出发角色${pair?'<span>先选玩家一，再选玩家二</span>':''}</div>
+   ${pair?'<div class="seat-selector" aria-live="polite">正在选择'+selector+'</div>':''}
+   <div class="setup-roles">${cards}</div>
+   ${pair?'':'<label class="event-choice"><input id="events" type="checkbox" onchange="Voyage.events=this.checked" '+(this.events?'checked':'')+'> 启用荒岛事件（每逢偶数日清晨触发）</label>'}`
+ },
+ launch(){
+  const [a,b]=this.picks
+  if(this.relay)return Relay.begin(a,b)
+  closeM()
+  fresh(a,b,this.mode,this.mode==='solo'&&this.events)
+  window.scrollTo(0,0)
+ }
+}
 const events=[
  ['礁石间的破损木箱',['花 1 粮撬开，得到两份随机材料','拆下 1 木','放弃']],
  ['远方神秘炊烟',['花 2 粮调查，随机得到线索或材料','留营，食物 +1','记录位置，今日探索 +3']],
@@ -897,7 +1020,7 @@ function lobbyMarkup(net,lobby){
  return head+'<div class="lobby-body">'+seats+controls+'</div>'
 }
 const roleAsset=r=>'assets/role_'+r+'.png'
-const routes={p2p:['免代理直连 (P2P)','Wi-Fi 实时 · ¥0'],relay:['回合接力','微信 / 4G · ¥0'],ws:['云端房间','Worker 实时']}
+const routes={relay:['回合接力','微信 / 4G · ¥0'],ws:['云端房间','Worker 实时']}
 const validRoom=code=>typeof code==='string'&&/^[A-HJ-NP-Z2-9]{6}$/.test(code)
 function roomCode(){
  const letters='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -918,106 +1041,17 @@ function checkpoint(){
  if(!Net.active||!Net.synced||Net.mode==='ws')return
  try{sessionStorage.setItem(Net.sessionKey,JSON.stringify({...Net.session,seat:Net.seat,state:s,rev:Net.rev}))}catch{}
 }
-function localTransport(session){
- Net.socket={close(){Direct.stop()}}
- Net.seat=session.seat??(session.role==='create'?0:1)
- Net.rev=session.rev||0
+function openRelay(session){
+ Net.socket={close(){}}
+ Net.seat=session.seat
+ Net.rev=session.rev
  Net.pending=false
- Net.connected=true
- Net.ready=Net.mode==='relay'
- if(session.state){
-  s=session.state
-  wheelAngle=s.angle||0
-  Net.synced=true
- }else if(!Net.seat){
-  fresh(0,1,'coop',false,true)
-  s.lobby={roles:[0,1],ready:false}
-  Net.synced=true
-  Net.rev=1
- }
- if(Net.synced){checkpoint();settle();if(s.lobby)Net.room()}
- else Net.panel()
- if(Net.mode==='p2p')Direct.start()
+ Net.connected=Net.ready=Net.synced=true
+ s=session.state
+ wheelAngle=s.angle||0
+ checkpoint()
+ settle()
 }
-function loadPeer(){
- if(window.Peer)return Promise.resolve()
- return new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  const fail=()=>{clearTimeout(timer);script.remove();reject(Error('PeerJS'))}
-  const timer=setTimeout(fail,8000)
-  script.src='vendor/peerjs.min.js'
-  script.onload=()=>{clearTimeout(timer);window.Peer?resolve():fail()}
-  script.onerror=fail
-  document.head.append(script)
- })
-}
-const Direct={
- epoch:0,
- stop(){
-  this.epoch++
-  clearTimeout(this.deadline)
-  this.peer?.destroy()
-  this.peer=this.link=null
- },
- fail(reason){
-  this.stop()
-  Net.ready=Net.pending=Net.connected=false
-  Net.ui()
-  pop('<h2>直连未建立</h2><p>'+reason+'</p><p>'+(Net.synced?'可保留已同步的局面，改用回合接力。':'请让房主先转为接力，再粘贴发来的口令。')+'</p><nav>'+
-   btn('一键切换为回合接力','Relay.takeover()',false,'gold')+btn('重试直连','Direct.start()')+'</nav>')
- },
- async start(){
-  this.stop()
-  closeM()
-  const epoch=this.epoch,live=()=>epoch===this.epoch
-  const host=Net.seat===0,id='isle-dusk-room-'+Net.session.roomCode
-  const fail=()=>{if(live())this.fail('当前网络拦截了点对点直连，或搭档尚未接入。')}
-  Net.connected=true;Net.ready=false;Net.ui()
-  if(Net.synced&&s.lobby)Net.room()
-  else Net.toast('正在尝试直连…')
-  try{await loadPeer()}catch{if(live())this.fail('直连组件加载失败或超过 8 秒。');return}
-  if(!live())return
-  this.deadline=setTimeout(fail,10000)
-  try{
-   const peer=this.peer=new Peer(host?id:undefined,{debug:0,secure:true,config:{iceServers:['stun:stun.qq.com:3478','stun:stun.miwifi.com:3478','stun:stun.l.google.com:19302'].map(urls=>({urls}))}})
-   const attach=conn=>{
-    if(!live()||this.link){conn.close();return}
-    this.link=conn
-    conn.on('close',fail);conn.on('error',fail)
-    conn.on('open',()=>{
-     if(!live())return
-     if(host){
-      clearTimeout(this.deadline)
-      conn.send({type:'restore',state:s,rev:Net.rev})
-      localMessage({type:'presence',hostOnline:true,guestOnline:true})
-     }
-    })
-    conn.on('data',m=>{
-     if(!live()||!m)return
-     if(host){
-      if(m.type==='intent')localMessage({...m,fromSeat:1})
-     }else if(m.type==='restore'){
-      clearTimeout(this.deadline)
-      localMessage(m)
-      localMessage({type:'presence',hostOnline:true,guestOnline:true})
-     }else if(m.type==='state_sync'||m.type==='error')localMessage(m)
-    })
-   }
-   peer.on('error',()=>{if(!this.link?.open)fail()})
-   if(host)peer.on('connection',attach)
-   else peer.on('open',()=>{if(live())attach(peer.connect(id,{reliable:true,serialization:'json'}))})
-  }catch{fail()}
- },
- send(m){
-  if(m.type==='state_sync'){
-   if(this.link?.open)this.link.send(m)
-   localMessage(m)
-  }else if(this.link?.open)this.link.send(m.type==='reject'?{type:'error',msg:'进度已更新，请重试'}:m)
-  else return false
-  return true
- }
-}
-
 async function deflateBytes(bytes,decoder=false){
  const Codec=decoder?DecompressionStream:CompressionStream
  const reader=new Blob([bytes]).stream().pipeThrough(new Codec('deflate-raw')).getReader()
@@ -1058,32 +1092,13 @@ const Relay={
   return '<p>粘贴搭档发来的完整链接或 ISLE: 口令。</p><textarea id="relayInput" placeholder="ISLE:…" aria-label="回合口令"></textarea><nav>'+btn('接收回合',"Relay.read($('relayInput').value)",false,'gold')+'</nav><p id="relayError"></p>'
  },
  paste(){pop('<h2>接收回合</h2>'+this.form())},
- create(){
-  pop('<h2>回合接力 · 选择双方角色</h2>'+[0,1].map(i=>'<p>'+(i?'搭档':'我')+'</p><select id="r'+i+'" onchange="rolePreview(this)">'+roles.map((r,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+r+' · '+skills[j]+'</option>').join('')+'</select>').join('')+'<p id="tip">由你先行动。换人时将链接或口令发给搭档。</p><nav>'+btn('开始接力','Relay.begin()',false,'gold')+'</nav>')
-  rolePreview($('r0'));rolePreview($('r1'))
- },
- begin(){
-  const a=+$('r0').value,b=+$('r1').value
-  if(a===b)return $('tip').textContent='请选择不同角色'
+ create(){Voyage.open(true)},
+ begin(a,b){
   const old=s
   fresh(a,b,'coop',false,true)
   const state=s
   s=old
   Net.open({mode:'relay',seat:0,state,rev:1,roomCode:roomCode()})
- },
- takeover(){
-  const seat=Net.seat,rev=Net.rev,code=Net.session.roomCode,state=Net.synced?structuredClone(s):null
-  Net.leave()
-  if(!state||seat===1&&state.lobby)return this.paste()
-  if(state.lobby){
-   const [a,b]=state.lobby.roles
-   this.create()
-   $('r0').value=a;$('r1').value=b
-   rolePreview($('r0'));rolePreview($('r1'))
-   return
-  }
-  if(state.proposal){delete state.proposal;state.logs.unshift('已取消未扣料的提案，请重新发起。')}
-  Net.open({mode:'relay',seat,state,rev:rev+1,roomCode:code})
  },
  panel(){
   const waiting=s.i!==Net.seat
@@ -1119,39 +1134,28 @@ const Relay={
  }
 }
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#turn='))Relay.read(location.hash)})
-function rolePreview(select){
- if(!select.parentElement.classList.contains('role-line')){
-  const line=document.createElement('div')
-  line.className='role-line'
-  select.before(line);line.append(select)
- }
- select.parentElement.querySelector('.portrait')?.remove()
- select.insertAdjacentHTML('beforebegin',portrait(+select.value))
-}
-
 const Net = {
  active:false, seat:null, rev:0, pending:false, connected:false, ready:false,
  sessionKey:'isle-online-session',
- setup(code='',mode='p2p'){
-  this.choice=mode
+ setup(code='',mode='relay'){
   if(this.active)return this.room()
   const tabs='<div class="channels">'+Object.entries(routes).map(([key,[label,hint]])=>`<button aria-pressed="${mode===key}" onclick="Net.setup(document.getElementById('roomInput')?.value||'','${key}')">${label}<span>${hint}</span></button>`).join('')+'</div>'
   const head='<h2>线上联机</h2>'+tabs
   if(mode==='relay')return pop(head+'<p>双方各自打开游戏，换人时发送链接或口令。仅与信任的朋友分享完整局面。</p>'+btn('新建接力','Relay.create()',false,'gold')+Relay.form())
-  pop(head+'<p>'+(mode==='p2p'?'请保持页面开启。搭档可直接输入房号，直连失败时可切换接力。':'房主创建房间后，将邀请链接发给搭档。')+'</p>'+
+  pop(head+'<p>房主创建房间后，将邀请链接发给搭档。</p>'+
    btn('创建房间',"Net.enter('create')",false,'gold')+
    '<p>已有房间</p><input id="roomInput" maxlength="6" placeholder="6 位房号" autocomplete="off"> '+
    btn('加入房间',"Net.enter('join')")+
    '<details><summary>服务器地址（高级）</summary><input id="wsBase" placeholder="wss://xxx.workers.dev"></details><p id="netError"></p>')
   $('roomInput').value=code
-  if(mode==='p2p')return $('wsBase').parentElement.remove()
+
   $('wsBase').value=ONLINE_WS_BASE
   if(location.protocol==='file:'&&!ONLINE_WS_BASE)$('wsBase').parentElement.open=true
  },
  enter(role){
   const code=role==='join'?$('roomInput').value.trim().toUpperCase():roomCode()
   if(!validRoom(code))return $('netError').textContent='请检查六位房号'
-  if(this.choice==='p2p')return this.open({mode:'p2p',roomCode:code,role})
+
   let base=$('wsBase').value.trim().replace(/^http/,'ws').replace(/\/$/,'')
   try{
    if(!base)base='wss://isle-dusk-duo.isle-haven-7286.workers.dev'
@@ -1174,7 +1178,7 @@ const Net = {
   this.synced=false
   this.queue=Promise.resolve()
   this.mode=session.mode||'ws'
-  if(this.mode!=='ws')return localTransport(session)
+  if(this.mode==='relay')return openRelay(session)
   this.connect()
   if(this.active)this.panel()
  },
@@ -1208,7 +1212,7 @@ const Net = {
   }
  },
  send(packet){
-  if(this.mode==='p2p')return Direct.send(packet)
+
   if(this.mode==='relay'){localMessage(packet);return true}
   if(this.socket?.readyState!==1)return false
   this.socket.send(JSON.stringify(packet))
@@ -1242,16 +1246,17 @@ const Net = {
    if(saved?.mode==='relay'&&validRoom(saved.roomCode)&&safeState(saved.state))this.open(saved)
    return Relay.read(location.hash)
   }
-  if(['relay','p2p'].includes(saved?.mode)&&validRoom(saved.roomCode)&&safeState(saved.state))return this.open(saved)
-  if(saved?.token&&saved.base&&/^[A-HJ-NP-Z2-9]{6}$/.test(saved.roomCode))return this.open(saved)
+  if(saved?.mode==='relay'&&validRoom(saved.roomCode)&&safeState(saved.state))return this.open(saved)
+  if(saved?.mode&&!['ws','relay'].includes(saved.mode))try{sessionStorage.removeItem(this.sessionKey)}catch{}
+  if((!saved?.mode||saved.mode==='ws')&&saved?.token&&saved.base&&/^[A-HJ-NP-Z2-9]{6}$/.test(saved.roomCode))return this.open(saved)
   let code=new URL(location.href).searchParams.get('room')
-  if(code)this.setup(code.toUpperCase(),new URL(location.href).searchParams.get('mode')==='p2p'?'p2p':'ws')
+  if(code)this.setup(code.toUpperCase(),'ws')
  },
  async copy(){
   if(this.mode==='relay')return Relay.copy(false)
-  const url=this.mode==='p2p'||this.session.base==='wss://isle-dusk-duo.isle-haven-7286.workers.dev'?sharePage():new URL(this.session.base.replace(/^ws/,'http'))
+  const url=this.session.base==='wss://isle-dusk-duo.isle-haven-7286.workers.dev'?sharePage():new URL(this.session.base.replace(/^ws/,'http'))
   url.searchParams.set('room',this.session.roomCode)
-  if(this.mode==='p2p')url.searchParams.set('mode','p2p')
+
   try{await navigator.clipboard.writeText(url.href)
    this.copiedUntil=Date.now()+1800
    this.copyLabel()
@@ -1267,11 +1272,12 @@ const Net = {
  },
  room(){
   if(this.mode==='relay')return Relay.paste()
-  if(this.mode==='p2p'&&!this.connected)return Direct.fail('直连已断开。')
+
   if(!this.synced)return this.toast('正在连接房间…')
   if(s.proposal&&s.proposal.from!==this.seat)return this.confirm()
   const modal=$('modal')
   const scroll=modal.querySelector('.lobby-body')?.scrollTop||0
+  modal.classList.remove('setup-modal')
   modal.classList.add('lobby-modal')
   modal.innerHTML=lobbyMarkup(this,s.lobby)
   if(!modal.open)modal.showModal()
@@ -1287,7 +1293,7 @@ const Net = {
   document.body.classList.add('online')
   const bar=$('onlineBar')
   bar.hidden=false
-  bar.innerHTML=this.mode==='relay'?btn('接力 · '+(s.i===this.seat?'轮到你':'待发搭档'),'Relay.copy(true)')+btn('粘贴回传链接','Relay.paste()')+btn('退出房间','Net.leave()'):btn((this.mode==='p2p'?'直连 · ':'云端 · ')+this.session.roomCode,'Net.copy()')+
+  bar.innerHTML=this.mode==='relay'?btn('接力 · '+(s.i===this.seat?'轮到你':'待发搭档'),'Relay.copy(true)')+btn('粘贴回传链接','Relay.paste()')+btn('退出房间','Net.leave()'):btn('云端 · '+this.session.roomCode,'Net.copy()')+
    '<span class="'+(this.ready?'paired':this.connected?'waiting':'offline')+'">● '+(this.ready?'已联机':this.connected?'等待搭档':this.session.token?'重连中':'连接中')+'</span>'+
    btn('房间','Net.room()')+btn('退出房间','Net.leave()')
   const locked=!this.synced||!this.ready||this.pending||busy||s.lobby||s.proposal||s.i!==this.seat
