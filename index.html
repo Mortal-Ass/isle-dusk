@@ -509,6 +509,51 @@ body.finished{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.embers{display:none}}
 
+dialog.build-modal{width:min(540px,94vw)}
+.build-head{background:linear-gradient(#1e3d52,#142b3a);border-color:#4b89a8}
+.launch .build-head{border-color:#f3c46d}
+.build-head strong{color:#fff1d4;letter-spacing:.04em}
+.build-head span{background:#295779;border:1px solid #6996ae;color:#d5edf9;border-radius:20px;padding:3px 9px;font:12px system-ui}
+.build-head button{background:#142b3a;border-color:#7494a6;color:#f6ecd8}
+.build-preview,.payer-card{border:1.5px solid #c5a875;display:flex}
+.build-preview{align-items:center;gap:14px;padding:12px 14px;border-radius:10px;background:#fbf4e4;border-color:#4b89a8;box-shadow:inset 0 0 0 3px #4b89a81f;color:#3b5b6e;font-size:13px;font-weight:bold}
+.build-preview>svg.ico{flex:none;width:58px;height:58px;padding:4px;border-radius:8px;color:#4d321b;background:#ecdbb8;border:1px solid #bc9966}
+.build-preview strong{display:block;font:700 20px var(--font-display);color:#2c2218;margin-bottom:4px}
+.build-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.build-tags span{display:inline-flex;align-items:center;gap:3px;background:#eaddc3;color:#56412b;font-size:12px;font-weight:bold;padding:2px 6px;border-radius:5px}
+.build-tags .ico{width:16px;height:16px;margin:0}
+.formula{margin-left:auto;justify-content:flex-end;max-width:45%}
+.formula span{background:#dce7e9;color:#26485b;border-radius:14px}
+.build-divider{display:flex;gap:12px;align-items:center;color:#66523c;font-size:12px}
+.build-divider:before,.build-divider:after{content:'';height:1px;flex:1;background:#6e4a1c47}
+.build-payers{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px}
+.build-payers>svg{width:18px;place-self:center}
+.payer-card{padding:12px;border-radius:9px;background:#faf1dc;flex-direction:column;gap:8px;min-width:0}
+.payer-card:only-child{grid-column:1/-1}
+.payer-card.inactive{filter:grayscale(.9);opacity:.75}
+.deductions span{background:#8e2e241f;color:#8e2e24}
+.deductions em{font:12px system-ui;color:#786d60}
+.balance{border-top:1px dashed #bc9966;padding-top:8px}
+.balance span:first-child{color:#275944;background:#dce7ce}
+.build-warning{text-align:center;font-size:12px;color:#953513;font-weight:bold}
+.build-actions{margin:0;padding:2px 0 4px;gap:10px}
+.build-actions .gold{min-width:min(190px,65%);flex:none}
+.build-actions .decline{background:#63241c;border-color:#8e2e24}
+@media(max-width:560px){
+ dialog.build-modal{width:96vw}
+ .build-body{padding:14px;gap:10px}
+ .build-preview{display:grid;grid-template-columns:58px 1fr;gap:6px 10px;padding:9px}
+ .build-preview>svg.ico{grid-row:span 2}
+ .formula{margin:0;max-width:none;justify-content:start}
+ .payer-card{padding:9px;gap:6px}
+ .build-head{padding:10px 14px}
+ .build-head strong{font-size:16px}
+ .build-payers{grid-template-columns:1fr 18px 1fr;gap:5px}
+}
+@media(max-width:399px){
+ .build-payers{grid-template-columns:1fr;gap:8px}
+ .build-payers>svg{display:none}
+}
 </style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><div id="finalScreen" hidden></div><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
 let ONLINE_WS_BASE=''
 try{ONLINE_WS_BASE=localStorage.getItem('isle-ws-base')||''}catch{}
@@ -544,7 +589,7 @@ function makeDeck(){
  return deck
 }
 let s,busy=false
-const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").className="";$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),baseRation=w=>[1,solo()?2:3,3][w],cost=(p,w=s.w)=>baseRation(w)-2*((w===1&&has(p,1))||(w===2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").className="";$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),baseRation=w=>[1,solo()?2:3,3][w],cost=(p,w=s.w,planned=null)=>baseRation(w)-2*((w===1&&(planned===1||has(p,1)))||(w===2&&(planned===2||has(p,2)))),label=c=>c.n+(c.q>1?'×'+c.q:'')
 const solo=()=>s.mode==='solo', req=id=>solo()?({0:'木木绳',2:'木木草布',4:'木绳布布',7:'木木木布布食食食食'}[id]||ideas[id][2]):ideas[id][2]
 const stock=k=>P().bag.reduce((a,c)=>a+(c.k==k?c.q:0),0)
 const inCamp=()=>s.phase===(solo()?'营地建造':'建造')
@@ -704,12 +749,45 @@ function build(id){
   if(pay(id,i,true))render()
   return
  }
- const preview=pay(id,i)
- if(!preview)return
- const caption=Net.active&&Net.mode==='relay'?'确认双方扣料':solo()?(shared?'确认建造':'给'+name(P())+'制作'):'确认建造'
- const info=Net.active&&Net.mode==='relay'?'<strong style="color:#982f17">接力合建将立即扣除双方物资，请先与搭档确认。</strong><br>'+recipe(req(id)):solo()?(shared?'使用自己的材料建造。':'仅制作人支付并获得装备。'):playerName(i)+'（'+name(P())+'）优先支付，缺少的部分由存活搭档补齐。'
- const left=preview.filter(q=>q.alive&&(shared||q===preview[i])).map(q=>name(q)+' 剩余 '+q.f+' 粮 · '+(q.bag.map(label).join('、')||'空包')).join('<br>')
- pop('<h2>'+ideas[id][0]+'</h2><p>'+info+'</p><p>建造后<br>'+left+'</p><nav>'+btn('取消','closeM()')+btn(caption,Net.active?'requestBuild('+id+')':'pay('+id+','+i+',true);closeM();render()',false,'gold')+'</nav>')
+ if(shared)return buildDialog(id)
+ const after=pay(id,i)
+ if(after)pop('<h2>'+ideas[id][0]+'</h2>仅制作人支付并获得装备。<div class="build-tags">'+remainingTags(after[i])+'</div><nav>'+btn('取消','closeM()')+btn('给'+name(P())+'制作','pay('+id+','+i+',true);closeM();render()',false,'gold')+'</nav>')
+}
+function remainingTags(q){
+ return '<span>剩 '+q.f+' 粮</span>'+(q.bag.map(c=>'<span>'+icon(c.k)+label(c)+'</span>').join('')||'<span>空包</span>')
+}
+function buildDialog(id,incoming=false){
+ const i=incoming?s.proposal.from:s.i,after=pay(id,i)
+ if(!after)return
+ const boat=id===7,ws=Net.active&&Net.mode==='ws',relay=Net.active&&!ws
+ const [title,,,effect]=ideas[id],formula=[...req(id)],keys=[...new Set(formula)]
+ const total=(p,k)=>k==='食'?p.f:p.bag.reduce((n,c)=>n+(c.k===k?c.q:0),0)
+ const chip=(k,n,minus=false)=>n?'<span>'+icon(k)+(minus?'−':'')+k+' '+n+'</span>':''
+ const warnings=after.map(q=>q.alive&&!boat&&q.f<cost(q,s.w,id))
+ const cards=after.map((q,j)=>{
+  const spent=keys.map(k=>chip(k,total(s.p[j],k)-total(q,k),true)).join('')
+  return `<section class="payer-card${q.alive?'':' inactive'}">
+    <div class="trade-person">${portrait(q.r)}<div><strong>${name(q)}</strong><small>${playerName(j)}${!q.alive?' · 已出局':ws&&j===Net.seat?' · 我':''}</small></div></div>
+    <div class="build-tags deductions">${spent||'<em>本次无需出资</em>'}</div>
+    <div class="build-tags balance">${remainingTags(q)}</div>
+    ${warnings[j]?'<div class="build-warning">⚠ 低于今晚耗粮（'+cost(q,s.w,id)+' 粮）</div>':''}
+   </section>`
+ })
+ const modal=$('modal'),action=incoming?'同意合建':ws?'发起合建请求':boat?'扬帆离岛！':relay?'确认双方扣料':solo()?'确认建造':'确认共同建造'
+ const confirm=incoming?"Net.act('answer',true)":Net.active?'requestBuild('+id+')':'pay('+id+','+i+',true);closeM();render()'
+ modal.className='setup-modal build-modal'+(boat?' launch':'')
+ modal.innerHTML=`<header class="setup-head build-head"><strong>${incoming?'搭档邀请合建':solo()?'营地建造':'共同建造'}<span>共享建筑</span></strong><button aria-label="关闭" onclick="closeM()">×</button></header>
+ <div class="setup-body build-body">
+  <div class="build-preview">${icon(id)}<div><strong>${title}</strong><div>${effect}</div></div>
+   <div class="build-tags formula">${keys.map(k=>chip(k,formula.filter(x=>x===k).length)).join('')}</div></div>
+  <div class="build-divider">本次出资与建后剩余</div>
+  <div class="build-payers">${cards.join('<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14M9 2v14" stroke="#8a6533" stroke-width="2.5" stroke-linecap="round"/></svg>')}</div>
+  ${relay?'<div class="build-warning">接力合建将立即扣除双方物资，请先与搭档确认。</div>':''}
+  ${warnings.some(Boolean)?'<div class="build-warning">提示：确认后有角色食物可能不足以度过今晚</div>':''}
+  <div class="setup-actions build-actions">${incoming?btn('拒绝',"Net.act('answer',false)",false,'decline'):btn('取消','closeM()')}${btn(action,confirm,false,'gold')}</div>
+ </div>`
+ modal.showModal()
+ modal.querySelector('.build-body').scrollTop=0
 }
 function requestBuild(id){
  const preview=pay(id,s.i)
@@ -1842,7 +1920,7 @@ const Net = {
   this.rev=m.rev
   checkpoint()
   wheelAngle=s.angle||0
-  if(old.lobby||old.proposal||s.proposal||s.lobby||s.phase==='结局'||$('modal').classList.contains('trade-modal')||$('craftDialog')&&$('modal').open)closeM()
+  if(old.lobby||old.proposal||s.proposal||s.lobby||s.phase==='结局'||$('modal').matches('.trade-modal,.build-modal')||$('craftDialog')&&$('modal').open)closeM()
   settle()
   if(s.lobby)this.room()
   if(s.proposal&&s.proposal.from!==this.seat)this.confirm()
@@ -1881,20 +1959,7 @@ const Net = {
  confirm(){
   const req=s.proposal
   if(req.type==='trade_req')return trade(true)
-  const what='合建'
-  let detail
-  {
-   const after=pay(req.id,req.from)
-   const before=s.p[this.seat],me=after[this.seat]
-   const used=Object.keys(materials).map(k=>{
-    const count=p=>p.bag.reduce((n,c)=>n+(c.k===k?c.q:0),0)
-    const delta=count(before)-count(me)
-    return delta?k+' ×'+delta:''
-   }).filter(Boolean)
-   if(before.f>me.f)used.push('粮 ×'+(before.f-me.f))
-   detail=ideas[req.id][0]+' · '+ideas[req.id][3]+'<p>你将支付：'+(used.join('、')||'无需支付')+'</p>'
-  }
-  pop('<h2>'+what+'提案</h2><p>'+detail+'</p><nav>'+btn('拒绝',"Net.act('answer',false)")+btn('同意'+what,"Net.act('answer',true)",false,'gold')+'</nav>')
+  return buildDialog(req.id,true)
  },
  async animate(fx,socket){
   lockTable()
