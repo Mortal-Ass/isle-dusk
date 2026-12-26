@@ -325,6 +325,52 @@ dialog.setup-modal{width:min(560px,94vw);max-width:100vw;max-height:96dvh;paddin
  .setup-actions button{padding:0 12px}
  .seat-selector{flex-wrap:wrap}
 }
+.weather-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px;width:min(100%,470px);flex:none}
+.weather-legend>div{background:rgba(20,32,38,.78);border:1px solid rgba(201,145,63,.4);border-radius:7px;padding:6px 8px;text-align:center;line-height:1.3;color:#f3c46d}
+.weather-legend>div:nth-child(2){color:#b8cdd6}
+.weather-legend>div:nth-child(3){color:#e88276}
+.weather-legend strong{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px}
+.weather-legend svg.ico{width:14px;height:14px}
+.weather-legend small{display:block;font-size:11.5px;margin-top:2px;white-space:nowrap}
+.weather-legend .today{border-color:#ffda80;box-shadow:0 0 0 1px #f3c46d,0 0 11px #ffc76455;background:#102127f2}
+.weather-legend .dim{opacity:.55}
+#play .weather-legend+.panel{padding:10px 16px}
+#play:has(.weather-legend) .wheel{max-height:calc(100% - 132px)!important}
+#play:has(.weather-legend):has(#turnNotice) .wheel{max-height:calc(100% - 166px)!important}
+#play:has(.weather-legend) .search{min-height:0;flex:0 1 auto}
+#play .panel{min-height:0}
+#play nav{flex:none}
+.ration{font-size:12px;color:#ffdb8b;background:#192429e6;border-radius:6px;padding:3px 9px}
+.artisan-tools{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+#play .artisan-tools button{margin:0;padding:6px 10px}
+#artisanButton{border-color:#ddad61;background:linear-gradient(#336055,#19382e);color:#fff0c4;font-size:14px}
+#artisanButton:disabled{opacity:.66}
+.craft-issue{color:#ffce95;font-size:12px}
+.material-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.material-grid button{display:grid;justify-items:center;align-content:center;gap:4px;background:#f8ebcf;color:#483019;font-size:12px;border:1px solid #ad8954;padding:9px 2px}
+.material-grid button[aria-pressed=true]{background:linear-gradient(#493423,#251911);color:#ffdf95;box-shadow:0 0 0 2px #ebad41}
+.material-grid .ico{width:28px;height:28px}
+.material-grid span{overflow-wrap:anywhere}
+#reason{text-align:center;font-weight:bold}
+#reason.blocked{color:#951d14}
+#craftDialog nav .gold{min-width:0}
+.kick-guest{height:22px;padding:0 8px;font-size:11px;border-radius:5px;background:rgba(142,46,36,.16);border:1px solid #8e2e24;color:#8e2e24;cursor:pointer}
+.seat-top:has(.kick-guest){gap:5px;flex-wrap:wrap}
+.seat-top:has(.kick-guest) span{margin-left:auto}
+.rematch-actions{flex-wrap:wrap}
+.rematch-actions strong{width:100%;font-size:13px;color:#ffe5a1}
+#play .rematch-actions .gold{min-width:0;padding-inline:16px}
+@media(max-width:720px){
+ .weather-legend{gap:5px}
+ .weather-legend>div{padding:6px 2px}
+ #play:has(.weather-legend) .wheel{width:190px}
+ .material-grid{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
+ .seat-top .kick-guest{padding:0 4px}
+ #play .rematch-actions{gap:6px}
+ #play .rematch-actions .gold{font-size:14px}
+}
+@media(max-width:365px){.weather-legend small{font-size:10px}}
+
 </style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
 let ONLINE_WS_BASE=''
 try{ONLINE_WS_BASE=localStorage.getItem('isle-ws-base')||''}catch{}
@@ -360,7 +406,7 @@ function makeDeck(){
  return deck
 }
 let s,busy=false
-const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal","setup-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),cost=p=>[1,solo()?2:3,3][s.w]-2*((s.w==1&&has(p,1))||(s.w==2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal","setup-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),baseRation=w=>[1,solo()?2:3,3][w],cost=(p,w=s.w)=>baseRation(w)-2*((w===1&&has(p,1))||(w===2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
 const solo=()=>s.mode==='solo', req=id=>solo()?({0:'木木绳',2:'木木草布',4:'木绳布布',7:'木木木布布食食食食'}[id]||ideas[id][2]):ideas[id][2]
 const stock=k=>P().bag.reduce((a,c)=>a+(c.k==k?c.q:0),0)
 const inCamp=()=>s.phase===(solo()?'营地建造':'建造')
@@ -660,14 +706,14 @@ function resolveEvent(i){
  else if(p.bag.length>cap(p)){s.eventBag=true;s.phase='整理'}
  closeM();render()
 }
-function salvage(craft=false){
+function salvage(){
  let opts=P().bag.map((c,i)=>materials[c.k]?'<option value="'+i+'">'+(i+1)+' 号 · '+label(c)+'</option>':'').join('')
  let pick=id=>'<select id="'+id+'">'+opts+'</select>'
- pop('<h2>'+(craft?'工匠转换':'漂流拆解')+'</h2><p>'+(craft?'每晚免费将 1 单位材料转成另一种材料':'各选 1 单位，可从同一格取两份。线索不可拆解。')+'</p>'+pick('one')+(craft?'':pick('two'))+'<p>换取 1 单位</p><select id="target">'+Object.entries(materials).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><p id="judge"></p><nav><button id="swap" class="gold">确认转换</button></nav>')
+ pop('<h2>漂流拆解</h2><p>各选 1 单位，可从同一格取两份。线索不可拆解。</p>'+pick('one')+pick('two')+'<p>换取 1 单位</p><select id="target">'+Object.entries(materials).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><p id="judge"></p><nav><button id="swap" class="gold">确认转换</button></nav>')
  function check(commit){
- let ids=(craft?['one']:['one','two']).map(id=>parseInt($(id).value)),k=$('target').value
- if(commit&&recycle(ids,k,craft)){closeM();render();return}
- let ok=recycle(ids,k,craft,true)
+ let ids=['one','two'].map(id=>parseInt($(id).value)),k=$('target').value
+ if(commit&&recycle(ids,k)){closeM();render();return}
+ let ok=recycle(ids,k,false,true)
  $('swap').disabled=!ok
  $('judge').textContent=ok?'完成后剩余 '+Object.keys(materials).map(x=>x+(stock(x)-ids.filter(i=>P().bag[i].k==x).length+Number(x==k))).join('、')+'，粮 '+P().f:'请检查材料数量、类型及背包空位。'
  }
@@ -856,11 +902,19 @@ ${repeat(48,i=>'<path stroke="#ffd880" opacity=".54" stroke-width="3" d="M'+(897
 <svg viewBox="0 0 1440 900" preserveAspectRatio="none"><g id="lamp" transform="translate(62 653)"><circle r="122" fill="url(#glow)"/><path stroke="#ba8241" stroke-width="5" fill="#342617" d="M-19 -22L-8 -39H8L19 -22 15 26 23 36H-23L-15 26ZM-8 -39Q-18 -65 0 -63Q18 -65 8 -39"/><path fill="#ffda73" d="M-15 -17H15L11 23H-11Z"/><path fill="white" d="M0 18Q-9 14 0 -5Q9 14 0 18Z"/></g></svg>
 <svg id="grain" opacity=".025"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>`+repeat(12,i=>'<i style="left:'+i*37%100+'%;top:'+(35+i*17%60)+'%;animation-delay:-'+i+'s"></i>')
 }
+function weatherLegend(){
+ return '<div class="weather-legend" aria-label="天气、基础探索与每人口粮">'+weather.map((name,w)=>{
+  const base=baseRation(w),actual=cost(P(),w)
+  const cls=s.w==null?'':s.w===w?'today':'dim'
+  return '<div class="'+cls+'"><strong>'+icon(['晴','雾','雨'][w])+name+' '+['1–6','10','0'][w]+'</strong>'+
+   '<small>探索 '+[10,5,0][w]+' · 耗粮 '+(actual===base?base:base+'→'+actual)+'</small></div>'
+ }).join('')+'</div>'
+}
 function dial(){
-return `<svg class="wheel" viewBox="0 0 240 240"><defs><linearGradient id="brass" x2=".7" y2="1"><stop stop-color="#784714"/><stop offset=".2" stop-color="#ffdd86"/><stop offset=".42" stop-color="#966026"/><stop offset=".6" stop-color="#ffe49b"/><stop offset=".82" stop-color="#ae732b"/><stop offset="1" stop-color="#573719"/></linearGradient><path id="arc" d="M20 120A100 100 0 0 1 220 120"/></defs>
+return `<svg class="wheel" viewBox="0 0 240 240"><defs><linearGradient id="brass" x2=".7" y2="1"><stop stop-color="#784714"/><stop offset=".2" stop-color="#ffdd86"/><stop offset=".42" stop-color="#966026"/><stop offset=".6" stop-color="#ffe49b"/><stop offset=".82" stop-color="#ae732b"/><stop offset="1" stop-color="#573719"/></linearGradient></defs>
 <circle cx="120" cy="120" r="118" fill="url(#brass)" stroke="#47270f" stroke-width="3"/><circle cx="120" cy="120" r="111" fill="#312015" stroke="#ffce76"/><circle cx="120" cy="120" r="96" fill="#e0bc7f" stroke="url(#brass)" stroke-width="5"/>
 ${repeat(8,i=>`<g transform="rotate(${45*i} 120 120)"><path d="M120 120L84 33Q120 19 156 33Z" fill="${i==0?'#efae58':i==4?'#9ab6bb':i%2?'#faeac5':'#e9cea0'}" stroke="#906735"/><circle cx="120" cy="16" r="3.8" fill="url(#brass)" stroke="#301b0d" transform="rotate(22.5 120 120)"/><text x="120" y="52" font-size="20" font-family="serif" font-weight="bold" text-anchor="middle" transform="rotate(${-45*i} 120 45)" fill="#352313">${nums[i]}</text><path transform="translate(112 57) scale(.33)" stroke="#765029" stroke-width="4" fill="none" d="${glyphs[i==0?'雾':i==4?'雨':'晴']}"/></g>`)}
-<path d="M47 44A105 105 0 0 1 193 44" fill="none" stroke="#312015" stroke-width="12"/><text fill="#ffdc95" font-size="10" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle">晴朗 10 · 浓雾 5 · 暴雨 0</textPath></text>
+
 ${repeat(64,i=>'<path stroke="#633810" d="M120 27v'+(i%4?4:8)+'" transform="rotate('+i*360/64+' 120 120)"/>')}
 <circle cx="120" cy="120" r="43" fill="#183039" stroke="url(#brass)" stroke-width="5"/><path d="${glyphs.星}" transform="translate(80 80) scale(1.67)" fill="#986832" stroke="#ecc679"/>
 <g id="needle" style="transform:rotate(${wheelAngle}deg)"><path fill="#ffcb74" stroke="#35180c" stroke-width="2" d="M120 55L131 120 120 165 109 120Z"/><path fill="#971f14" d="M120 58L130 120H110Z"/><path fill="#e7522d" d="M120 58V120H110Z"/><circle cx="120" cy="120" r="11" fill="url(#brass)" stroke="#432614" stroke-width="3"/></g></svg>`
@@ -905,27 +959,74 @@ rail.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&rail.scrollWidth>rail
 $('log').innerHTML='<div class="row"><strong>航行日志</strong>'+modes[s.mode]+btn('查看全部','historyLog()')+'</div>'+lines(s.logs.slice(0,2))
 }
 function recipe(c){return [...new Set(c)].map(k=>(k=='食'?'食物':k)+(c.split(k).length-1)).join(' ')}
+const isBasic=c=>c&&Object.hasOwn(materials,c.k)&&c.q>0
 function activeArtisan(){
- if(!solo()&&s.phase!=='交换'&&!inCamp())return
- return s.p.find((q,i)=>q.alive&&q.r===3&&(!(Net.active||inCamp())||s.i===i))
+ if(s.phase!=='交换'&&!inCamp())return
+ return s.p.find(p=>p.alive&&p.r===3)
+}
+function craftIssue(p){
+ if(!p)return '当前不能转换'
+ if(Net.active&&p!==s.p[Net.seat])return '仅限工匠本人操作'
+ if(inCamp()&&p!==P())return '请等待工匠的建造回合'
+ if(solo()&&s.crafted)return '今晚已使用免费转换'
+ if(!solo()&&p.f<1)return '需要至少 1 份食物'
+ if(!p.bag.some(isBasic))return '暂无可转换材料'
+ return ''
+}
+function craftEntry(p){
+ const issue=craftIssue(p)
+ return '<button id="artisanButton" class="mini" onclick="workshop()" '+(issue?'disabled':'')+'>工匠转换 · '+(solo()?'免费':'1 粮')+'</button>'+
+ (issue?'<small class="craft-issue">'+issue+'</small>':'')
 }
 function workshop(){
  const p=activeArtisan()
- if(!p||solo())return
- pop('<h2>工匠 · 物资转换</h2><p>消耗 1 份食物，将 1 单位材料换成另一种。多份材料拆分时需要一个空位。</p><select id="from">'+p.bag.map((c,i)=>materials[c.k]?'<option value="'+i+'">'+label(c)+'</option>':'').join('')+'</select>换成<select id="to">'+Object.entries(materials).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><p id="reason"></p><nav>'+btn('取消','closeM()')+btn('转换 −1 粮','convertUnit()',false,'gold')+'</nav>')
-}
-function convertUnit(){
- const p=activeArtisan()
- if(!p||solo())return
- const index=Number($('from').value),k=$('to').value
- if(Net.active)return Net.act('craft',{index,k})
- if(!convertMaterial(p,index,k))return $('reason').textContent='请检查食物、背包空位，选择不同的材料。'
- closeM();render()
+ if(craftIssue(p)||busy||s.proposal)return
+ const keys=Object.keys(materials)
+ const source=keys.filter(k=>p.bag.some(c=>c.k===k&&isBasic(c)))
+ let from=source[0],target=null,index
+ pop('<div id="craftDialog"><h2>工匠 · 物资转换</h2><p>'+ (solo()?'每晚免费转换一次，独立于漂流拆解。':'消耗工匠自己的 1 份食物，将 1 单位材料转为另一种。')+'</p><b>取出 1 份</b><div class="material-grid" id="from"></div><p>换成 1 份</p><div class="material-grid" id="to"></div><p id="reason" aria-live="polite"></p><nav>'+btn('取消','closeM()')+'<button class="gold" id="convertUnit">'+(solo()?'免费转换':'确认转换 · 1 粮')+'</button></nav></div>')
+ function choices(id,options,selected,onPick){
+  const grid=$(id)
+  grid.replaceChildren()
+  for(const key of options){
+   const b=document.createElement('button')
+   b.dataset.key=key;b.setAttribute('aria-pressed',key===selected)
+   const count=p.bag.reduce((n,c)=>n+(c.k===key?c.q:0),0)
+   b.innerHTML=icon(key)+'<span>'+materials[key]+(id==='from'?' ×'+count:'')+'</span>'
+   b.onclick=()=>{onPick(key);paint()}
+   grid.append(b)
+  }
+ }
+ function paint(){
+  const available=keys.filter(k=>k!==from)
+  if(!available.includes(target))target=available[0]
+  // Prefer a singleton, so a full bag can still convert a whole card.
+  index=p.bag.findIndex(c=>c.k===from&&c.q===1)
+  if(index<0)index=p.bag.findIndex(c=>c.k===from&&isBasic(c))
+  choices('from',source,from,k=>{from=k;target=null})
+  choices('to',available,target,k=>target=k)
+  const blocked=p.bag[index].q>1&&p.bag.length>=cap(p)
+  $('reason').textContent=blocked?'背包已满，无法拆分多份材料':materials[from]+' ×1 → '+materials[target]+' ×1'
+  $('reason').classList.toggle('blocked',blocked)
+  $('convertUnit').disabled=blocked
+ }
+ paint()
+ $('convertUnit').onclick=()=>{
+  if(p!==activeArtisan()||craftIssue(p)||p.bag[index]?.k!==from)return closeM()
+  if(Net.active)return Net.act('convert_unit',{fromIndex:index,targetKey:target})
+  if(!convertMaterial(p,index,target))return paint()
+  closeM();render()
+ }
 }
 function convertMaterial(p,index,k){
+ if(!p||activeArtisan()!==p||!Number.isInteger(index)||!Object.hasOwn(materials,k)||s.proposal)return false
+ if(inCamp()&&p!==P())return false
  const c=p.bag[index]
- if(!c||!materials[c.k]||c.k==k||!p.f||c.q>1&&p.bag.length>=cap(p))return false
- note('工匠消耗 1 粮，将 1 '+c.k+' 转为 1 '+k);p.f--
+ if(!isBasic(c)||c.k===k||c.q>1&&p.bag.length>=cap(p))return false
+ if(solo())return recycle([index],k,true)
+ if(p.f<1)return false
+ note('工匠消耗 1 粮，将 1 '+materials[c.k]+' 转为 1 '+materials[k])
+ p.f--
  if(c.q>1){c.q--;p.bag.push({n:materials[k],k,q:1,extra:true})}
  else{c.k=k;c.n=materials[k]}
  return true
@@ -947,7 +1048,7 @@ atmosphere();$('crew').innerHTML=solo()?profile():s.p.map(plate).join('')
 showBuilt();blueprint();camp(ph)
 let deck='<div class="deck">'+icon('书')+'牌堆 '+s.round+(solo()?' 轮':'/3')+'<br>余 '+s.deck.length+' 张</div>'
 if(ph=='事件'){h='偶数日清晨 · '+events[s.day/2-1][0];actions=btn('查看事件','eventDialog()',false,'gold')}
-if(ph=='天气'){h=wheel+deck;actions=btn('转动转盘，决定天气','spin()',false,'gold')}
+if(ph=='天气'){h=wheel+deck+weatherLegend();actions=btn('转动转盘，决定天气','spin()',false,'gold')}
 if(['搜寻','捕猎'].includes(ph)){
 let percent=limit()?100*sum()/limit():100
 h='<div class="search">'+row('<b>探索 '+sum()+' / '+limit()+'</b>','<small>牌堆 '+s.round+(solo()?' 轮':'/3')+' · 余 '+s.deck.length+' 张</small>')+'<div class="bar"><div class="'+(percent>=90?'danger':percent>=65?'hot':'')+'" style="width:'+Math.min(100,percent)+'%"></div></div>'+riskLine()+(s.meat?'猎物 +'+s.meat+' 粮　':'')+(percent>=90?'谨慎翻牌，超限将失去本次收获':'翻牌寻找物资，收队保留收获')+'<div class="cards">'+s.hand.map((c,i)=>'<div class="find" style="transform:rotate('+(i%3-1)*4+'deg)"><small>'+c.v+' 点 · '+({食:'食物',兽:'野兽',宝:'线索'}[c.k]||'物资')+'</small>'+icon(c.k)+label(c)+'</div>').join('')+'</div></div>'
@@ -957,7 +1058,7 @@ if(ph=='落空'){h='<p>本次收获已弃置。</p>';actions=go('继续','next()
 if(ph=='整理'){h='背包已满，点选要丢弃的牌<div class="cards">'+p.bag.map((c,i)=>btn(label(c),'discard('+i+');render()')).join('')+'</div>'}
 if(ph=='交换'){h='双方可一物换一物，也可以直接进入建造。';actions=btn('交换物资','trade()',s.p.some(q=>!q.alive))+go('进入建造','beginBuilding()')}
 if(ph=='营地建造'){
- h=(s.day==12?'最后的出航机会，入夜海啸将至。':'今晚耗粮 '+cost(p)+' 份。')+' 在点子牌上点击建造。'
+ h=(s.day==12?'最后的出航机会，入夜海啸将至。':'营地已开放。')+' 在点子牌上点击建造。'
  actions=go(s.day==12?'放弃出航，入夜':'扣除口粮，入夜','dusk()')
 }
 else if(ph=='建造'){
@@ -968,13 +1069,17 @@ if(ph=='独行'){h='搭档已经断粮。幸存者可以继续探索。';actions
 if(ph=='夜晚'){h='夜探上限 '+limit()+' 点，仅当晚有效。';actions=btn('休息','next();render()')+go('夜探 −'+nightCost()+' 粮','explore()',p.f<nightCost())}
 if(ph=='结局'&&solo()){h='<h2>'+s.result+'</h2>';actions=btn('查看结算','finale()',false,'gold')}
 else if(ph=='结局'){h='<div class="result-face">'+s.p.map(p=>portrait(p.r)).join('')+'</div><h2>'+s.result+'</h2>';actions=btn('再来一局','setup()',false,'gold')}
-let artisan=activeArtisan()
-if(solo()&&inCamp())h+='<p>'+btn(s.recycled?'拆解已用':'漂流拆解','salvage()',s.recycled)+(artisan?btn(s.crafted?'转换已用':'工匠转换 · 免费','salvage(true)',s.crafted):'')+'</p>'
-else if(artisan&&['交换','建造'].includes(ph))h+='<p>'+btn('工匠转换 · 1 粮','workshop()',!artisan.f||!artisan.bag.some(c=>materials[c.k]),'mini')+'</p>'
-
+const artisan=activeArtisan()
+if(inCamp()&&solo()||artisan){
+ const salvageButton=solo()?btn(s.recycled?'拆解已用':'漂流拆解','salvage()',s.recycled):''
+ h+='<div class="artisan-tools">'+salvageButton+(artisan?craftEntry(artisan):'')+'</div>'
+}
 const heading=ph==='建造'?playerName(s.i)+' · 营地建造（'+name(p)+'）':ph
 $('play').className=ph=='捕猎'?'hunt':''
-$('play').innerHTML=(['天气','搜寻','捕猎'].includes(ph)?h:'<div class="panel"><h3>'+heading+'</h3>'+h+'</div>')+'<nav>'+actions+'</nav>'
+const showForecast=!s.night&&['搜寻','交换','建造','营地建造'].includes(ph)
+const reminder=s.w!=null&&!s.night&&['搜寻','捕猎','整理','交换','落空','营地建造'].includes(ph)?
+ '<div class="ration">今晚口粮 · '+weather[s.w]+' '+(solo()?'':'每人 ')+cost(p)+' 粮</div>':''
+$('play').innerHTML=(showForecast?weatherLegend():'')+(['天气','搜寻','捕猎'].includes(ph)?h:'<div class="panel"><h3>'+heading+'</h3>'+h+'</div>')+reminder+'<nav>'+actions+'</nav>'
 Net.panel()
 if(!$('modal').open&&solo()){if(ph=='事件')eventDialog();if(ph=='结局')finale()}
 }
@@ -990,10 +1095,10 @@ function lobbyMarkup(net,lobby){
  </header>`
  function seat(i){
   const mine=me===i,online=mine?net.connected:net.ready,r=choices[i]
-  const ready=online&&(!lobby||(!same&&(i===0||lobby.ready)))
+  const ready=online&&(!lobby||(!same&&(i===0?(lobby.hostReady??true)||lobby.ready:lobby.ready)))
   const empty=!online&&!mine
   return `<article class="seat-card ${mine?'is-me':''} ${empty?'is-empty':''}">
-   <div class="seat-top"><div>${i?'搭档':'房主'}${mine?'<em>我</em>':''}</div><span class="${online?'linked':''}">${online?'已联机':'未连接'}</span></div>
+   <div class="seat-top"><div>${i?'搭档':'房主'}${mine?'<em>我</em>':''}</div><span class="${online?'linked':''}">${online?'已联机':'未连接'}</span>${i===1&&me===0&&online?btn('请离','Net.kick(this)',false,'kick-guest'):''}</div>
    ${empty?`<div class="seat-empty"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><circle cx="16" cy="10" r="6"/><path d="M4 29a12 10 0 0 1 24 0"/></svg>${lobby&&!i?'等待房主重连…':lobby?'等待搭档登船…':'等待搭档重连…'}${lobby&&i?'<small>把链接发给朋友即可加入</small>':''}</div>`:
     `<div class="seat-middle">${portrait(r)}<div><strong>${roles[r]}</strong><small>${skills[r]}</small></div></div>
     <div class="seat-ready ${ready?'ready':''}">${lobby?(ready?'已准备 ✓':'未准备'):'航行中'}</div>`}
@@ -1172,6 +1277,7 @@ const Net = {
   this.oldAngle=wheelAngle
   this.copiedUntil=0
   this.session=session
+  this.rematch=false
   this.active=true
   this.seat=null
   this.rev=0
@@ -1204,7 +1310,8 @@ const Net = {
   socket.onclose=e=>{
    if(this.socket!==socket)return
    clearInterval(this.heartbeat)
-   if(e.code===4001)return this.leave('该座位已在另一页面恢复')
+   if(e.code===4001)return this.leave(e.reason==='kicked'?'你已被房主移出房间':'该座位已在另一页面恢复')
+   if(e.code===4002)return this.leave('房主已解散房间')
    if(!session.token)return this.leave('连接失败，请核对服务器地址和房号')
    this.ready=this.connected=this.pending=false
    this.ui()
@@ -1218,14 +1325,43 @@ const Net = {
   this.socket.send(JSON.stringify(packet))
   return true
  },
+ kick(button){
+  if(this.seat!==0||!this.ready||this.mode!=='ws')return
+  if(button.dataset.confirm==='1'){
+   button.disabled=true
+   this.send({type:'kick_guest',rev:this.rev})
+   return
+  }
+  button.dataset.confirm='1'
+  button.textContent='确认请离?'
+  setTimeout(()=>{button.dataset.confirm='';button.textContent='请离';button.disabled=false},2000)
+ },
+ again(){
+  if(!this.connected||this.mode!=='ws'||s.phase!=='结局'||this.pending)return
+  if(this.send({type:this.seat===0?'return_lobby':'rematch_request',rev:this.rev})){
+   this.pending=true
+   this.ui()
+  }
+ },
+ ending(){
+  const host=this.seat===0
+  const label=host?'回到候船室（再来一把）':this.rematch?'已申请 · 等待房主开新局':'申请再来一局'
+  const nav=$('play').querySelector('nav')
+  if(!nav)return
+  nav.className='rematch-actions'
+  nav.innerHTML=(host&&this.rematch?'<strong>搭档想再来一局</strong>':'')+
+    btn(label,'Net.again()',!this.connected||this.pending||(!host&&this.rematch),'gold')+btn('退出房间','Net.leave()')
+ },
  leave(message=''){
+  if(!this.active)return
+  if(!message&&this.mode==='ws'&&this.connected)this.send({type:this.seat===0?'close_room':'leave_room'})
   clearTimeout(this.retry);clearInterval(this.heartbeat)
   const socket=this.socket
   this.socket=null
   socket?.close()
   this.active=this.connected=this.ready=this.synced=this.pending=false
   try{sessionStorage.removeItem(this.sessionKey)}catch{}
-  if(!message&&/^https?:$/.test(location.protocol)){
+  if(/^https?:$/.test(location.protocol)){
    const url=new URL(location.href)
    url.searchParams.delete('room');url.searchParams.delete('mode');url.hash=''
    history.replaceState(null,'',url)
@@ -1295,11 +1431,12 @@ const Net = {
   bar.hidden=false
   bar.innerHTML=this.mode==='relay'?btn('接力 · '+(s.i===this.seat?'轮到你':'待发搭档'),'Relay.copy(true)')+btn('粘贴回传链接','Relay.paste()')+btn('退出房间','Net.leave()'):btn('云端 · '+this.session.roomCode,'Net.copy()')+
    '<span class="'+(this.ready?'paired':this.connected?'waiting':'offline')+'">● '+(this.ready?'已联机':this.connected?'等待搭档':this.session.token?'重连中':'连接中')+'</span>'+
-   btn('房间','Net.room()')+btn('退出房间','Net.leave()')
+   btn('房间','Net.room()')+btn(this.seat===0?'解散房间':'退出房间','Net.leave()')
   const locked=!this.synced||!this.ready||this.pending||busy||s.lobby||s.proposal||s.i!==this.seat
   if(locked)document.querySelectorAll('#play button,#shop button').forEach(b=>b.disabled=true)
   $('turnNotice')?.remove()
   let msg=!this.synced?'正在获取进度':!this.ready?'等待搭档连接':s.lobby?'进入房间选角':s.proposal?'等待确认':s.i!==this.seat?'等待对方（'+name(P())+'）操作…':''
+  if(s.phase==='交换'&&this.ready&&s.p[this.seat]===activeArtisan()&&!s.proposal)msg='交换阶段 · 可使用工匠转换'
   if(msg&&s.phase!=='结局'){
    const div=document.createElement('div')
    div.id='turnNotice'
@@ -1307,6 +1444,10 @@ const Net = {
    $('play').prepend(div)
   }
   if(this.mode==='relay')Relay.panel()
+  if(this.synced&&this.mode==='ws'&&s.phase==='结局')this.ending()
+  if(this.synced&&this.ready&&!busy&&!this.pending&&!s.proposal&&$('artisanButton')){
+   $('artisanButton').disabled=!!craftIssue(activeArtisan())
+  }
  },
  panel(){
   if(!this.active)return
@@ -1314,6 +1455,7 @@ const Net = {
    $('play').innerHTML='<div class="panel"><h3>线上联机</h3><p>等待双方准备</p></div>'
   }else{
    const nav=$('play').querySelector('nav')
+   if(this.mode==='ws'&&s.phase==='结局')return this.ui()
    const actions={
     '天气':['spin'],'搜寻':['collect','flip'],'捕猎':has(P(),9)?['repel','spin']:['spin'],
     '落空':['next'],'交换':['trade','begin'],'建造':[canPass()?'pass':'dusk'],
@@ -1330,6 +1472,14 @@ const Net = {
  },
  async receive(m,socket){
   if(m.type==='pong')return
+  if(m.type==='kicked'||m.type==='room_closed')return this.leave(m.msg)
+  if(m.type==='rematch_request'){
+   if(m.rev===this.rev&&s.phase==='结局'){
+    this.rematch=true;this.pending=false;this.ui()
+    if(this.seat===0)this.toast('搭档想再来一局')
+   }
+   return
+  }
   if(m.type==='error'){
    if(m.fatal)return this.leave(m.msg)
    this.pending=false;this.toast(m.msg);render();return
@@ -1341,7 +1491,7 @@ const Net = {
    this.connected=true
    if(!m.state&&this.seat===0){
     fresh(0,1,'coop',false,true)
-    s.lobby={roles:[0,1],ready:false}
+    s.lobby={roles:[0,1],ready:false,guestReady:false,hostReady:true}
     this.publish(null)
     return
    }
@@ -1361,7 +1511,7 @@ const Net = {
    if(m.rev!==this.rev||!this.authorize(1,m.action,m.payload))this.send({type:'reject'})
    return
   }
-  if(!['welcome','state_sync','restore'].includes(m.type))return
+  if(!['welcome','state_sync','restore','lobby_state'].includes(m.type))return
   // Keep network text out of generated markup and event handlers.
   if(!safeState(m.state))throw Error('Invalid snapshot')
   if(m.type==='state_sync'&&m.rev<=this.rev)return
@@ -1371,12 +1521,13 @@ const Net = {
   if(this.socket!==socket)return
   const old=s
   s=m.state
+  this.rematch=!!m.rematch
   this.synced=true
   this.pending=false
   this.rev=m.rev
   checkpoint()
   wheelAngle=s.angle||0
-  if(old.lobby||old.proposal||s.proposal)closeM()
+  if(old.lobby||old.proposal||s.proposal||s.lobby||$('craftDialog')&&$('modal').open)closeM()
   settle()
   if(s.lobby)this.room()
   if(s.proposal&&s.proposal.from!==this.seat)this.confirm()
@@ -1467,9 +1618,9 @@ function applyOnline(seat,action,data){
   const lobby=s.lobby
   if(action==='role'&&Number.isInteger(data)&&roles[data]){
    lobby.roles[seat]=data
-   lobby.ready=false
+   lobby.ready=lobby.guestReady=false
   }else if(lobby.roles[0]===lobby.roles[1])return false
-  else if(action==='ready'&&seat===1)lobby.ready=true
+  else if(action==='ready'&&seat===1)lobby.ready=lobby.guestReady=true
   else if(action==='start'&&seat===0&&lobby.ready)fresh(...lobby.roles,'coop',false,true)
   else return false
   return null
@@ -1483,6 +1634,9 @@ function applyOnline(seat,action,data){
   if(!validSwap(req.items))return false
   executeSwap(req.items)
   return null
+ }
+ if(action==='convert_unit'){
+  return convertMaterial(s.p[seat],data?.fromIndex,data?.targetKey)?null:false
  }
  if(s.i!==seat||!P().alive||s.phase==='结局')return false
  const ph=s.phase
@@ -1509,9 +1663,7 @@ function applyOnline(seat,action,data){
  else if(action==='rest'&&ph==='夜晚')next()
  else if(action==='quit'&&ph==='独行')end('放弃离岛')
  else if(action==='continue'&&ph==='独行')s.phase='夜晚'
- else if(action==='craft'&&activeArtisan()===P()&&Number.isInteger(data?.index)&&Object.hasOwn(materials,data.k)){
-  if(!convertMaterial(P(),data.index,data.k))return false
- }else if(action==='build'&&Number.isInteger(data)&&!ideas[data]?.[4]){
+ else if(action==='build'&&Number.isInteger(data)&&!ideas[data]?.[4]){
   if(!pay(data,seat,true))return false
  }else if(action==='coop_build_req'&&Number.isInteger(data?.id)&&ideas[data.id]?.[4]){
   const preview=pay(data.id,seat)
