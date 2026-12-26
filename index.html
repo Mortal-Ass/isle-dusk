@@ -1,0 +1,1531 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="assets/role_0.png"><title>孤岛余晖 2.0：十二日求生</title>
+<style>:root {
+  --bg-sky-top: #102430;
+  --bg-sky-mid: #274857;
+  --bg-horizon-glow: #E8A25B;
+  --bg-horizon-core: #F7D488;
+  --bg-ocean-deep: #0B1821;
+  --bg-wood-dark: #2B1E14;
+  --bg-wood-mid: #4A3222;
+  --bg-wood-light: #6B4A31;
+
+  --brass-bright: #F3C46D;
+  --brass-mid: #C9913F;
+  --brass-dark: #6E4A1C;
+  --brass-shadow: #3A250C;
+  --wax-red: #8E2E24;
+  --wax-red-dark: #5A1A13;
+
+  --parchment-bg: #F4E9CE;
+  --parchment-edge: #D9C398;
+  --parchment-ink: #2C2218;
+  --parchment-muted: #66523C;
+  --blueprint-bg: #17364A;
+  --blueprint-grid: rgba(168, 210, 232, 0.14);
+  --blueprint-line: #DCE8F0;
+
+  --card-shared: #4B89A8;   /* 蓝牌共享建筑 */
+  --card-personal: #63965A; /* 绿牌个人物品 */
+  --danger-amber: #E86A33;
+  --danger-red: #C73E3A;
+
+  --text-gold: #F0C97E;
+  --text-cream: #F6ECD8;
+  --text-muted: #B8AE9A;
+
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", serif;
+  --font-ui: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}*{box-sizing:border-box}body{margin:0;background:#102430;color:var(--text-cream);font:14px/1.42 var(--font-ui)}h1,h2,h3,p{margin:0}h1,h2,h3,.goal-banner,.idea strong{font-family:var(--font-display)}button,select{font:inherit;color:inherit;background:linear-gradient(#503821,#24190f);border:1px solid #9b743d;border-radius:6px;cursor:pointer;padding:7px 12px;touch-action:manipulation}button:hover:enabled{filter:brightness(1.2)}button:active:enabled{transform:translateY(2px)}button:disabled{cursor:default;color:#c5b79e}svg.ico{height:1.2em;width:1.2em;vertical-align:-.22em}b,h1,h3,.stats{color:var(--text-gold)}small{color:#d2c3a9}#bay,#bay>svg,#air,#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#bay{overflow:hidden;background:radial-gradient(ellipse at 67% 36%,#ffdc86,transparent 38%),linear-gradient(#102430,#456175 13%,#dc8056 31%,#ffca70 40%,#44575b 40%,#163240 58%,#091520)}#air{transition:background-color 1s}#air:after{content:'';position:absolute;inset:-50%}[data-weather=fog] #air{background-color:rgba(190,210,220,.24)}[data-weather=fog] #air:after{background:radial-gradient(ellipse 45% 6% at 42% 44%,#e7ffff99,transparent),radial-gradient(ellipse 35% 5% at 66% 50%,#d6e4e599,transparent);animation:drift 15s infinite alternate}[data-weather=storm] #air{background-color:rgba(7,18,26,.48)}[data-weather=storm] #air:after{background:repeating-linear-gradient(112deg,transparent 0 17px,#afdcef33 18px,transparent 19px 44px);background-size:100% 90px;animation:rain .42s infinite linear}[data-weather=night] #air{background-color:rgba(8,16,34,.56)}#lamp{animation:light 3s infinite alternate}[data-weather=night] #lamp{filter:drop-shadow(0 0 24px orange)}#bay i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffd28a;box-shadow:0 0 7px orange;animation:float 15s infinite linear}
+@keyframes float{from{transform:translate(-20px,15vh);opacity:0}50%{opacity:1}to{transform:translate(60px,-24vh);opacity:0}}@keyframes drift{to{transform:translateX(14%)}}@keyframes rain{to{background-position:-36px 90px}}@keyframes light{from{opacity:.6}to{opacity:1}}
+.game-shell{position:relative;z-index:1;height:100vh;overflow:hidden;display:grid;grid-template-rows:56px minmax(0,1fr);max-width:1440px;margin:auto}.topbar,.row,nav,.stats,.tools{display:flex;align-items:center;justify-content:space-between;gap:7px}.topbar{padding:0 28px;background:linear-gradient(90deg,transparent,#deb063,transparent) bottom/100% 1px no-repeat}.topbar button{height:34px;padding:0 10px;background:#251c15db}.topbar button svg{margin-right:5px}h1{font-size:24px;letter-spacing:.12em}#day{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(#9f3529,#6e1f17);border:1px solid #c5734e;border-radius:24px;padding:5px 16px 5px 40px;box-shadow:0 3px 8px #150b06aa}#day svg{position:absolute;left:-3px;top:-3px;border-radius:50%;background:#942d20;color:#ffcd85;padding:6px;width:36px;height:36px;box-shadow:inset 0 0 0 2px #b55536,inset 0 0 0 4px #66190d,1px 2px 5px #240f07}
+.stage{display:grid;grid-template-columns:minmax(430px,47%) minmax(0,1fr);gap:28px;padding:10px 28px 18px;min-height:0}.col-left,.col-right{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0;min-width:0}.col-right{justify-content:flex-end;gap:16px}
+#crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.plate,.goal-banner,.deck,.panel{background:linear-gradient(#3d2b1f,#261a12);border:2px solid #8a6533;box-shadow:0 5px 12px #11090188,inset 0 0 10px #10060099;border-radius:7px;position:relative}.plate{padding:10px 12px 8px}.plate:before{content:'';position:absolute;inset:3px;background:radial-gradient(#ffce79,#87551d 65%,transparent 70%) 0 0/5px 5px;background-repeat:space;pointer-events:none;clip-path:polygon(0 0,5px 0,5px 100%,0 100%,0 0,100% 0,100% 100%,calc(100% - 5px) 100%,calc(100% - 5px) 0);height:5px}.active{border-color:#f3c46d;box-shadow:0 0 14px #f3c46d52}.portrait{width:46px;height:52px;background:linear-gradient(#f5e4bb,#ba9663);border:2px groove #bc9757;border-radius:24px 24px 6px 6px;float:left;margin-right:10px;color:#392313}.info{overflow:hidden}.info b{font: bold 17px var(--font-display)}.stats{font-size:13px;justify-content:start;gap:13px}.bag{clear:both;font-size:12px;color:#e7d2aa;margin-top:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;cursor:pointer}.bag span,.tags span{background:#a0794333;padding:1px 4px;border-radius:3px;margin-right:3px}.warn{position:absolute;right:4px;bottom:4px;background:#902819;padding:1px 5px;border-radius:3px;font-size:12px}.risk{animation:alarm 1.3s infinite alternate}@keyframes alarm{to{box-shadow:0 0 18px #ff511e;border-color:#ff7847}}
+.goal-banner{width:92%;margin:0 auto;text-align:center;font-size:17px;font-weight:bold;padding:3px;background:#33251a;color:#ffdf9e}.goal-banner small{display:block;font:11.5px/1.45 var(--font-ui);color:var(--text-muted)}.goal-banner:after,.goal-banner:before{content:'';position:absolute;top:-16px;left:8%;height:21px;width:5px;border-radius:6px;background:repeating-linear-gradient(40deg,#896135 0 2px,#e2ba7f 2px 4px);box-shadow:0 0 2px black}.goal-banner:after{left:auto;right:8%}
+#play{flex:1;min-height:0;text-align:center;position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;align-items:center;text-shadow:0 1px 4px #000}.wheel{display:block;width:min(248px,33vh);height:auto;filter:drop-shadow(0 6px 6px #130c09aa)}#needle{transform-origin:120px 120px;transition:transform 1s cubic-bezier(.16,.61,.18,1)}.deck{position:absolute;right:2%;top:15%;font-size:12px;padding:9px;color:#f1d49a;box-shadow:3px 3px #b6945f,5px 6px #402510}.deck svg{display:block;margin:0 auto 5px;width:26px;height:26px}.gold{height:44px;min-width:240px;background:linear-gradient(#f8d488,#d9963a 55%,#b57224);border:2px solid #fff0c4;color:#2a1a0b;box-shadow:0 0 18px #f3c46d73,0 4px 0 #5e3a12;font-weight:bold;font-size:16px}nav{justify-content:center;padding:4px 0}.panel{padding:16px;max-height:100%;overflow:auto;max-width:100%}.panel p{margin-top:8px}
+.search{width:95%;max-height:75%;overflow:auto;padding:12px;background:#0b1821bf;border-radius:12px}.bar{height:12px;background:#100d0a;border-radius:5px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:repeating-linear-gradient(90deg,transparent 0 18px,#20170966 18px 20px),#efb656}.bar .hot{background-color:#e86a33}.bar .danger{background-color:#c73e3a;animation:light .6s infinite alternate}.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:8px}.find{background:linear-gradient(120deg,#ffefc9,#d8ba83);border:3px double #95642e;color:#332316;text-shadow:none;width:86px;margin:-3px;text-align:center;padding:6px 2px;border-radius:6px;box-shadow:1px 3px 7px #0006;font-size:13px}.find svg.ico{display:block;margin:auto;width:46px;height:46px}.find small{color:#634731}.hunt .wheel{width:min(210px,27vh)}.hint{background:#19110de6;padding:4px 10px;border-radius:8px;color:#ffe3a2}
+.boat-blueprint{display:flex;gap:14px;align-items:center;border:1.5px solid #dce8f073;padding:10px 18px;background:linear-gradient(90deg,var(--blueprint-grid) 1px,transparent 1px),linear-gradient(var(--blueprint-grid) 1px,transparent 1px),#17364a;background-size:16px 16px;color:#dce8f0;box-shadow:0 5px 12px #0006}.boat-blueprint>svg{width:76px;flex:none}.boat-blueprint small{color:#bdd6e2}.boat-blueprint>div{flex:1}.boat-blueprint span{margin-right:12px}.boat-blueprint em{font-style:normal;color:#ffda7c}
+#shop{background:linear-gradient(transparent,#190d06a8 16%,#200e0566);padding-top:18px}#shop h3{font-size:20px;text-shadow:0 2px 5px #000;display:flex;align-items:center;gap:12px;flex:1;justify-content:center}#shop h3:before,#shop h3:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#ffc975,transparent)}.mini{border-radius:22px;color:#ffda89;padding:6px 14px}.rail{display:flex;gap:12px;padding:14px 4px 0;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b18342 #321e0f}.rail>*:first-child{margin-left:auto}.rail>*:last-child{margin-right:auto}.shelf{height:14px;border-top:3px solid #b0824d;background:repeating-linear-gradient(2deg,#4a2c1b,#75472a 3px,#492816 5px);box-shadow:0 6px 7px #100901;border-radius:3px}
+.idea{--edge:#63965a;--ink:#436b3b;background:linear-gradient(#f7eed8,#ebdcb8);flex:none;width:clamp(146px,min(14vw,22vh),198px);aspect-ratio:3/4;text-align:center;position:relative;border-radius:6px;box-shadow:0 3px 9px #110900aa,inset 0 0 14px #ae763d66;color:#2c2218;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:11px 4px;transition:.22s}.idea.blue{--edge:#4b89a8;--ink:#2b4f5c}.idea:before{content:'';position:absolute;inset:5px;border:1.5px solid var(--edge);pointer-events:none}.corner{position:absolute;inset:2px;color:var(--edge);background:linear-gradient(45deg,transparent 24%,currentColor 25% 75%,transparent 76%) 0 0/8px 8px no-repeat;pointer-events:none}.corner:nth-child(2){transform:scaleX(-1)}.corner:nth-child(3){transform:scaleY(-1)}.corner:nth-child(4){transform:scale(-1)}.idea strong{font-size:15px}.idea small{color:#66523c;font-size:12px}.idea svg.ico{width:45%;height:36%;color:#543a24;filter:drop-shadow(1px 2px #c89c6277)}.idea footer,.idea button{color:#fff6dd;background:var(--ink);font-size:12px;padding:2px 10px;border-radius:3px}.idea button{height:28px;width:calc(100% - 16px);box-shadow:0 0 6px #c98029}.idea button:disabled{background:#655a47;color:#f6ecd8;box-shadow:none}.tags{font-size:12px}.tags span{margin:1px;padding:2px 3px}.idea:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 9px 16px #0007}
+#log,dialog{background:linear-gradient(#e8d6b0,#d6be8e);color:#2c2218;box-shadow:inset 0 0 18px #8b542580,0 5px 14px #0006}#log{height:110px;padding:10px 22px;border-inline:7px ridge #ad7943;border-radius:6px;font-size:13px}#log strong{font: bold 17px var(--font-display)}#log button{padding:3px 8px;font-size:12px}.line{border-bottom:1px dashed #6b411e44;padding:5px 0}dialog{width:min(460px,94vw);max-height:87dvh;border:7px ridge #764c26;border-radius:10px;padding:16px}dialog::backdrop{background:#070e15b8;backdrop-filter:blur(4px)}dialog p{margin:12px 0}dialog b,dialog small{color:#632b12}dialog h2{font-size:20px;padding:4px 38px 12px 0;border-bottom:1px solid #915e32}dialog button,select{color:#ffeac4}dialog .gold{min-width:0}.x{position:absolute;top:10px;right:10px;padding:1px 10px;font-size:21px}select{width:100%;appearance:none;background:#332013 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath fill='%23edc175' d='M0 0h14L7 9Z'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:28px;margin:5px 0;color-scheme:dark}option{background:#332013}.sel{color:#331e0a;background:#f4be61}
+
+.plate:before{height:auto;background:radial-gradient(circle,#ffdb8f,#905d24 67%,transparent 70%) 0 0/5px 5px no-repeat,radial-gradient(circle,#ffdb8f,#905d24 67%,transparent 70%) 100% 0/5px 5px no-repeat,radial-gradient(circle,#ffdb8f,#905d24 67%,transparent 70%) 0 100%/5px 5px no-repeat,radial-gradient(circle,#ffdb8f,#905d24 67%,transparent 70%) 100% 100%/5px 5px no-repeat;clip-path:none}
+@media(max-width:1023px){.stage{padding:10px;gap:12px;grid-template-columns:52% minmax(0,1fr)}.portrait{width:34px;height:42px;margin-right:4px}.stats{gap:5px}.plate{padding:8px}.deck{right:0}.wheel{max-width:57%}.info small{font-size:10px}.topbar{padding:0 12px}.topbar button{padding:0 6px}.gold{min-width:190px}}
+@media(max-width:720px),(max-height:650px){.game-shell{display:block;height:auto;min-height:100vh;overflow-y:auto;max-width:650px}.topbar{height:52px;padding:0 12px}.topbar button{font-size:12px;padding:0 6px}.topbar button svg{display:none}h1{font-size:16px;letter-spacing:1px}#day{font-size:11px;padding:4px 7px 4px 23px}#day svg{width:24px;height:24px;padding:4px;top:0}.tools{gap:3px}.stage{display:flex;flex-direction:column;gap:12px;padding:14px 10px 24px}.col-left,.col-right{display:contents}.goal-banner{order:1}#crew{order:2;gap:6px}.info b{font-size:14px}.info small{font-size:10px}.stats{font-size:11px;gap:5px}.bag{font-size:11px}.portrait{width:32px;height:40px}#play{order:3;min-height:280px}.wheel,.hunt .wheel{width:210px;max-width:61%}.deck{font-size:10px;padding:5px}#play nav{width:100%}#play nav button{min-width:0;flex:auto}#shop{order:4;padding-top:4px}.rail{scroll-snap-type:x mandatory}.idea{width:150px;scroll-snap-align:start}.boat-blueprint{order:5;padding:8px;gap:5px;font-size:12px}.boat-blueprint span{margin-right:6px}.boat-blueprint>svg{width:64px}#log{order:6;font-size:12px;padding:10px;height:auto;min-height:108px}.search{max-height:330px}.panel{max-height:350px}}
+@media(max-width:365px){h1 svg,.portrait{display:none}#day{left:46%}.topbar{padding:0 6px}.boat-blueprint>svg{width:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#log button{color:#ffe3a6}.risk .bag{padding-right:80px}.warn{bottom:7px;font-weight:bold}.wheel{text-shadow:none}.stats svg.ico{width:14px;height:14px}.idea .corner{background:radial-gradient(closest-side,currentColor 99%,transparent) 0 0/8px 8px no-repeat;clip-path:polygon(4px 0,8px 4px,4px 8px,0 4px)}
+#shop{background:radial-gradient(ellipse at 50% 66%,#170e06bd,transparent 72%)}#shop h3{text-shadow:0 1px 3px black,0 0 8px #000}.boat-blueprint small{overflow-wrap:anywhere}.plate .info small{white-space:nowrap}.bag i{color:#c7b293}
+@media(max-width:720px){.risk .bag{padding-right:0;margin-bottom:21px}.warn{left:8px;right:auto;bottom:5px}.plate{align-self:start}.info small{font-size:10px}.stats{gap:4px}.stats svg.ico{width:12px;height:12px}#bay>svg:first-child{width:160%;left:-47%}#lamp{transform:translate(115px,638px) scale(1.6,1)}#crew{align-items:start}.boat-blueprint div.row{flex-wrap:wrap}.deck{top:9%}}
+
+#tide{position:fixed;inset:0;pointer-events:none;transition:background 1s}
+#tide svg{position:absolute;top:21%;width:114%;height:27%;opacity:0;animation:sea 8s infinite alternate ease-in-out}
+#tide:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 33% 10% at 57% 13%,#26323dab,transparent),radial-gradient(ellipse 46% 13% at 86% 15%,#102530b0,transparent);opacity:0;animation:drift 9s infinite alternate}
+[data-tide="2"] #tide:before{opacity:.58}
+:is([data-tide="3"],[data-tide="4"],[data-tide="5"]) #tide:before{opacity:1}
+[data-tide="2"] #tide svg{opacity:.32;animation-duration:5s}
+[data-tide="3"] #tide svg{opacity:.65;top:18%;animation-duration:4s}
+[data-tide="3"] #day{color:#ffd09f}
+:is([data-tide="4"],[data-tide="5"]) #tide{background:linear-gradient(#400e21a8,#b43d233b,transparent 75%)}
+:is([data-tide="4"],[data-tide="5"]) #tide svg{opacity:.9;top:15%;animation-duration:2s}
+:is([data-tide="4"],[data-tide="5"]) #tide:before{animation-duration:1.8s}
+html:not([data-tide="5"]) .surge{display:none}
+#day i{position:absolute;height:3px;bottom:-2px;left:0;background:#ffdc83;border-radius:3px}
+[data-tide="4"] #day,[data-tide="5"] #day{animation:alarm 1s infinite alternate;background:#ae271b}
+@keyframes sea{from{transform:translateX(-10%)}to{transform:translateY(-8px)}}
+.captain{grid-column:1/-1}.captain .portrait{width:56px;height:64px}.captain strong{color:#ffcf7b;font-size:20px}.captain b{font:bold 19px var(--font-display)}
+.slots,.seals{display:flex;gap:5px;padding:0;background:transparent;border:0;flex-wrap:wrap}.slots span{width:32px;height:32px;border-radius:5px;border:1px solid #af8547;background:#25170d;color:#ffd689;position:relative;display:grid;place-items:center}.slots span:empty{border-style:dashed;opacity:.65}.slots sub{position:absolute;right:0;bottom:-2px;background:#452916;border-radius:3px}
+.seals{flex:none}.seals i,.stamp{display:inline-block;border-radius:30px;background:#483629;color:#b9a287;padding:5px;box-shadow:inset 0 0 0 2px #91673a}.stamp{padding:6px 8px;margin:2px;font-size:12px}.lit{background:#972b1f!important;color:#ffda87!important;box-shadow:inset 0 0 0 2px #dea254,0 0 7px #ea9e535c!important}
+.captain>small{color:#ffba86}.boat-blueprint button{padding:4px 10px;font-size:13px}.launch{background:#ffcd7b;color:#39210a}.gold:disabled{color:#654b37;filter:saturate(.25)}.ending{width:100%;border-radius:5px}.forecast{margin:6px 0}.forecast strong{display:inline-block;padding:3px 12px;border-radius:20px;text-shadow:none;color:#fff}.level0{background:#6e9b64}.level1{background:#f3c46d;color:#39230b!important}.level2{background:#e86a33;color:#271306!important}.level3{background:#c73e3a;animation:alarm .9s infinite alternate}
+#play .panel button{margin:4px}.boat-blueprint small{display:block;max-height:36px;overflow:auto}dialog nav{flex-wrap:wrap}dialog #events{accent-color:#883322}
+@media(max-width:1100px){.slots{gap:3px}.slots span{width:25px;height:27px}.seals{gap:2px}.seals i{padding:3px}.captain .portrait{width:44px;height:54px}.captain b,.captain strong{font-size:16px}}
+@media(max-width:720px){#day{padding:4px 7px;font-size:10px;white-space:nowrap}html[data-tide="0"] #day{padding-left:23px}.captain .portrait{display:block;margin-right:7px}.captain small{font-size:11px}.captain{padding:10px}.slots span{width:23px}.seals i{font-size:11px}.captain .row{gap:3px}.forecast{font-size:12px}.search{width:100%}.boat-blueprint small{max-height:none}#play .panel{padding:10px}.deck{right:0;top:4%}}
+@media(max-width:385px){h1 svg{display:none}h1{font-size:14px}#day{left:44%}.topbar{padding:0 5px}.topbar button{padding:0 4px}.captain .portrait{display:none}.seals i{font-size:10px}}
+
+#speaker{padding:0 8px;color:#ffdc9c;display:inline-grid;place-items:center}
+#speaker svg{display:block;width:18px;height:18px;margin:0}
+#speaker[aria-pressed=true]{color:#b5a188}
+.idea strong{font:700 16px/1.3 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.045em}
+.idea small{color:#523d29}
+.equipped,.structures{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#95774f transparent}
+.equipped{clear:both;padding-top:5px}
+.equipped span,.structures span,.equipped small{flex:none;white-space:nowrap;font-size:12px}
+.equipped span,.structures span{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:5px;background:#2b4628;color:#ecf8d9;border:1px solid #74915c}
+.equipped .ico,.structures .ico{width:17px;height:17px}
+#built{display:flex;align-items:center;gap:10px;min-width:0;min-height:42px;padding:6px 10px;background:linear-gradient(170deg,#17383bfa,#102328ef);border:1px solid #977546;border-radius:6px;box-shadow:inset 0 0 10px #091919,0 3px 9px #160b05a1}
+#built strong{flex:none;font-size:13px;color:#f0cb87}
+.structures{flex:1}
+.structures small{width:100%;border:1px dashed #99ab9980;border-radius:4px;padding:3px;text-align:center}
+.structures span{background:#1d4350;border-color:#547989;color:#e6eff1}
+.plate .warn{position:static;display:inline-block}
+.plate .bag{padding-right:0;margin-bottom:0}
+#play{position:relative;isolation:isolate}
+#play nav{flex:none}
+#play .search{min-height:0}
+#play .wheel{min-height:0;flex-shrink:1;max-height:calc(100% - 65px)}
+#play.hunt .wheel{max-height:calc(100% - 108px)}
+.reveal{position:absolute;inset:0 0 60px;display:grid;place-items:center;perspective:800px;z-index:4;background:radial-gradient(ellipse,#051723db,transparent 72%);pointer-events:none}
+.flip{position:relative;width:116px;height:158px;transform-style:preserve-3d;animation:tremble .24s ease-in-out}
+.turn .flip{animation:turn .36s ease-in-out forwards}
+.back,.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backface-visibility:hidden;border:5px double #d5ad66;border-radius:9px;box-shadow:0 9px 22px #060e14a6}
+.back{color:#ffda8c;background:repeating-linear-gradient(45deg,#183841 0 5px,#203e48 5px 7px)}
+.face{transform:rotateY(180deg);background:linear-gradient(150deg,#fff1cf,#ddc190);color:#352715;text-shadow:none;font-size:16px}
+.face b{color:#6a351d}.flip svg.ico{height:56px;width:56px}
+.turn.beast .flip,.turn.treasure .flip{transform:rotateY(180deg);animation:strike .38s ease-out}
+.beast .face{--flash:#ee4326}.treasure .face{--flash:#ffd153}
+.beast .face,.treasure .face{animation:shine .45s ease-out}
+html:is([data-pressure="2"],[data-pressure="3"]) body:after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 8vmin #d461224d;animation:breathe 2s infinite alternate}
+html[data-pressure="3"] body:after{box-shadow:inset 0 0 12vmin #a40f0fb3;animation:heartbeat 1.25s infinite}
+[data-pressure="3"] .draw:enabled{color:#fff8e2;background:linear-gradient(#ed8231,#b3321a 65%,#862015);box-shadow:0 3px #611906,0 0 16px #e25024a1;animation:pump 1.25s infinite}
+[data-pressure="3"] .bank{border-color:#ffdb92;background:linear-gradient(#936633,#5e3b1e);color:#fff2b8;font-weight:700}
+.crash{animation:shock .28s ease-in-out}.crash .find,.crash .reveal{animation:fall .35s ease-in forwards}
+.banking .find{animation:gain .34s ease-out forwards}
+.bounce .stats,.bounce strong,.bounce .slots{animation:popStat .45s ease-out}
+@keyframes tremble{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-2deg) translateX(-2px)}50%{transform:rotate(2deg) translateX(2px)}}
+@keyframes turn{to{transform:rotateY(180deg)}}
+@keyframes strike{0%{transform:rotateY(180deg) scale(1.12)}100%{transform:rotateY(180deg)}}
+@keyframes shine{from{border-color:var(--flash);box-shadow:0 0 34px 9px var(--flash)}}
+@keyframes breathe{from{opacity:.35}to{opacity:.95}}
+@keyframes heartbeat{0%,24%,100%{opacity:.45}10%,34%{opacity:.94}55%{opacity:.3}}
+@keyframes pump{10%,34%{transform:scale(1.035)}0%,24%,55%,100%{transform:none}}
+@keyframes shock{20%,60%{transform:translateX(-5px);box-shadow:inset 0 0 0 3px #d83722,0 0 18px #dd3926}40%,80%{transform:translateX(5px)}}
+@keyframes fall{to{transform:translateY(60px) rotate(6deg);opacity:0}}
+@keyframes gain{40%{filter:brightness(1.45)}100%{transform:translateY(-45px);opacity:0}}
+@keyframes popStat{35%{transform:translateY(-4px) scale(1.08);color:#fff4a8}}
+@media(min-width:721px) and (max-height:780px){.col-left{gap:7px}.plate{padding:7px 10px}.boat-blueprint{padding:6px 12px}.equipped span{padding:1px 5px}}
+@media(max-width:720px),(max-height:650px){#built{order:4;flex-direction:column;gap:4px;align-items:stretch;padding:6px 9px}.structures{flex:auto}#built strong{text-align:left}.col-right #shop{order:5}.boat-blueprint{order:6}#log{order:7}#speaker{padding:0 4px}#speaker svg{width:15px}.topbar button{padding:0 4px}.topbar h1{font-size:15px}.topbar h1 svg{display:none}#day{left:43%}.equipped{gap:3px}.equipped span{font-size:11px;padding:2px 3px}.equipped small{font-size:10px}.reveal{inset:0 0 58px}}
+@media(max-width:365px){#day{left:40%;font-size:9px}#day svg{display:none}html[data-tide="0"] #day{padding:4px}.topbar button{font-size:11px}.topbar h1{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.turn .flip{transform:rotateY(180deg)}body:after{animation:none!important}}
+#play.handoff .panel{animation:handoff .55s ease-out}
+#play.handoff h3{color:#ffde94}
+@keyframes handoff{from{opacity:.45;transform:translateX(16px);box-shadow:0 0 25px #efb456}to{opacity:1;transform:none}}
+@media(max-width:420px){#play .panel h3{font-size:16px}#play nav .gold{font-size:15px;padding-inline:6px}}
+#onlineBar{position:fixed;z-index:6;top:0;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:10px;background:#21170ff2;height:36px;font-size:13px}
+#onlineBar[hidden]{display:none}#onlineBar button{padding:3px 9px;color:#ffd998}
+.online .game-shell{padding-top:36px}.paired{color:#97d893}.waiting{color:#fcc063}.offline{color:#fa866b}
+#netToast:not(:empty){position:fixed;bottom:8%;left:50%;transform:translateX(-50%);background:#241c11;color:#ffdb88;z-index:9;padding:10px;border-radius:6px}
+#turnNotice{font-size:13px;background:#16282bef;padding:5px 14px;border-radius:16px;color:#ffda86;animation:light 1.4s infinite alternate}
+.online .wheel{max-height:calc(100% - 108px)!important}.online .hunt .wheel{max-height:calc(100% - 150px)!important}
+#modal input[type=text],#roomInput,#wsBase{border:1px solid #916534;background:#322217;color:#fff0ce;padding:10px;border-radius:6px;width:60%;font:inherit}
+#modal details{margin-top:16px}#wsBase{width:100%;margin-top:8px}#netError{color:#921d11}
+#modal .connect{width:100%;margin-top:12px;background:#204955;color:#fff1d5}
+@media(max-width:720px){#onlineBar{gap:5px;font-size:11px}#onlineBar button{padding:4px 6px}}
+dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;padding:0;border-radius:14px;overflow:hidden;border:2px solid #8a6533;background:linear-gradient(#f3e5c5,#e1c896);box-shadow:0 24px 60px #000a,inset 0 0 0 1px #fff4d699;color:#2c2218}
+.lobby-modal[open]{display:flex;flex-direction:column}
+.lobby-head,.lobby-head>div,.seat-top,.seat-middle,.lobby-footer,.lobby-title,.lobby-head button,.lobby-action{display:flex;align-items:center}
+.lobby-head{justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(#3a2a1e,#261a12);border-bottom:2px solid #8a6533;color:#e5d2aa;font:15px var(--font-display)}
+.lobby-head>div{gap:10px}
+.lobby-code{padding:4px 12px;background:#1a120c;border:1px solid #c9913f;border-radius:6px;color:#f7d488;font:bold 20px var(--font-display);letter-spacing:.18em}
+.lobby-head button{justify-content:center;gap:6px;height:34px;padding:0 12px;font:13px var(--font-ui);background:#4a3422;border:1px solid #b58742;color:#f6ecd8;border-radius:7px}
+.lobby-head .lobby-close{width:34px;border-radius:50%;padding:0;font-size:22px}
+.lobby-copy{min-width:124px}
+.lobby-body,.seat-card,.seat-empty,.role-pick,.lobby-action{display:flex;flex-direction:column}
+.lobby-body{padding:18px 20px 22px;gap:16px;overflow:auto;overscroll-behavior:contain}
+.lobby-seats{display:grid;grid-template-columns:1fr 28px 1fr;gap:10px;align-items:stretch}
+.lobby-seats>svg{place-self:center;color:#714819;opacity:.65}
+.seat-card{padding:14px 12px;border-radius:10px;background:linear-gradient(#fbf4e4,#efe0be);border:1.5px solid #b89662;gap:10px;box-shadow:0 4px 12px #2b1e141f}
+.seat-card.is-me{border:2px solid #c9913f;box-shadow:0 0 0 3px #f3c46d38,0 6px 16px #2b1e142e}
+.seat-card.is-empty{border:1.5px dashed #a38659;background:#2b1e140d;box-shadow:none}
+.seat-empty{flex:1;gap:4px;align-items:center;justify-content:center;text-align:center;color:#66523c}
+.seat-empty svg{width:44px;height:44px;border-radius:50%;padding:8px;border:1.5px dashed #a38659;color:#997e53}
+.seat-empty small,.lobby-action small{color:#66523c;font-size:12px}
+.seat-top{justify-content:space-between;font-size:13px;font-weight:bold}
+.seat-top em{margin-left:5px;font: bold 11px var(--font-ui);background:#f3c46d;color:#623600;padding:2px 5px;border-radius:4px}
+.seat-top span{font-size:12px;color:#756e63;font-weight:400}
+.seat-top span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#938e82;margin-right:5px}
+.seat-top .linked:before{background:#3f8f57;box-shadow:0 0 0 3px #3f8f571a}
+.seat-middle{gap:10px;flex:1}
+.seat-middle .portrait{display:block;flex:none;width:52px;height:58px;background:#dec9a0;border:1.5px solid #6e4a1c;margin:0}
+.seat-middle strong{font:bold 18px var(--font-display)}
+.seat-middle small{display:block;font-size:12px;color:#66523c;margin-top:3px}
+.seat-ready{margin-top:auto;text-align:center;padding:4px;border-radius:5px;background:#6e4a1c1f;color:#66523c;font-size:12px;font-weight:bold}
+.seat-ready.ready{background:#2c5e3b;color:#f7e8c3}
+.lobby-title{gap:12px;color:#66523c;font-size:12px;margin-bottom:10px}
+.lobby-title:before,.lobby-title:after{content:"";flex:1;height:1px;background:#6e4a1c47}
+.lobby-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.role-pick{position:relative;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border-radius:8px;background:#faf1dc;border:1.5px solid #c5a875;color:#2c2218;transition:transform .15s,border-color .15s,box-shadow .15s;overflow:hidden}
+.role-pick .portrait{display:block;width:36px;height:42px;border:0;border-radius:0;background:none;color:inherit;margin:0}
+.role-pick strong{font:bold 14px var(--font-display)}
+.role-pick small{font-size:11px;color:#66523c}
+.role-pick:hover:enabled{transform:translateY(-2px);border-color:#9c6c2d;filter:none}
+.role-pick.selected,.role-pick.selected:disabled{background:linear-gradient(#3a2a1e,#261a12);border:2px solid #f3c46d;color:#f6ecd8}
+.role-pick.selected small{color:#e5d2aa}
+.role-pick.selected:after{content:"✓";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:#f3c46d;color:#332013;font:bold 13px/18px sans-serif}
+.role-pick.taken:disabled{opacity:.55;filter:grayscale(.4);color:#2c2218}
+.role-pick.taken:after{content:"搭档已选";position:absolute;right:-18px;top:12px;width:82px;transform:rotate(38deg);background:#8e2e24;color:white;font:10px/16px var(--font-ui)}
+.lobby-footer{justify-content:center;gap:12px;padding-top:4px}
+.lobby-action{gap:6px}
+.lobby-footer button{min-width:240px;height:46px;padding:0 28px;border-radius:9px;font-size:16px;font-weight:700;background:linear-gradient(#f8d488,#d9963a 55%,#b57224);border:1px solid #915414;color:#321e0d;box-shadow:0 3px #774117,0 4px 16px #e5a43c80,inset 0 1px #fff4d6;text-shadow:0 1px #fff4d655}
+.lobby-footer .cancel-ready{background:linear-gradient(#40664d,#203d32);color:#fff2d2;box-shadow:0 3px #172c24;text-shadow:none}
+.lobby-footer button:disabled{background:#cbb181;color:#604929;border-color:#af8f59;box-shadow:0 2px #ae905e}
+@media(max-width:560px){
+ dialog.lobby-modal{width:96vw}
+ .lobby-head{padding:11px 10px;gap:5px;font-size:13px}
+ .lobby-head>div{gap:6px}
+ .lobby-head .lobby-copy{min-width:108px;font-size:12px;padding:0 6px;gap:4px}
+ .lobby-code{padding:5px 7px;letter-spacing:.1em;font-size:17px}
+ .lobby-body{padding:14px;gap:12px}
+ .lobby-seats{grid-template-columns:1fr 20px 1fr;gap:6px}
+ .seat-card{padding:10px 8px;gap:8px}
+ .seat-middle{gap:6px}
+ .seat-middle .portrait{width:40px;height:46px}
+ .seat-middle strong{font-size:16px}
+ .seat-middle small,.seat-empty small,.seat-top span{font-size:11px}
+ .seat-empty{font-size:12px}
+ .lobby-roles{grid-template-columns:repeat(2,1fr);gap:8px}
+ .role-pick{padding:7px 5px;gap:2px}
+}
+@media(max-width:360px){
+ .lobby-head .lobby-copy svg{display:none}
+ .lobby-head .lobby-copy{min-width:86px}
+ .seat-top{font-size:11px}
+ .seat-middle{flex-direction:column;text-align:center}
+}
+#crew .portrait,.seat-middle .portrait,.role-pick .portrait,.role-line .portrait,.result-face .portrait{
+ position:relative;display:inline-block;vertical-align:middle;flex:none;width:56px;height:64px;border:2px solid #c9913f;border-radius:10px;overflow:hidden;background:#dec9a0;box-shadow:0 2px 4px #25160742}
+.portrait img,.portrait svg,.portrait:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.portrait:after{content:"";box-shadow:inset 0 0 8px #2b1e1459;border-radius:8px;pointer-events:none}
+#crew .captain .portrait{width:64px;height:74px}
+.role-pick .portrait,.role-line .portrait{width:46px;height:52px;float:none;margin:0}
+.role-pick.selected .portrait{border-color:#ffe19a;box-shadow:0 0 9px #ffbf5266}
+.role-pick.taken:after{z-index:2}
+.role-line,.result-face{display:flex;gap:10px;align-items:center;margin:6px 0}
+.role-line select{min-width:0;flex:1}
+.result-face .portrait{float:none;margin:0}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:#1f1610;border-radius:10px;margin:14px 0;gap:3px}
+.channels button{border:1px solid transparent;background:none;padding:9px 2px;font-size:13px;font-weight:bold}
+.channels button[aria-pressed=true]{border-color:#f3c46d;background:linear-gradient(#f5d38d,#c48736);color:#281a0b}
+.channels span{display:block;font-weight:400;font-size:11px;margin-top:4px}
+.channels button:hover:enabled{filter:brightness(1.06)}
+#relayInput{width:100%;height:94px;resize:vertical;border:1px solid #90673a;border-radius:6px;background:#fff4d6;padding:9px;font:13px var(--font-ui);color:#312215}
+.handoff-box{background:linear-gradient(#ffe4a1,#d8a459);border:2px solid #9d6727;padding:8px 12px;color:#35230d;border-radius:9px;box-shadow:0 4px 14px #170c0566;text-shadow:none;animation:relay-in .25s ease-out;width:min(100%,510px)}
+.handoff-box strong{display:block;font:700 17px var(--font-display);margin-bottom:5px}
+.handoff-box button{font-size:13px;padding:7px 9px;margin:2px;color:#ffedc8}
+.handoff-box button:first-of-type{font-weight:bold}
+#play.relay-wait{overflow:auto;justify-content:safe center}
+#play.relay-wait>nav,#play.relay-wait>.deck,#play.relay-wait>.wheel,#play.relay-wait>.hint,#play.relay-wait>#turnNotice{display:none}
+#play.relay-wait .panel{padding:6px;min-height:0}
+#play.relay-wait .panel button{display:none}
+#play.relay-wait .panel h3{margin:0}
+@keyframes relay-in{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:720px){
+ #crew .plate:not(.captain){padding:8px 6px}
+ #crew .portrait{margin-right:5px}
+ #crew .info .row{flex-wrap:wrap;gap:1px}
+ #crew .info .row small{font-size:10px}
+ #crew .info b{font-size:14px}
+ #crew .info .stats{gap:3px;font-size:11px;flex-wrap:wrap}
+ #crew .info .stats svg.ico{width:11px;height:11px}
+ .seat-middle{gap:5px}
+ .seat-middle small{overflow-wrap:anywhere}
+ .channels button{font-size:12px}
+ .channels span{font-size:10px}
+ #onlineBar{gap:4px}
+ #onlineBar button{padding:4px;font-size:11px}
+}
+@media(max-width:370px){.channels button{font-size:11px}#crew .info .row small{display:none}}
+
+</style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
+let ONLINE_WS_BASE=''
+try{ONLINE_WS_BASE=localStorage.getItem('isle-ws-base')||''}catch{}
+
+const $=id=>document.getElementById(id),roles=['冒险家','厨娘','猎手','工匠'],skills=['探索上限 +2','每天开始食物 +1','捕猎点数 +4','花 1 粮转换物资'],nums=[10,6,4,2,0,1,3,5],weather=['晴朗','浓雾','暴雨'],ideas=[
+['讨论桌',0,'木木木绳','探索 +3',1],
+['营地篝火',1,'木木草食','浓雾耗粮 −2',1],
+['棚屋',2,'木木草草布布','暴雨耗粮 −2',1],
+['养殖场',3,'木草草草','每日 1 草换 1 粮',1],
+['简易床',4,'木绳布布布','探索 +2',1],
+['储物区',5,'木铁铁','容量 +2',1],
+['菜地',6,'木草草草食','每日食物 +1',1],
+['逃生船',7,'木木木木布布布'+'食'.repeat(8),'建成即离岛',1],
+['垂钓点',8,'食食木绳绳','每日食物 +1',1],
+['围栏',9,'木绳','花 1 木驱兽',1],
+['铁锤',10,'木铁','废铁 ×2'],
+['背包',11,'布布绳','容量 +1'],
+['手铲',12,'木铁铁','草堆 +2'],
+['蓑衣',13,'布布草绳','暴雨探索 +5'],
+['长矛',14,'木木铁铁','捕猎 +1'],
+['风干肉',15,'食食木绳','猎获食物 +2'],
+['短斧',16,'木绳铁铁','木材 ×2'],
+['草席',17,'草绳','探索 +2'],
+['捕兽夹',18,'铁铁铁','捕猎 +2'],
+['火把',19,'木绳','浓雾探索 +5']]
+const materials={木:'木材',布:'布料',绳:'麻绳',草:'草堆',铁:'废铁'}
+function makeDeck(){
+ const deck=[]
+ const rows=['草 野果 野菜 布 绳 木','野梨 绳 草 布 木 椰子','公鸡 布 菌菇 木 绳 铁 草','野兔 草 木 布 铁 萝卜 绳','雄鹿 蜂窝 铁 木 绳 布 草','','黑熊','','猛虎']
+ const wild={公鸡:1,野兔:2,雄鹿:3,黑熊:3,猛虎:4},food={野果:1,野菜:1,野梨:1,椰子:2,菌菇:2,萝卜:2,蜂窝:3}
+ rows.forEach((r,i)=>{if(r)for(let x of r.split(' '))deck.push({v:i+1,k:materials[x]?x:wild[x]?'兽':'食',n:materials[x]||x,q:food[x]||1,reward:wild[x]})})
+ for(let [n,desc] of Object.entries({神秘地图:'指引着岛上某处的地图',神秘矿石:'不符合附近地质的矿石',神秘罗盘:'失灵罗盘只能指向某处',神秘废弃物:'似乎藏有发着光的物件',神秘钥匙:'可以打开某个沉重铁门'}))deck.push({v:8,k:'宝',n,desc,q:1})
+ return deck
+}
+let s,busy=false
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),cost=p=>[1,solo()?2:3,3][s.w]-2*((s.w==1&&has(p,1))||(s.w==2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
+const solo=()=>s.mode==='solo', req=id=>solo()?({0:'木木绳',2:'木木草布',4:'木绳布布',7:'木木木布布食食食食'}[id]||ideas[id][2]):ideas[id][2]
+const stock=k=>P().bag.reduce((a,c)=>a+(c.k==k?c.q:0),0)
+const inCamp=()=>s.phase===(solo()?'营地建造':'建造')
+const visiblePlans=()=>s.plans.slice(0,s.open||3)
+function insertBoat(plans){
+ plans.splice(3+Math.floor(Math.random()*7),0,7)
+}
+function migrateSave(){
+ delete s.ai
+ if(!solo()&&inCamp()&&!P()?.alive)s.i=s.p.findIndex(q=>q.alive)
+ s.base=s.base.filter(id=>ideas[id]?.[4]===1)
+ for(let q of s.p)q.gear=q.gear.filter(id=>ideas[id]&&!ideas[id][4])
+ if(solo()){
+  if(s.phase==='整备'||s.phase==='建造')s.phase='营地建造'
+  if(!s.plans.includes(7)&&!s.base.includes(7)){
+   if(s.result==='扬帆远航')s.base.push(7)
+   else insertBoat(s.plans)
+  }
+  // Legacy deposits had already released the source cards to the discard pile.
+  if(s.ship&&s.phase!=='结局'){
+   for(let k of ['木','布']){
+    let q=s.ship[k]
+    if(q>0){P().bag.push({k,n:materials[k],q,extra:true});note('旧版造船材料已退回背包：'+q+k)}
+   }
+  }
+ }
+ delete s.ship
+}
+function fresh(a=0,b=1,mode='coop',events=false,silent=false){
+if(!Object.hasOwn(modes,mode))mode='coop'
+let one=mode=='solo',plans=shuffle(ideas.map((_,i)=>i).filter(id=>!one||id!=7))
+if(one)insertBoat(plans)
+s={mode,events:one&&events,draws:0,streak:0,miss:0,unlocks:[],day:1,i:0,w:null,phase:'天气',deck:shuffle(makeDeck()),drop:[],round:1,plans,base:[],hand:[],logs:[one?'独自上岸 · 12 天内离岛':'准备登陆 · 两人各带 5 份食物'],p:(one?[a]:[a,b]).map(r=>({r,f:one?6:5,bag:[],gear:[],alive:true}))};dawn();if(!silent)render()}
+function risk(){
+ let cards=s.deck.length?s.deck:s.drop,left=limit()-sum(),safe=has(P(),9)&&stock('木'),bonus=huntBonus(P())
+ if(!cards.length)return 0
+ return cards.reduce((total,c)=>total+(c.v<=left?0:c.k!='兽'?1:safe?0:nums.filter(n=>n+bonus<=c.v).length/8),0)/cards.length
+}
+function recycle(ids,k,craft=false,preview=false){
+ let p=P(),items=ids.map(i=>p.bag[i])
+ if(!solo()||!inCamp()||!Object.hasOwn(materials,k)||items.some(c=>!c||!materials[c.k]))return false
+ if(craft?(p.r!=3||s.crafted||ids.length!=1||items[0].k==k):(s.recycled||ids.length!=2))return false
+ let freed=0
+ for(let c of new Set(items)){let n=items.filter(x=>x===c).length;if(n>c.q)return false;if(n==c.q)freed++}
+ if(p.bag.length-freed>=cap(p))return false
+ if(preview)return true
+ for(let c of items)useUnit(p,c)
+ p.bag.push({k,q:1,n:materials[k],extra:true})
+ if(craft){s.crafted=true}else s.recycled=true
+ note((craft?'工匠转换':'漂流拆解')+'获得 1 '+k);return true
+}
+const awards=['极限逃生','孤岛之王','宝藏猎人','百发百中','最后一刻','富足归航','荒野大师','完美生存']
+let meta={stamps:[],badges:[]}
+try{let m=JSON.parse(localStorage.getItem('isle-v3-meta'));if(Array.isArray(m?.badges)&&Array.isArray(m?.stamps))meta=m}catch{}
+function track(){
+ if(!solo())return
+ let boat=s.result=='扬帆远航',treasure=s.result=='秘宝现世',win=boat||treasure
+ if(win&&!meta.stamps.includes(P().r)){meta.stamps.push(P().r);s.newStamp=true}
+ let tests=[boat&&s.day<=6,s.base.filter(id=>id!==7).length>=5,treasure,s.streak>=3,win&&s.day==12,win&&P().f>=10,meta.stamps.length==4,win&&!s.miss]
+ tests.forEach((v,i)=>{if(v&&!meta.badges.includes(i)){meta.badges.push(i);s.unlocks.push(i)}})
+ try{localStorage.setItem('isle-v3-meta',JSON.stringify(meta))}catch{}
+}
+function restore(c){return c.source||c}
+function useUnit(p,c,waste=s.drop){if(!--c.q){p.bag.splice(p.bag.indexOf(c),1);if(!c.extra)waste.push(restore(c))}}
+function dawn(){
+ s.w=null;s.night=false;s.crafted=s.recycled=false;s.boost=0;s.phase='天气';s.i=s.p[0].alive?0:1
+ for(let p of s.p)if(p.alive){
+ p.f+=Number(p.r==1)+Number(has(p,6))+Number(has(p,8))
+ let grass=p.bag.find(c=>c.k=='草')
+ if(has(p,3)&&grass){useUnit(p,grass);p.f++;note(name(p)+' 养殖场消耗 1 草，食物 +1')}
+ }
+ if(s.events&&s.day%2==0)s.phase='事件'
+ note('第 '+s.day+' 天 · 清晨补给完成')
+}
+function huntBonus(p){return 4*(p.r==2)+Number(has(p,14))+2*has(p,18)}
+function reward(c){return c.reward+2*has(P(),15)}
+function repel(){let p=P(),wood=p.bag.find(c=>c.k=='木');if(busy||!has(p,9)||!wood)return;useUnit(p,wood);s.drop.push(s.hand.pop());s.phase='搜寻';note(name(p)+' 花费 1 木驱离野兽')}
+function hunt(raw){let p=P(),c=s.hand.at(-1),x=raw+huntBonus(p);s.phase='搜寻'
+ if(x>c.v){s.streak++;track();s.hand.pop();s.drop.push(c);s.meat+=reward(c);note(name(p)+' 捕猎成功 · '+x+' > '+c.v+'，收队可得 '+reward(c)+' 粮')}
+ else{s.streak=0;note(name(p)+' 捕猎失败 · '+x+' ≤ '+c.v+'，计入 '+c.v+' 点');check()}}
+function end(t){s.phase='结局';s.result=t;note(t);track()}
+function spin(){if(busy)return;busy=true;document.querySelectorAll('#play button,#shop button').forEach(b=>b.disabled=true);let j=Math.floor(Math.random()*8);wheelAngle+=1080+(360+j*45-wheelAngle%360)%360;$('needle').style.transform='rotate('+wheelAngle+'deg)';setTimeout(()=>{busy=false
+const cards=s.hand.slice()
+resolveSpin(j)
+if(s.phase==='落空')return crash(cards)
+render()},1060)}
+function resolveSpin(j){
+let p=P()
+if(s.phase=='天气'){s.w=j==0?1:j==4?2:0;note('转盘 '+nums[j]+' · '+weather[s.w]);s.phase='搜寻'}
+else hunt(nums[j])
+}
+function draw(){if(!s.deck.length){if(!s.drop.length&&solo())return collect();if(!s.drop.length)return end('物资耗尽 · 无人生还');s.deck=shuffle(s.drop);s.drop=[];s.round++}
+s.draws++;let c=s.deck.pop();s.hand.push(c);if(!solo()&&!s.deck.length&&s.round==3){end('第三次抽空牌堆 · 无人生还');return c}
+if(c.k=='兽'){s.meat=s.meat||0;s.phase='捕猎'}else check();return c}
+function check(){if(sum()>limit()){s.miss++;note(name(P())+' 爆点 '+sum()+' / '+limit()+'，本次落空');s.drop.push(...s.hand);s.hand=[];s.meat=0;s.phase='落空'}}
+function collect(){let p=P();let f=s.meat||0;s.meat=0;for(let c of s.hand){
+ if(c.k=='食'||c.k=='兽'){if(c.k=='食')f+=c.q;s.drop.push(c);continue}
+ let q=c.q
+ if(c.k=='木'&&has(p,16)||c.k=='铁'&&has(p,10))q*=2
+ if(c.k=='草'&&has(p,12))q+=2
+ p.bag.push({...c,q,source:c})}
+p.f+=f;note(name(p)+' 收队 · '+s.hand.length+' 张牌，食物 +'+f);s.hand=[];after()}
+function after(){if(clues(P())>=3)return end(solo()?'秘宝现世':name(P())+' 独吞宝藏 · 单独获胜');if(P().bag.length>cap(P())){s.phase='整理';return}next()}
+function discard(i){let c=P().bag.splice(i,1)[0];if(!c.extra)s.drop.push(restore(c));if(s.eventBag){if(P().bag.length<=cap(P())){s.eventBag=false;s.phase='天气'}return}after()}
+function next(){if(!solo()&&s.i==0&&s.p[1].alive){s.i=1;s.phase=s.night?'夜晚':'搜寻'}else{s.i=s.p[0].alive?0:1;if(s.night){s.day++;dawn()}else s.phase=solo()?'营地建造':'交换'}}
+function nightCost(){return 2}
+function explore(){P().f-=nightCost();s.phase='搜寻'}
+function dusk(){if(solo()&&s.day==12)return end('海啸吞岛');for(let p of s.p)if(p.alive){let n=cost(p);note(name(p)+' 需要 '+n+' 份食物');if(p.f<n){p.alive=false;note(name(p)+' 断粮出局')}p.f=Math.max(0,p.f-n)}
+if(!s.p.some(p=>p.alive))return end(solo()?'饥寒交迫':'全员断粮 · 无人生还')
+s.i=s.p[0].alive?0:1;s.night=true;let alone=s.p.some(p=>!p.alive);s.phase=alone&&!s.alone?'独行':'夜晚';s.alone=alone}
+const playerName=i=>i===0?'玩家一':'玩家二'
+function beginBuilding(){
+ if(solo()||s.phase!=='交换')return
+ s.i=s.p.findIndex(q=>q.alive)
+ s.phase='建造'
+ note(playerName(s.i)+'（'+name(P())+'）开始建造')
+}
+function canPass(){return s.mode==='coop'&&inCamp()&&s.i===0&&s.p[1].alive}
+function passBuilding(silent=false){
+ if(!canPass())return
+ s.i=1
+ note('玩家一结束建造，轮到玩家二（'+name(P())+'）')
+ if(silent)return
+ render()
+ $('play').classList.add('handoff')
+}
+function pay(id,i,commit=false){
+ if(i!==s.i||!s.p[i]?.alive||!inCamp()||!visiblePlans().includes(id))return false
+ const shared=ideas[id][4]===1
+ const players=s.p.map(p=>({...p,bag:p.bag.map(c=>({...c}))}))
+ const owner=players[i],payers=[owner],waste=[]
+ if(shared&&s.mode==='coop'&&players[1-i]?.alive)payers.push(players[1-i])
+ // Preview and payment follow the same order. Nothing is committed until the full cost is met.
+ for(const k of req(id)){
+  if(k==='食'){
+   const payer=payers.find(q=>q.f>0)
+   if(!payer)return false
+   payer.f--
+  }else{
+   const payer=payers.find(q=>q.bag.some(c=>c.k===k&&c.q>0))
+   if(!payer)return false
+   useUnit(payer,payer.bag.find(c=>c.k===k&&c.q>0),waste)
+  }
+ }
+ if(commit){
+  s.p=players;s.drop.push(...waste);s.plans.splice(s.plans.indexOf(id),1)
+  if(shared)s.base.push(id);else owner.gear.push(id)
+  track();note(name(owner)+' 完成了'+ideas[id][0])
+  if(id===7)end(solo()?'扬帆远航':players.every(p=>p.alive)?'扬帆离岛 · 共同胜利':name(owner)+' 成功离岛')
+ }
+ return players
+}
+function build(id){
+ const i=s.i, shared=ideas[id][4]===1
+ if(Net.active&&!shared)return Net.act('build',id)
+ if(solo()?id===7:!shared){
+  if(pay(id,i,true))render()
+  return
+ }
+ const preview=pay(id,i)
+ if(!preview)return
+ const caption=Net.active&&Net.mode==='relay'?'确认双方扣料':solo()?(shared?'确认建造':'给'+name(P())+'制作'):'确认建造'
+ const info=Net.active&&Net.mode==='relay'?'<strong style="color:#982f17">接力合建将立即扣除双方物资，请先与搭档确认。</strong><br>'+recipe(req(id)):solo()?(shared?'使用自己的材料建造。':'仅制作人支付并获得装备。'):playerName(i)+'（'+name(P())+'）优先支付，缺少的部分由存活搭档补齐。'
+ const left=preview.filter(q=>q.alive&&(shared||q===preview[i])).map(q=>name(q)+' 剩余 '+q.f+' 粮 · '+(q.bag.map(label).join('、')||'空包')).join('<br>')
+ pop('<h2>'+ideas[id][0]+'</h2><p>'+info+'</p><p>建造后<br>'+left+'</p><nav>'+btn('取消','closeM()')+btn(caption,Net.active?'requestBuild('+id+')':'pay('+id+','+i+',true);closeM();render()',false,'gold')+'</nav>')
+}
+function requestBuild(id){
+ const preview=pay(id,s.i)
+ if(preview)Net.act('coop_build_req',{id,preview})
+}
+function trade(){let h='<h2>一物换一物</h2>'+(Net.active&&Net.mode==='relay'?'<p>接力交换将立即生效，请先与搭档商定双方物品。</p>':'');s.p.forEach((p,i)=>h+='<p>'+name(p)+' 交出</p><select id="t'+i+'">'+(p.f?'<option value="-1">食物 ×1</option>':'')+p.bag.map((c,j)=>'<option value="'+j+'">'+label(c)+'</option>').join('')+'</select>');pop(h+'<nav>'+btn('取消','closeM()')+btn('交换','swapItems()',false,'gold')+'</nav><p id="err"></p>')}
+function swapItems(){let a=s.p.map((p,i)=>{let v=$('t'+i).value;return v===''?null:+v});if(a.some(v=>v===null)||a.every(v=>v<0)||a.some((v,i)=>v<0&&s.p[i].bag.length>=cap(s.p[i]))){$('err').textContent='请检查物资和背包空位，食物不能换食物。';return}
+if(Net.active)return Net.act('trade_req',a)
+executeSwap(a);closeM();render()}
+function executeSwap(a){
+let items=a.map((v,i)=>v<0?(s.p[i].f--,null):s.p[i].bag.splice(v,1)[0]);items.forEach((c,i)=>c?s.p[1-i].bag.push(c):s.p[1-i].f++);note('交换成功');for(let p of s.p)if(clues(p)>=3)end(name(p)+' 独吞宝藏 · 单独获胜')}
+function ideaCost(){return solo()&&inCamp()&&s.freeIdeaDay!==s.day?0:1}
+function uncover(i){
+ if(inCamp()&&i!==s.i)return false
+ let p=s.p[i],count=s.open||3,n=ideaCost()
+ if(!p?.alive||p.f<n||count>=s.plans.length||['结局','事件'].includes(s.phase))return false
+ if(!n)s.freeIdeaDay=s.day
+ p.f-=n;s.open=count+1;note(name(p)+(n?' 消耗 1 粮，':' 免费')+'翻开'+ideas[s.plans[count]][0]);return true
+}
+function reveal(i){if(!uncover(i))return;render();$('rail').scrollLeft=$('rail').scrollWidth}
+function more(){if(busy)return;if(Net.active)return Net.act('reveal');if(!solo()&&inCamp())return reveal(s.i);if(!ideaCost())return reveal(0);pop('<h2>翻开一个新点子</h2><p>选择谁支付 1 份食物</p><nav>'+s.p.map((p,i)=>btn(name(p)+' · '+p.f+' 粮','closeM();reveal('+i+')',!p.alive||!p.f)).join('')+'</nav><nav>'+btn('取消','closeM()')+'</nav>')}
+const modes={coop:'双人生存',solo:'孤岛求生'}
+const modeHints={coop:'默认 · 原版同屏桌游',solo:'单人 · 12天魔改'}
+function skill(r,mode=s.mode){return r===3&&mode==='solo'?'每晚免费转换 1 材料':skills[r]}
+function setup(){
+ if(Net.active)return Net.room()
+ if(busy)return
+ let opts=i=>roles.map((r,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+r+' · '+skills[j]+(meta.stamps.includes(j)?'（已通关）':'')+'</option>').join('')
+ pop('<h2>新航程</h2><p>游戏模式</p><select id="mode" onchange="modeUI()">'+Object.entries(modes).map(([k,v])=>'<option value="'+k+'">'+v+'（'+modeHints[k]+'）</option>').join('')+'</select><p>你的角色</p><select id="r0">'+opts(s.p[0].r)+'</select><div id="mate"><p>搭档角色</p><select id="r1">'+opts(s.p[1]?.r??(s.p[0].r+1)%4)+'</select></div><p id="opt"><label><input id="events" type="checkbox"> 启用荒岛事件（扩展）</label><br>12 天内造船或集齐 3 条线索。每逢偶数日清晨可遇到事件。</p><p id="tip">开局将替换本局进度，印章和成就会保留。</p><nav>'+btn('取消','closeM()')+btn('开始新局','start()',false,'gold')+'</nav>')
+ $('modal').insertAdjacentHTML('beforeend',btn('线上联机 · 创建或加入房间','Net.setup()',false,'connect'))
+ for(const sel of [$('r0'),$('r1')]){sel.onchange=()=>rolePreview(sel);rolePreview(sel)}
+ $('mode').value=s.mode;modeUI()
+}
+function modeUI(){
+ for(let id of ['r0','r1'])Array.from($(id).options).forEach((o,j)=>o.textContent=roles[j]+' · '+skill(j,$('mode').value)+(meta.stamps.includes(j)?'（已通关）':''))
+ $('mate').hidden=$('mode').value=='solo';$('opt').hidden=!$('mate').hidden}
+function start(){let a=+$('r0').value,b=+$('r1').value,m=$('mode').value;if(m!='solo'&&a==b){$('tip').textContent='请选择两个不同角色';return}let e=$('events').checked;closeM();fresh(a,b,m,e);window.scrollTo(0,0)}
+const events=[
+ ['礁石间的破损木箱',['花 1 粮撬开，得到两份随机材料','拆下 1 木','放弃']],
+ ['远方神秘炊烟',['花 2 粮调查，随机得到线索或材料','留营，食物 +1','记录位置，今日探索 +3']],
+ ['搁浅的破旧渔网',['取 1 绳','取 1 布','换 2 粮']],
+ ['潮汐露出的沉船铁片',['用 1 木撬出 2 铁','跳过']],
+ ['营地夜雨漏水',['用 1 草修补','损失 1 粮（最低为 0）']],
+ ['海岸漂流瓶',['打开，随机获得 2 粮或今日探索 +2','留在海边']]]
+function eventDialog(){
+ let [title,options]=events[s.day/2-1]
+ pop('<h2>'+title+'</h2><p>第 '+s.day+' 天清晨 · 选择一项</p>'+options.map((v,i)=>'<p>'+btn(v,'resolveEvent('+i+')',!i&&({2:P().f<1,4:P().f<2,8:!stock('木'),10:!stock('草')}[s.day]))+'</p>').join(''))
+}
+function resolveEvent(i){
+ if(s.phase!='事件')return
+ let p=P(),gains=[],rand=()=>Object.keys(materials)[Math.floor(Math.random()*5)]
+ function add(k,n=1){p.bag.push({n:materials[k],k,q:n,extra:true});gains.push(n+ k)}
+ let before=p.f
+ switch(s.day){
+ case 2:if(i==0){p.f--;add(rand());add(rand())}else if(i==1)add('木');break
+ case 4:if(!i){p.f-=2;let pool=[s.deck,s.drop].find(a=>a.some(c=>c.k=='宝'))
+ if(pool&&Math.random()<.5){let clue=pool.splice(pool.findIndex(c=>c.k=='宝'),1)[0];p.bag.push(clue);gains.push(clue.n)}else add(rand())}
+ else if(i==1)p.f++;else s.boost=3;break
+ case 6:if(i==2)p.f+=2;else add(i?'布':'绳');break
+ case 8:if(!i){useUnit(p,p.bag.find(c=>c.k=='木'));add('铁',2)}break
+ case 10:if(!i)useUnit(p,p.bag.find(c=>c.k=='草'));else p.f=Math.max(0,p.f-1);break
+ case 12:if(!i){if(Math.random()<.5)p.f+=2;else s.boost=2}break
+ }
+ if(s.boost)gains.push('今天探索 +'+s.boost)
+ if(p.f!=before)gains.push('食物 '+(p.f>before?'+':'')+(p.f-before))
+ note(events[s.day/2-1][0]+' · '+(gains.join('，')||events[s.day/2-1][1][i]))
+ s.phase='天气'
+ if(clues(p)>=3)end('秘宝现世')
+ else if(p.bag.length>cap(p)){s.eventBag=true;s.phase='整理'}
+ closeM();render()
+}
+function salvage(craft=false){
+ let opts=P().bag.map((c,i)=>materials[c.k]?'<option value="'+i+'">'+(i+1)+' 号 · '+label(c)+'</option>':'').join('')
+ let pick=id=>'<select id="'+id+'">'+opts+'</select>'
+ pop('<h2>'+(craft?'工匠转换':'漂流拆解')+'</h2><p>'+(craft?'每晚免费将 1 单位材料转成另一种材料':'各选 1 单位，可从同一格取两份。线索不可拆解。')+'</p>'+pick('one')+(craft?'':pick('two'))+'<p>换取 1 单位</p><select id="target">'+Object.entries(materials).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><p id="judge"></p><nav><button id="swap" class="gold">确认转换</button></nav>')
+ function check(commit){
+ let ids=(craft?['one']:['one','two']).map(id=>parseInt($(id).value)),k=$('target').value
+ if(commit&&recycle(ids,k,craft)){closeM();render();return}
+ let ok=recycle(ids,k,craft,true)
+ $('swap').disabled=!ok
+ $('judge').textContent=ok?'完成后剩余 '+Object.keys(materials).map(x=>x+(stock(x)-ids.filter(i=>P().bag[i].k==x).length+Number(x==k))).join('、')+'，粮 '+P().f:'请检查材料数量、类型及背包空位。'
+ }
+ $('modal').querySelectorAll('select').forEach(x=>x.onchange=()=>check(false));$('swap').onclick=()=>check(true);check(false)
+}
+function profile(){
+ let p=P(),n=clues(p)
+ return '<article class="plate captain '+(n>=2?'risk':'')+'">'+portrait(p.r)+'<div class="row"><b>'+name(p)+'</b><small>'+skill(p.r)+'</small><strong>'+icon('食')+' '+p.f+'</strong></div><div class="row"><button class="slots" onclick="inventory(0)" aria-label="背包">'+repeat(Math.max(cap(p),p.bag.length),i=>{let c=p.bag[i];return c?'<span title="'+label(c)+'">'+icon(c.k)+'<sub>'+c.q+'</sub></span>':'<span></span>'})+'</button><div class="seals" title="线索 '+n+'/3">'+repeat(3,i=>'<i class="'+(i<n?'lit':'')+'">'+icon('宝')+'</i>')+'</div></div>'+(n==2?'<small>再获 1 条线索，开启遗迹秘道！</small>':'')+gearStrip(p)+'</article>'
+}
+function dangerTier(){let v=risk();return v<=.25?0:v<=.5?1:v<=.75?2:3}
+function riskLine(){
+ let i=dangerTier()
+ return '<div class="forecast"><strong class="level'+i+'">剩余 '+(limit()-sum())+' 点 · '+['较安全','有风险','偏危险','极度危险'][i]+'</strong>'+(has(P(),9)&&stock('木')?'<br>按遇险时用围栏驱离计算':'')+'</div>'
+}
+const criteria=['6 天内造船','单局建造 5 座营地设施','集齐 3 条线索','连续捕猎成功 3 次','第 12 天成功逃生','通关后仍有 10 粮','四角色全部通关','零爆点通关']
+function badges(){
+ return '<p>孤岛求生通关印章</p>'+roles.map((r,i)=>'<span class="stamp '+(meta.stamps.includes(i)?'lit':'')+'">'+r+'</span>').join('')+awards.map((a,i)=>'<div class="line">'+(meta.badges.includes(i)?'已获得':'未获得')+'　<b>'+a+'</b>　'+criteria[i]+'</div>').join('')
+}
+function finale(){
+ const idx=['扬帆远航','秘宝现世','饥寒交迫','海啸吞岛'].indexOf(s.result)
+ let sky=['#408396','#170f21','#273340','#381f32'][idx],light=['#ffe4a2','#a85b26','#87989c','#d66143'][idx]
+ let art=[
+ '<circle cx="307" cy="81" r="48" fill="#fff9cc"/><path fill="#176572" d="M0 97H480V170H0Z"/><path stroke="#ffc77d" stroke-width="3" d="M250 100h110m-80 6h56m-72 7h82m-56 10h64m-88 10h77m-81 10h103"/><path fill="#2b2728" d="M81 105H241L211 130H116ZM163 104V11H166V104Z"/><path fill="#fff2c9" d="M157 23Q143 74 95 97H157ZM172 33Q214 57 220 96H172Z"/><path fill="#963329" d="M166 11l36 6-36 7Z"/><path d="M340 31l13 6 14-7m9 16 12 5 10-7" stroke="#483126" fill="none"/>',
+ '<path fill="#1c151a" d="M0 0H480V170H0ZM71 137L120 53 154 41 178 62 198 15 280 10 326 35 346 85 369 59 405 144Z" fill-rule="evenodd"/><path stroke="#6e3824" stroke-width="8" d="M115 138L137 84M359 138L338 84"/><path fill="#fff4a2" d="M137 95Q114 72 145 46Q135 69 151 76L143 95ZM336 95Q314 72 341 46Q331 69 351 76L343 95Z"/><path fill="#633419" stroke="#f9bb49" stroke-width="5" d="M183 135V90H298V135ZM183 85Q167 31 239 35Q311 31 298 85Z"/><ellipse fill="#ffe682" cx="240" cy="86" rx="59" ry="9"/><path fill="#ffe088" d="M230 91H250V111H230Z"/>'+repeat(20,i=>'<circle cx="'+(173+i*39%137)+'" cy="'+(24+i*17%57)+'" r="2" fill="#ffed96"/>'),
+ '<circle cx="321" cy="45" r="25" fill="#d2d3be"/><path fill="#33434a" d="M0 111L64 78 160 100 243 63 351 95 426 74 480 85V170H0Z"/><path fill="#14232a" d="M0 119L480 104V170H0ZM47 125L132 34 173 126ZM133 34L223 61 263 118 176 126Z"/><path fill="#685449" d="M95 125L133 55 150 125Z"/><path stroke="#665750" stroke-width="8" d="M269 128L345 146M268 146L343 128"/><path fill="none" stroke="#c2c4c285" stroke-width="4" d="M305 132Q335 100 305 85T316 26"/>',
+ '<path fill="#261d26" d="M0 105L256 127V137H0ZM35 107V165H50V107ZM160 115V170H176V115Z"/><path fill="#0b3348" stroke="#c1ebed" stroke-width="6" d="M-8 152Q187 171 245 78Q345 -42 465 53Q337 14 386 96L497 115V185H-8Z"/><path fill="none" stroke="#659eab" stroke-width="5" d="M180 165Q266 134 307 65T426 33M290 180Q323 144 335 89T407 39M415 153Q332 82 390 53"/>'+repeat(29,i=>'<circle cx="'+(243+i*103%219)+'" cy="'+(9+i*11%57)+'" r="'+(1+i%4)+'" fill="#e1f3fa"/>')
+ ][idx]
+ let win=idx<2
+ pop(`<svg class="ending" viewBox="0 0 480 166"><defs><linearGradient id="endSky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs><rect width="480" height="166" fill="url(#endSky)"/>${art}</svg><div class="result-face">${portrait(P().r)}<h2>${s.result}</h2></div><p>${['你升起船帆，在晨光中驶离孤岛。','三条线索指向遗迹深处。石门开启，秘道通向海湾之外。','口粮耗尽，营地里的最后一点火光熄灭了。','第十二夜，巨浪越过栈桥，淹没了营地。'][idx]}</p><p>生存 ${s.day} 天　翻牌 ${s.draws} 张　建造 ${s.base.length+P().gear.length} 项　线索 ${clues(P())}/3</p><p>本局新成就　${s.unlocks.map(i=>awards[i]).join('、')||'暂无'}</p><span class="stamp ${meta.stamps.includes(P().r)?'lit':''}">${name(P())} · ${s.newStamp?'新印章':meta.stamps.includes(P().r)?'已通关':'未通关'}</span><nav>${btn('再来一局','setup()',false,'gold')}</nav>`)
+}
+function atmosphere(){
+ let one=solo(),day=s.day,t=one?(day<4?1:day<7?2:day<10?3:day<12?4:5):0
+ document.documentElement.dataset.tide=t
+ if(!$('tide'))$('air').insertAdjacentHTML('afterend','<div id="tide"><svg viewBox="0 0 1400 200" preserveAspectRatio="none"><path d="M0 136Q110 107 220 136T440 136T660 136T880 136T1100 136T1320 136L1500 140V210H0Z" fill="#174559" stroke="#87bbba" stroke-width="4"/><path class="surge" fill="#092636" stroke="#87bcc6" stroke-width="5" d="M0 185Q682 224 878 67Q1022 -48 1155 58Q1000 29 1102 137L1460 149V250H0Z"/></svg></div>')
+ if(one)$('day').innerHTML=(day==12?'最后一日 · 海啸将至':'第 '+day+' / 12 天 · '+(s.night?'夜晚':weather[s.w]||'清晨'))+'<i style="width:'+day/12*100+'%"></i>'
+ document.querySelector('.goal-banner').innerHTML=one?'造船离岛，或寻获秘宝<small>12 天内建成逃生船，或收集 3 条线索</small>':'造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small>'
+}
+function soloHelp(){pop('<h2>十二日求生</h2><p>第 12 天入夜时海啸来袭。逃生船随机出现在第 4 至 10 张点子牌中。翻出后，在营地建造阶段点击船牌上的“建造”，一次支付 3 木、2 布和 4 粮出航，或持有 3 条线索打开秘道。探索牌抽空后洗回弃牌。</p><p><b>天气与口粮</b>　晴朗 10 点耗 1 粮，浓雾 5 点耗 2 粮，暴雨 0 点耗 3 粮。每天先补给，再转天气。口粮不足即失败，恰好付清仍可生存。</p><p><b>搜寻</b>　逐张翻牌，点数等于上限可安全收队。超过上限则本次收获全部丢失。风险按剩余牌和捕猎失败率估算。遇兽时转盘加成后须严格大于兽牌点数，成功不占点数，失败计入。猎物随收队结算。</p><p><b>营地</b>　食物不占格。白天搜寻结束后直接进入营地建造。每晚可拆解一次，用 2 单位材料换 1 单位指定材料。工匠每晚还可免费转换 1 单位材料一次。蓝图仅显示当前备料，材料可自由使用。每晚营地建造阶段首次主动翻点子免费，其他翻牌每张耗 1 粮。建造后自动补位，不占免费次数。</p><p><b>夜探</b>　扣粮后可花 2 粮再搜寻一次，基础上限 6 点，保留当天加成。夜探结束直接进入次日。最后一天没有夜探。</p><p>新局可选荒岛事件，偶数日清晨触发。点击背包查看物资和装备。图鉴中可查配方及通关印章。</p>')}
+let wheelAngle=0
+const drawings=[
+'M5 16L18 9 43 15 30 23Z M5 16V20L30 27 43 19V15M9 22V38H13V24M26 26V42H30V27M38 22V35H35V24M13 18L25 11M22 20L34 13M19 6L25 4 29 6V12L24 14 19 12Z',
+'M5 35L39 44 42 39 8 30ZM6 40L16 37M34 34L41 32 43 36 40 38M17 30Q7 24 17 12L19 20Q28 13 23 3Q43 16 32 30Q32 22 27 20Q28 26 22 30Z',
+'M3 24L17 6 35 9 46 26 26 23 17 10 5 26ZM7 25V39L26 43 42 38V26M26 43V23M13 40V27H20V41M31 28V34H38V28ZM24 9L32 23M29 9L37 23',
+'M4 21L15 7 34 10 44 23 23 20 15 10 5 22M8 23V36L25 39 41 35V23M12 36V25H20V37M27 37V23M10 36V43M38 36V42M30 30Q34 34 38 29L36 25 35 28H30L29 25 27 27M33 32V35',
+'M4 12V36M7 13V35M7 21L19 16 43 25 30 33 7 25ZM7 29L30 37 43 30V24M30 31V43M43 30V37M11 20L19 18 25 20 17 23ZM24 23L35 27M26 25L35 29',
+'M5 12L19 6 43 12V36L29 43 5 36ZM5 12L29 19 43 12M29 19V43M6 17L28 24M6 31L28 38M10 19L24 36M24 23L10 32M33 18V40M39 15V37M13 9L36 15',
+'M4 34L21 22 44 30 27 43ZM4 34V38L27 47 44 34V30M14 32L22 27M23 36L32 30M15 28V18Q5 18 5 9Q15 8 15 18Q16 8 25 9Q25 18 15 18M32 25V15Q23 15 23 6Q32 6 32 15Q36 5 43 7Q43 16 32 15',
+'M3 32L44 31 36 41H11ZM24 31V4L35 7 24 10M20 10Q18 21 6 28H20ZM28 13Q38 19 40 27H28ZM4 44Q9 41 15 44T26 44T38 44',
+'M6 42Q17 6 37 6L41 8V34Q41 43 35 35L37 36M10 43L16 30M9 31A5 5 0 1 0 19 31A5 5 0 1 0 9 31M38 18H44L42 24H40Z',
+'M7 40V10L11 5 15 10V40ZM21 40V10L25 5 29 10V40ZM35 40V10L39 5 43 10V40ZM4 16H45M4 20H45M4 29H45M4 33H45',
+'M6 39L25 16 31 21 12 44ZM16 10L23 3 42 19 36 26 30 20Q26 10 16 10ZM35 15L30 20M12 33L16 37',
+'M8 37V18Q8 9 17 9H31Q40 9 40 18V37Q40 43 33 43H15Q8 43 8 37ZM18 9Q18 1 24 3Q30 3 30 9M8 16Q23 25 40 16M14 27H34V38H14ZM18 17V24M30 17V24M16 31H30',
+'M5 43Q4 29 11 23L25 37Q19 44 5 43ZM14 32L32 14 35 17 18 35M30 12L38 4 44 10 36 18ZM33 10L39 15',
+'M4 39L18 15H30L44 39Q25 47 4 39ZM11 15L24 4 37 15Q22 19 11 15ZM20 19L11 40M23 21L19 42M26 21L28 42M29 18L36 40M11 29Q24 33 37 29',
+'M4 41L30 15 33 18 7 44ZM28 16L33 7 45 3 41 15 32 19ZM31 17L43 5M24 20L29 24M21 23L26 27',
+'M6 16Q8 7 18 6Q28 7 34 20L40 28Q47 40 34 42L13 35Q4 31 6 16ZM10 19Q15 10 21 14T34 32L15 28ZM8 24L26 11M15 34L33 19M24 38L39 25',
+'M5 40L31 6 35 9 11 44ZM23 8L30 4 41 13 45 25Q36 29 25 23L29 16ZM30 19Q36 23 44 21M10 34L15 38',
+'M4 30L24 6 44 18 24 42ZM8 31L27 9M14 35L33 12M20 39L39 15M10 24L30 36M15 18L35 30M20 12L40 24M4 33L24 45 44 21',
+'M3 28L7 14 12 23 16 10 22 20 26 8 31 21 38 13 39 25 45 20 43 32Q23 48 3 28ZM3 28Q25 18 43 32M11 33L16 28 21 37 27 29 32 36 37 30M22 39V45H28V39',
+'M16 22L29 25 22 44H18ZM15 18Q7 12 19 4L20 10 28 2Q27 8 34 13Q37 20 28 22L22 20 25 14 19 18ZM16 27L27 29M17 31L25 33']
+const glyphs={木:'M4 28L27 9Q40 6 44 22L21 41Q9 45 4 28ZM5 27Q20 23 21 40M10 31L16 37M15 22L30 11M23 30L39 17',布:drawings[17],铁:'M3 33L10 18 30 10 44 17 39 33 17 41ZM10 18L22 25 44 17M22 25L17 41M13 23L8 32',草:'M5 38L18 18 14 7 24 14 31 5 30 19 44 38Q22 45 5 38ZM16 22H33M14 26H35M21 26L15 39M26 25L32 39',绳:'M4 39Q32 45 27 25C24 13 11 28 22 32C44 38 47 6 26 6S1 31 14 36M12 30Q5 12 26 11T31 32M35 33L44 42',食:'M23 17C0 1 2 42 19 41L24 39C43 50 53 8 29 15L23 17Q21 6 13 4M24 14Q25 3 38 4Q36 14 24 14M12 25Q12 20 17 20',宝:'M24 6A19 19 0 1 0 24.01 6ZM14 36L21 21 35 14 28 29ZM21 21L28 29M20 6V2H28V6',兽:'M12 15L5 7 6 23 14 36 24 42 34 36 42 23 43 7 35 15 24 11ZM11 22L18 25M37 22L30 25M19 32H29L24 37Z',星:'M24 1L29 17 41 7 31 20 47 24 31 28 41 41 28 31 24 47 20 31 7 41 17 28 1 24 17 20 7 7 20 17ZM24 2V46M2 24H46',书:'M24 12Q14 5 3 8V38Q15 35 24 41Q34 35 45 38V8Q34 5 24 12V41',问:'M24 3A21 21 0 1 0 24.1 3ZM16 18C16 5 39 12 29 22L24 26V29M24 34V36',新:'M5 21A19 19 0 1 1 9 36M5 8V21H18',晴:'M24 13A11 11 0 1 0 24.1 13M24 1V9M24 39V47M1 24H9M39 24H47M7 7L13 13M35 35L41 41M7 41L13 35M35 13L41 7',雾:'M3 14H40M9 24H46M3 34H40',雨:'M10 27Q0 17 13 15Q19 -2 33 14Q50 19 39 27ZM14 32L10 42M25 32L21 42M36 32L32 42'}
+const icon=k=>'<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="'+(typeof k=='number'?1.8:3.2)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+(glyphs[k]||drawings[k])+'"/></svg>'
+function repeat(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
+let audioCtx,muted=false,beatTimer
+try{muted=localStorage.getItem('isle-muted')==='1'}catch{}
+function unlockAudio(){
+ if(muted)return
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)()
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})
+ }catch{}
+}
+document.addEventListener('pointerdown',unlockAudio,{passive:true})
+document.addEventListener('keydown',unlockAudio)
+function soundIcon(){
+ const b=$('speaker'),tip=muted?'开启音效':'静音'
+ b.title=tip;b.setAttribute('aria-label',tip);b.setAttribute('aria-pressed',String(muted))
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9H7L12 5V19L7 15H3Z M16 9'+(muted?'L22 15M22 9L16 15':'Q19 12 16 15M19 6Q25 12 19 18')+'"/></svg>'
+}
+function toggleSound(){
+ muted=!muted
+ try{localStorage.setItem('isle-muted',muted?'1':'0')}catch{}
+ if(muted)audioCtx?.suspend().catch(()=>{})
+ else unlockAudio()
+ soundIcon()
+}
+function cue(kind){
+ let ctx=audioCtx
+ if(muted||!ctx||ctx.state!=='running'||document.hidden)return
+ function hit(hz,to,delay,duration,vol){
+  const t=ctx.currentTime+delay,g=ctx.createGain()
+  let src
+  if(hz){
+   src=ctx.createOscillator();src.frequency.setValueAtTime(hz,t);src.frequency.exponentialRampToValueAtTime(to,t+duration)
+   src.connect(g)
+  }else{
+   src=ctx.createBufferSource()
+   let buf=ctx.createBuffer(1,Math.ceil(duration*ctx.sampleRate),ctx.sampleRate),a=buf.getChannelData(0)
+   let seed=4711
+   for(let i=0;i<a.length;i++){seed=(seed*16807)%2147483647;a[i]=seed/1073741824-1}
+   src.buffer=buf
+   let f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=to;src.connect(f);f.connect(g)
+  }
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+  g.connect(ctx.destination);src.start(t);src.stop(t+duration)
+ }
+ if(kind==='paper'){hit(0,1650,0,.16,.085);hit(0,3150,.07,.13,.05)}
+ if(kind==='beat'){hit(91,47,0,.21,.085);hit(78,44,.18,.19,.055)}
+ if(kind==='bank'){hit(1020,1270,0,.22,.036);hit(2040,1960,0,.13,.012)}
+ if(kind==='bust'){hit(155,38,0,.35,.105);hit(0,350,0,.22,.09)}
+}
+function setPressure(n){
+ clearInterval(beatTimer)
+ document.documentElement.dataset.pressure=n
+ if(n===3){cue('beat');beatTimer=setInterval(()=>{if(!busy&&!$('modal').open)cue('beat')},1250)}
+}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?20:ms))
+function lockTable(){
+ busy=true
+ document.querySelectorAll('#play button,#shop button,.tools button:not(#speaker)').forEach(b=>b.disabled=true)
+}
+function settle(){
+ busy=false
+ document.querySelectorAll('.tools button').forEach(b=>b.disabled=false)
+ render()
+}
+async function crash(cards){
+ lockTable();setPressure(0)
+ const play=$('play')
+ if(!play.querySelector('.cards'))play.innerHTML='<div class="cards">'+cards.map(c=>'<div class="find">'+icon(c.k)+label(c)+'</div>').join('')+'</div>'
+ play.classList.add('crash');cue('bust')
+ await pause(380);settle()
+}
+async function flipCard(){
+ if(busy||s.phase!=='搜寻')return
+ lockTable()
+ const card=draw()
+ if(!card)return settle()
+ await showFlip(card)
+ if(s.phase==='落空')return crash([card])
+ settle()
+}
+async function showFlip(card){
+ const box=document.createElement('div')
+ box.className='reveal'
+ box.innerHTML='<div class="flip"><div class="back">'+icon('星')+'<small>孤岛余晖</small></div><div class="face"><b>'+card.v+' 点</b>'+icon(card.k)+'<strong>'+label(card)+'</strong></div></div>'
+ $('play').append(box)
+ await pause(240)
+ cue('paper');box.classList.add('turn')
+ await pause(350)
+ let special=card.k==='兽'||card.k==='宝'
+ if(special)box.classList.add(card.k==='兽'?'beast':'treasure')
+ await pause(special?470:210)
+}
+async function bankHand(){
+ if(busy||s.phase!=='搜寻')return
+ if(!s.hand.length&&!s.meat){collect();render();return}
+ lockTable();setPressure(0)
+ const who=s.i
+ await showCollect()
+ collect();settle()
+ $('crew').children[who]?.classList.add('bounce')
+}
+async function showCollect(){
+ const cards=$('play').querySelectorAll('.find')
+ cards.forEach((c,i)=>c.style.animationDelay=i*52+'ms')
+ $('play').classList.add('banking');cue('bank')
+ await pause(340+cards.length*52)
+}
+function scene(){
+$('brand').innerHTML=icon('星')+' 孤岛余晖'
+document.querySelector('.tools').innerHTML='<button id="speaker" onclick="toggleSound()"></button>'+btn(icon('书')+'图鉴','catalog()')+btn(icon('问')+'玩法','help()')+btn(icon('新')+'新局','setup()')
+const palm='<g fill="#08191e"><path d="M-30 350Q45 180 0 0Q65 160 9 350Z"/>'+repeat(10,i=>'<g transform="rotate('+(i*29-200)+') scale('+(1+i%3*.17)+')"><path d="M0 0Q103 -80 192 54Q104 -45 0 0"/>'+repeat(17,j=>'<path transform="translate('+j*10+' '+(j*j*.59-j*7)+') rotate('+(j*4-20)+')" d="M0 0q25 9 36 '+(25+j%4*7)+'Q15 9 0 5Z"/>')+'</g>')+'</g>'
+$('bay').innerHTML=`<svg viewBox="0 0 1440 900" preserveAspectRatio="none"><defs><radialGradient id="glow"><stop stop-color="#ffe7a7"/><stop offset="1" stop-color="#ff9933" stop-opacity="0"/></radialGradient><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ffefb2"/><stop offset="1" stop-color="#ffb450"/></linearGradient></defs>
+<circle cx="952" cy="265" r="280" fill="url(#glow)"/><circle cx="952" cy="265" r="74" fill="url(#sunset)"/>
+${repeat(34,i=>'<path fill="#ffd098" opacity=".22" d="M'+i*457%1440+' '+(124+i*71%190)+'l110 -5 40 3 84 3Z"/>')}
+<path fill="#9d6556" d="M0 340L326 202 470 284 530 256 640 312 714 284 818 323 898 342 1040 336 1150 240 1240 268 1440 160V362H0Z"/>
+<path fill="#523f42" d="M0 357V171L255 288 440 254 560 322 733 306 852 357ZM1032 355L1140 306 1220 287 1250 309 1440 230V360Z"/>
+<path fill="#182e34" d="M0 375V238L290 315 415 311 570 360 780 369ZM1140 368L1290 300 1440 278V370Z"/>
+${repeat(265,i=>'<path stroke="'+(i%4?'#e8ac73':'#7fbcc3')+'" opacity=".21" stroke-width="'+(i%3+1)+'" d="M'+i*379%1440+' '+(363+i*67%333)+'h'+(8+i*31%95)+'"/>')}
+${repeat(48,i=>'<path stroke="#ffd880" opacity=".54" stroke-width="3" d="M'+(897+i*43%108)+' '+(361+i*31%132)+'h'+(15+i*51%75)+'"/>')}
+<g fill="#382a28"><path d="M770 358H848L832 372H782ZM809 354V267Q804 316 771 350ZM813 280Q845 305 844 349H813Z"/></g>
+<path fill="none" stroke="#291e1a" stroke-width="3" d="M782 161q13 -4 20 6q6 -9 19 -9M851 140q7 -1 14 6q5 -9 14 -9M830 188q6 -2 11 4q5 -7 10 -6"/>
+<g transform="translate(41 67) scale(1.42)">${palm}</g><g transform="translate(1375 40) scale(-1.58 1.42)">${palm}</g>
+<path fill="#251911" d="M0 674L482 702 834 900H0Z"/>${repeat(9,i=>'<path stroke="#100e0b" stroke-width="5" fill="'+(i%2?'#493022':'#392719')+'" d="M0 '+(674+i*26)+'l'+(490+i*44)+' 29 41 24L0 '+(699+i*26)+'Z"/>')}</svg><div id="air"></div>
+<svg viewBox="0 0 1440 900" preserveAspectRatio="none"><g id="lamp" transform="translate(62 653)"><circle r="122" fill="url(#glow)"/><path stroke="#ba8241" stroke-width="5" fill="#342617" d="M-19 -22L-8 -39H8L19 -22 15 26 23 36H-23L-15 26ZM-8 -39Q-18 -65 0 -63Q18 -65 8 -39"/><path fill="#ffda73" d="M-15 -17H15L11 23H-11Z"/><path fill="white" d="M0 18Q-9 14 0 -5Q9 14 0 18Z"/></g></svg>
+<svg id="grain" opacity=".025"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>`+repeat(12,i=>'<i style="left:'+i*37%100+'%;top:'+(35+i*17%60)+'%;animation-delay:-'+i+'s"></i>')
+}
+function dial(){
+return `<svg class="wheel" viewBox="0 0 240 240"><defs><linearGradient id="brass" x2=".7" y2="1"><stop stop-color="#784714"/><stop offset=".2" stop-color="#ffdd86"/><stop offset=".42" stop-color="#966026"/><stop offset=".6" stop-color="#ffe49b"/><stop offset=".82" stop-color="#ae732b"/><stop offset="1" stop-color="#573719"/></linearGradient><path id="arc" d="M20 120A100 100 0 0 1 220 120"/></defs>
+<circle cx="120" cy="120" r="118" fill="url(#brass)" stroke="#47270f" stroke-width="3"/><circle cx="120" cy="120" r="111" fill="#312015" stroke="#ffce76"/><circle cx="120" cy="120" r="96" fill="#e0bc7f" stroke="url(#brass)" stroke-width="5"/>
+${repeat(8,i=>`<g transform="rotate(${45*i} 120 120)"><path d="M120 120L84 33Q120 19 156 33Z" fill="${i==0?'#efae58':i==4?'#9ab6bb':i%2?'#faeac5':'#e9cea0'}" stroke="#906735"/><circle cx="120" cy="16" r="3.8" fill="url(#brass)" stroke="#301b0d" transform="rotate(22.5 120 120)"/><text x="120" y="52" font-size="20" font-family="serif" font-weight="bold" text-anchor="middle" transform="rotate(${-45*i} 120 45)" fill="#352313">${nums[i]}</text><path transform="translate(112 57) scale(.33)" stroke="#765029" stroke-width="4" fill="none" d="${glyphs[i==0?'雾':i==4?'雨':'晴']}"/></g>`)}
+<path d="M47 44A105 105 0 0 1 193 44" fill="none" stroke="#312015" stroke-width="12"/><text fill="#ffdc95" font-size="10" letter-spacing="1"><textPath href="#arc" startOffset="50%" text-anchor="middle">晴朗 10 · 浓雾 5 · 暴雨 0</textPath></text>
+${repeat(64,i=>'<path stroke="#633810" d="M120 27v'+(i%4?4:8)+'" transform="rotate('+i*360/64+' 120 120)"/>')}
+<circle cx="120" cy="120" r="43" fill="#183039" stroke="url(#brass)" stroke-width="5"/><path d="${glyphs.星}" transform="translate(80 80) scale(1.67)" fill="#986832" stroke="#ecc679"/>
+<g id="needle" style="transform:rotate(${wheelAngle}deg)"><path fill="#ffcb74" stroke="#35180c" stroke-width="2" d="M120 55L131 120 120 165 109 120Z"/><path fill="#971f14" d="M120 58L130 120H110Z"/><path fill="#e7522d" d="M120 58V120H110Z"/><circle cx="120" cy="120" r="11" fill="url(#brass)" stroke="#432614" stroke-width="3"/></g></svg>`
+}
+function catalog(tab=0){
+let list=tab==3?[badges()]:tab==2?makeDeck().sort((a,b)=>a.v-b.v).map(c=>'<div class="line">'+icon(c.k)+' <b>'+c.v+' 点 · '+c.n+'</b>　'+(c.desc||(c.reward?'捕猎 > '+c.v+'，食物 +'+c.reward:(c.k=='食'?'食物':c.k)+' +'+c.q))+'</div>'):ideas.filter(a=>!!a[3]==(tab==0)).map(([n,x,c,d])=>'<div class="line">'+icon(x)+' <b>'+n+'</b> · '+d+'<br>'+recipe(req(x))+'</div>')
+pop('<h2>孤岛图鉴</h2><nav>'+['营地','随身','探索','印章与成就'].map((v,i)=>btn(v,'catalog('+i+')',false,tab==i?'sel':'')).join('')+'</nav>'+list.join(''))
+}
+function gearStrip(q){
+ if(!q.gear.length)return ''
+ return '<div class="equipped"><small>已装备</small>'+q.gear.map(id=>'<span title="'+ideas[id][3]+'">'+icon(id)+ideas[id][0]+'</span>').join('')+'</div>'
+}
+function showBuilt(){
+ $('built').innerHTML='<strong>已建营地 · 共享建筑</strong><div class="structures">'+(s.base.length?s.base.map(id=>'<span>'+icon(id)+ideas[id][0]+' · '+ideas[id][3]+'</span>').join(''):'<small>尚未建造营地建筑</small>')+'</div>'
+}
+function inventory(i){let q=s.p[i];pop('<h2>'+name(q)+'的背包</h2><p>'+skill(q.r)+'</p>'+q.bag.map(c=>'<div class="line">'+icon(c.k)+' '+label(c)+' '+(c.desc||'')+'</div>').join('')+q.gear.map(id=>'<p>'+icon(id)+' '+ideas[id][0]+' · '+ideas[id][3]+'</p>').join(''))}
+function portrait(r){
+let hat=['M2 23L13 17 16 6 28 8 34 6 39 18 48 23Z','M13 21V15Q2 5 17 6Q25 -4 33 6Q50 4 37 17V21Z','M8 28Q7 3 28 5L44 1 36 9 49 11 35 19 20 20 16 34Z','M8 21L11 13 8 4 18 8 21 1 29 6 40 4 37 11 44 13 36 21Z'][r]
+const bg=['#96b5a4','#eac88d','#73898b','#cf915e'][r],cloth=['#8e6839','#b85431','#584535','#835129'][r]
+return `<span class="portrait"><svg viewBox="0 0 50 56" aria-hidden="true"><rect width="50" height="56" fill="${bg}"/><path fill="${cloth}" d="M0 56Q3 39 22 38H31Q48 42 50 56Z"/><path fill="#573829" d="M10 29Q4 9 25 7Q46 8 39 34L31 41H12Z"/><ellipse cx="25" cy="28" rx="12" ry="14" fill="#efbd87"/><path d="${hat}" fill="${['#985925','#fff4da','#475840','#764326'][r]}" stroke="#49321e"/><path d="M18 26l4-1m6 0 4 1M22 35q3 2 6 0" fill="none" stroke="#663422"/><circle cx="20" cy="29" r="1.4"/><circle cx="30" cy="29" r="1.4"/><path d="M14 40l11 8 11-8-11 15Z" fill="#efd598"/><circle cx="39" cy="47" r="5" fill="#d79e44" stroke="#624021"/></svg><img src="${roleAsset(r)}" alt="${roles[r]}" onerror="this.remove()"></span>`
+}
+function plate(q,i){
+
+return `<article class="plate ${s.i==i?'active':''} ${clues(q)>=2?'risk':''}">${portrait(q.r)}<div class="info"><div class="row"><b>${name(q)}</b><small>${!q.alive?'已出局':i?'玩家二':'玩家一'}</small></div><small>${skill(q.r)}</small><div class="stats">${['食','宝',11].map((k,j)=>'<span title="'+['食物','线索','背包'][j]+'">'+icon(k)+' '+[q.f,clues(q)+'/3',q.bag.length+'/'+cap(q)][j]+'</span>').join('')}</div></div><div class="bag" role="button" tabindex="0" onclick="inventory(${i})" onkeydown="if(event.key=='Enter')this.click()">${q.bag.map(c=>'<span>'+label(c)+'</span>').join('')||'<i>暂无物资</i>'}</div>${clues(q)>=2?'<div class="warn">'+(clues(q)==2?'! 距独胜差 1':'已集齐线索')+'</div>':''}${gearStrip(q)}</article>`
+}
+function blueprint(){
+let alive=s.p.filter(q=>q.alive),need=solo()?[3,2,4]:[4,3,8],done=s.base.includes(7),stock=['木','布','食'].map(k=>alive.reduce((n,p)=>n+(k=='食'?p.f:p.bag.reduce((m,c)=>m+(c.k==k?c.q:0),0)),0)),pct=Math.round(100*stock.reduce((n,v,i)=>n+Math.min(v,need[i]),0)/req(7).length)
+$('boat').innerHTML=`<svg viewBox="0 0 76 54"><g fill="none" stroke="#f6fcff" stroke-width="1.6"><defs><clipPath id="readiness"><rect width="${pct*.76}" height="54"/></clipPath><path id="ship" d="M3 38H72L62 49H16ZM36 38V2L52 5 36 9M31 11L10 34H31ZM41 12Q55 19 65 34H41ZM9 52H67M12 42H67M22 47L19 42M29 47L26 42M36 47L33 42M44 47L41 42M52 47L49 42"/></defs><use href="#ship" stroke-dasharray="3 2" opacity=".54"/><use href="#ship" clip-path="url(#readiness)"/></g></svg><div><div class="row"><strong>逃生船</strong><small>备料 ${pct}%</small></div>${stock.map((v,i)=>'<span class="stock">'+(v>=need[i]?'<em>✓ ':'')+['木','布','食物'][i]+' '+v+'/'+need[i]+(v>=need[i]?'</em>':'')+'</span>').join('')}<br><small>${done?'已完成建造':!visiblePlans().includes(7)?'尚未发现逃生船点子':pct===100?'已发现 · 可建造':'已发现 · 缺材料'}</small></div>`
+}
+function plan(id,phase){
+let [n,x,c,d,shared]=ideas[id],can=inCamp()&&pay(id,s.i)
+return '<article class="idea '+(shared?'blue':'')+'">'+'<i class="corner"></i>'.repeat(4)+'<strong>'+n+'</strong>'+icon(x)+'<small>'+d+'</small><div class="tags">'+recipe(req(x)).split(' ').map(v=>'<span>'+v+'</span>').join('')+'</div><footer>'+(shared?'共享':'个人')+'</footer>'+(inCamp()?btn(can?'建造':'材料不足','build('+id+')',!can):'')+'</article>'
+}
+const lines=arr=>arr.map(t=>'<div class="line">'+t+'</div>').join('')
+function historyLog(){pop('<h2>航行日志</h2>'+lines(s.logs))}
+function camp(ph){
+let open=s.open||3,old=$('rail')?.scrollLeft||0
+$('shop').innerHTML='<div class="row"><h3>营地点子</h3>'+btn('＋ 翻牌 · '+(ideaCost()?'1 粮':'免费'),'more()',!((Net.active||inCamp())?[P()]:s.p).some(q=>q.alive&&q.f>=ideaCost())||['结局','事件'].includes(ph)||open>=s.plans.length,'mini')+'</div><div class="rail" tabindex="0" id="rail">'+s.plans.slice(0,open).map(id=>plan(id,ph)).join('')+'</div><div class="shelf"></div>'
+let rail=$('rail')
+rail.scrollTo({left:old,behavior:'instant'})
+rail.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&rail.scrollWidth>rail.clientWidth&&((e.deltaY<0&&rail.scrollLeft>0)||(e.deltaY>0&&rail.scrollLeft<rail.scrollWidth-rail.clientWidth-1))){e.preventDefault();rail.scrollBy({left:e.deltaY,behavior:'instant'})}}
+$('log').innerHTML='<div class="row"><strong>航行日志</strong>'+modes[s.mode]+btn('查看全部','historyLog()')+'</div>'+lines(s.logs.slice(0,2))
+}
+function recipe(c){return [...new Set(c)].map(k=>(k=='食'?'食物':k)+(c.split(k).length-1)).join(' ')}
+function activeArtisan(){
+ if(!solo()&&s.phase!=='交换'&&!inCamp())return
+ return s.p.find((q,i)=>q.alive&&q.r===3&&(!(Net.active||inCamp())||s.i===i))
+}
+function workshop(){
+ const p=activeArtisan()
+ if(!p||solo())return
+ pop('<h2>工匠 · 物资转换</h2><p>消耗 1 份食物，将 1 单位材料换成另一种。多份材料拆分时需要一个空位。</p><select id="from">'+p.bag.map((c,i)=>materials[c.k]?'<option value="'+i+'">'+label(c)+'</option>':'').join('')+'</select>换成<select id="to">'+Object.entries(materials).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><p id="reason"></p><nav>'+btn('取消','closeM()')+btn('转换 −1 粮','convertUnit()',false,'gold')+'</nav>')
+}
+function convertUnit(){
+ const p=activeArtisan()
+ if(!p||solo())return
+ const index=Number($('from').value),k=$('to').value
+ if(Net.active)return Net.act('craft',{index,k})
+ if(!convertMaterial(p,index,k))return $('reason').textContent='请检查食物、背包空位，选择不同的材料。'
+ closeM();render()
+}
+function convertMaterial(p,index,k){
+ const c=p.bag[index]
+ if(!c||!materials[c.k]||c.k==k||!p.f||c.q>1&&p.bag.length>=cap(p))return false
+ note('工匠消耗 1 粮，将 1 '+c.k+' 转为 1 '+k);p.f--
+ if(c.q>1){c.q--;p.bag.push({n:materials[k],k,q:1,extra:true})}
+ else{c.k=k;c.n=materials[k]}
+ return true
+}
+function help(){if(solo())return soloHelp();pop(`<h2>孤岛生存指南</h2><p><b>如何获胜</b>　合造逃生船，或一人持有任意 3 张宝藏线索立即独胜。第三次抽空 40 张搜寻牌则全员失败。</p>
+<p><b>清晨</b>　转一次八格转盘。晴朗可探索 10 点、消耗 1 粮，浓雾为 5 点、3 粮，暴雨为 0 点、3 粮。每人的角色技能整局有效。</p>
+<p><b>搜寻</b>　依次翻牌，随时收队。超出上限会失去本次全部收获。遇到野兽再转一次，加成后的点数必须严格大于野兽点数。成功时按图鉴获得食物，失败时计入探索点数。猎物随收队结算，爆点会失去猎物。食物收队后自动入账，其他牌连同线索最多留 5 张。</p>
+<p><b>交换与建造</b>　每次以一张牌或一份食物换一物。交换后由玩家一、玩家二依次建造，跳过出局者。点击绿牌即用当前玩家自己的材料制作并装备。蓝牌先扣当前玩家的材料和粮食，不足由搭档补齐，确认后共享效果。建造时翻点子由当前玩家支付 1 粮。最后一人结束后才扣口粮。</p>
+<p><b>入夜</b>　先扣当天口粮，不够即出局，恰好用完能存活。幸存者可继续。每人可再花 2 粮夜探一次，基础上限 5 点。</p>
+<p><b>营地</b>　图鉴前十项为共享建筑，其余为个人物品。养殖场每天早晨为每位有草的幸存者自动消耗 1 草，换 1 粮。遇兽时可用围栏花自己 1 木驱离本次野兽，不计点也没有猎获。工匠在交换阶段和自己的建造回合可花 1 粮改变 1 单位材料的类型。</p>
+<p>20 张点子随机洗牌。翻出逃生船后，在建造阶段点击船牌的“建造”即可合付 4 木、3 布、8 粮离岛。垂钓点所需材料按 2 食物、1 木和 2 绳计算。夜探保留角色、装备和当天的天气加成。</p>`+btn('知道了','closeM()'))}
+function render(){if(!Net.active&&!Net.skipSave)try{localStorage.setItem('isle-v3',JSON.stringify(s))}catch{}
+let p=P(),ph=s.phase,row=(l,r)=>'<div class="row">'+l+r+'</div>',go=(l,f,d=false)=>btn(l,f+';render()',d,'gold'),wheel=dial(),h='',actions=''
+setPressure(ph==='搜寻'?dangerTier():0)
+document.documentElement.dataset.weather=s.night?'night':['sunny','fog','storm'][s.w]||'dawn'
+$('day').innerHTML=icon(s.night?'星':ishine())+'第 '+s.day+' 天 · '+(s.night?'夜晚':weather[s.w]||'清晨')
+function ishine(){return ['晴','雾','雨'][s.w]||'晴'}
+atmosphere();$('crew').innerHTML=solo()?profile():s.p.map(plate).join('')
+showBuilt();blueprint();camp(ph)
+let deck='<div class="deck">'+icon('书')+'牌堆 '+s.round+(solo()?' 轮':'/3')+'<br>余 '+s.deck.length+' 张</div>'
+if(ph=='事件'){h='偶数日清晨 · '+events[s.day/2-1][0];actions=btn('查看事件','eventDialog()',false,'gold')}
+if(ph=='天气'){h=wheel+deck;actions=btn('转动转盘，决定天气','spin()',false,'gold')}
+if(['搜寻','捕猎'].includes(ph)){
+let percent=limit()?100*sum()/limit():100
+h='<div class="search">'+row('<b>探索 '+sum()+' / '+limit()+'</b>','<small>牌堆 '+s.round+(solo()?' 轮':'/3')+' · 余 '+s.deck.length+' 张</small>')+'<div class="bar"><div class="'+(percent>=90?'danger':percent>=65?'hot':'')+'" style="width:'+Math.min(100,percent)+'%"></div></div>'+riskLine()+(s.meat?'猎物 +'+s.meat+' 粮　':'')+(percent>=90?'谨慎翻牌，超限将失去本次收获':'翻牌寻找物资，收队保留收获')+'<div class="cards">'+s.hand.map((c,i)=>'<div class="find" style="transform:rotate('+(i%3-1)*4+'deg)"><small>'+c.v+' 点 · '+({食:'食物',兽:'野兽',宝:'线索'}[c.k]||'物资')+'</small>'+icon(c.k)+label(c)+'</div>').join('')+'</div></div>'
+if(ph=='捕猎'){let beast=s.hand.at(-1);h=wheel+deck+'<div class="hint">'+beast.n+' · 捕猎须 &gt; '+beast.v+'　加成 +'+huntBonus(p)+'　成功 +'+reward(beast)+' 粮</div>';actions=(has(p,9)?btn('驱离 −1 木','repel();render()',!p.bag.some(c=>c.k=='木')):'')+btn('转盘捕猎','spin()',false,'gold')}
+else actions=btn(s.hand.length||s.meat?'收队入袋':'跳过','bankHand()',false,'bank')+btn('翻一张','flipCard()',false,'gold draw')}
+if(ph=='落空'){h='<p>本次收获已弃置。</p>';actions=go('继续','next()')}
+if(ph=='整理'){h='背包已满，点选要丢弃的牌<div class="cards">'+p.bag.map((c,i)=>btn(label(c),'discard('+i+');render()')).join('')+'</div>'}
+if(ph=='交换'){h='双方可一物换一物，也可以直接进入建造。';actions=btn('交换物资','trade()',s.p.some(q=>!q.alive))+go('进入建造','beginBuilding()')}
+if(ph=='营地建造'){
+ h=(s.day==12?'最后的出航机会，入夜海啸将至。':'今晚耗粮 '+cost(p)+' 份。')+' 在点子牌上点击建造。'
+ actions=go(s.day==12?'放弃出航，入夜':'扣除口粮，入夜','dusk()')
+}
+else if(ph=='建造'){
+ h='绿牌由本人制作，蓝牌可合付。<br>今晚口粮：'+s.p.filter(q=>q.alive).map(q=>name(q)+' '+cost(q)+' 粮').join('、')
+ actions=canPass()?btn('结束玩家一建造，轮到玩家二','passBuilding()',false,'gold') : go('扣除口粮，入夜','dusk()')
+}
+if(ph=='独行'){h='搭档已经断粮。幸存者可以继续探索。';actions=btn('结束','end(\'放弃离岛\');render()')+go('独自继续',"s.phase='夜晚'")}
+if(ph=='夜晚'){h='夜探上限 '+limit()+' 点，仅当晚有效。';actions=btn('休息','next();render()')+go('夜探 −'+nightCost()+' 粮','explore()',p.f<nightCost())}
+if(ph=='结局'&&solo()){h='<h2>'+s.result+'</h2>';actions=btn('查看结算','finale()',false,'gold')}
+else if(ph=='结局'){h='<div class="result-face">'+s.p.map(p=>portrait(p.r)).join('')+'</div><h2>'+s.result+'</h2>';actions=btn('再来一局','setup()',false,'gold')}
+let artisan=activeArtisan()
+if(solo()&&inCamp())h+='<p>'+btn(s.recycled?'拆解已用':'漂流拆解','salvage()',s.recycled)+(artisan?btn(s.crafted?'转换已用':'工匠转换 · 免费','salvage(true)',s.crafted):'')+'</p>'
+else if(artisan&&['交换','建造'].includes(ph))h+='<p>'+btn('工匠转换 · 1 粮','workshop()',!artisan.f||!artisan.bag.some(c=>materials[c.k]),'mini')+'</p>'
+
+const heading=ph==='建造'?playerName(s.i)+' · 营地建造（'+name(p)+'）':ph
+$('play').className=ph=='捕猎'?'hunt':''
+$('play').innerHTML=(['天气','搜寻','捕猎'].includes(ph)?h:'<div class="panel"><h3>'+heading+'</h3>'+h+'</div>')+'<nav>'+actions+'</nav>'
+Net.panel()
+if(!$('modal').open&&solo()){if(ph=='事件')eventDialog();if(ph=='结局')finale()}
+}
+function lobbyMarkup(net,lobby){
+ const me=net.seat,other=1-me,choices=lobby?.roles||s.p.map(p=>p.r)
+ const same=choices[0]===choices[1]
+ const head=`<header class="lobby-head">
+  <div>${lobby?'候船室':'航行中'}<span class="lobby-code">${net.session.roomCode}</span></div>
+  <div><button class="lobby-copy" onclick="Net.copy()">
+   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M10 7l3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3"/></svg>
+   <span aria-live="polite">复制邀请链接</span></button>
+   <button class="lobby-close" aria-label="关闭候船室" onclick="closeM()">×</button></div>
+ </header>`
+ function seat(i){
+  const mine=me===i,online=mine?net.connected:net.ready,r=choices[i]
+  const ready=online&&(!lobby||(!same&&(i===0||lobby.ready)))
+  const empty=!online&&!mine
+  return `<article class="seat-card ${mine?'is-me':''} ${empty?'is-empty':''}">
+   <div class="seat-top"><div>${i?'搭档':'房主'}${mine?'<em>我</em>':''}</div><span class="${online?'linked':''}">${online?'已联机':'未连接'}</span></div>
+   ${empty?`<div class="seat-empty"><svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" fill="none"><circle cx="16" cy="10" r="6"/><path d="M4 29a12 10 0 0 1 24 0"/></svg>${lobby&&!i?'等待房主重连…':lobby?'等待搭档登船…':'等待搭档重连…'}${lobby&&i?'<small>把链接发给朋友即可加入</small>':''}</div>`:
+    `<div class="seat-middle">${portrait(r)}<div><strong>${roles[r]}</strong><small>${skills[r]}</small></div></div>
+    <div class="seat-ready ${ready?'ready':''}">${lobby?(ready?'已准备 ✓':'未准备'):'航行中'}</div>`}
+  </article>`
+ }
+ const anchor='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M8 11h8M3 14q1 6 9 7 8-1 9-7M2 17l1-3 3 2m12 0 3-2 1 3"/></svg>'
+ const seats='<div class="lobby-seats">'+seat(0)+anchor+seat(1)+'</div>'
+ let controls=''
+ if(lobby){
+  const picks=roles.map((role,i)=>{
+   const selected=i===choices[me],taken=!selected&&net.ready&&i===choices[other]
+   return `<button class="role-pick ${selected?'selected':taken?'taken':''}" aria-pressed="${selected}" ${taken||selected||(!net.ready&&me)?'disabled':''} onclick="Net.act('role',${i})">
+    ${portrait(i)}<strong>${role}</strong><small>${['探索上限 +2','每日食物 +1','捕猎点数 +4','转换物资'][i]}</small></button>`
+  }).join('')
+  const cancel=me&&lobby.ready,canStart=net.ready&&lobby.ready&&!same
+  const hint=net.ready&&same?'双方请选择不同角色':cancel?'已就绪，等待房主起航…':''
+  // Selecting the current role clears readiness without changing either seat.
+  const action=cancel?"Net.act('role',"+choices[me]+")":me?"Net.act('ready')":"Net.act('start')"
+  const label=me?(cancel?'取消准备':'准备就绪'):(canStart?'扬帆起航':'等待搭档准备…')
+  controls=`<section><div class="lobby-title">选择你的角色</div><div class="lobby-roles">${picks}</div></section>
+   <footer class="lobby-footer"><div class="lobby-action">${hint?'<small>'+hint+'</small>':''}
+   ${btn(label,action,me?!net.ready||same:!canStart,cancel?'cancel-ready':'gold')}</div></footer>`
+ }
+ return head+'<div class="lobby-body">'+seats+controls+'</div>'
+}
+const roleAsset=r=>'assets/role_'+r+'.png'
+const routes={p2p:['免代理直连 (P2P)','Wi-Fi 实时 · ¥0'],relay:['回合接力','微信 / 4G · ¥0'],ws:['云端房间','Worker 实时']}
+const validRoom=code=>typeof code==='string'&&/^[A-HJ-NP-Z2-9]{6}$/.test(code)
+function roomCode(){
+ const letters='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+ return Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>letters[v%32]).join('')
+}
+function sharePage(){
+ // Local file paths only work on the sender's device.
+ const url=new URL(location.protocol==='file:'?'https://isle-dusk-duo.isle-haven-7286.workers.dev/':location.href)
+ url.hash='';url.search=''
+ return url
+}
+function localMessage(packet){
+ const socket=Net.socket
+ Net.queue=Net.queue.then(()=>{if(socket===Net.socket)return Net.receive(packet,socket)})
+  .catch(()=>{if(socket===Net.socket)Net.leave('同步失败，请检查房间进度')})
+}
+function checkpoint(){
+ if(!Net.active||!Net.synced||Net.mode==='ws')return
+ try{sessionStorage.setItem(Net.sessionKey,JSON.stringify({...Net.session,seat:Net.seat,state:s,rev:Net.rev}))}catch{}
+}
+function localTransport(session){
+ Net.socket={close(){Direct.stop()}}
+ Net.seat=session.seat??(session.role==='create'?0:1)
+ Net.rev=session.rev||0
+ Net.pending=false
+ Net.connected=true
+ Net.ready=Net.mode==='relay'
+ if(session.state){
+  s=session.state
+  wheelAngle=s.angle||0
+  Net.synced=true
+ }else if(!Net.seat){
+  fresh(0,1,'coop',false,true)
+  s.lobby={roles:[0,1],ready:false}
+  Net.synced=true
+  Net.rev=1
+ }
+ if(Net.synced){checkpoint();settle();if(s.lobby)Net.room()}
+ else Net.panel()
+ if(Net.mode==='p2p')Direct.start()
+}
+function loadPeer(){
+ if(window.Peer)return Promise.resolve()
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  const fail=()=>{clearTimeout(timer);script.remove();reject(Error('PeerJS'))}
+  const timer=setTimeout(fail,8000)
+  script.src='vendor/peerjs.min.js'
+  script.onload=()=>{clearTimeout(timer);window.Peer?resolve():fail()}
+  script.onerror=fail
+  document.head.append(script)
+ })
+}
+const Direct={
+ epoch:0,
+ stop(){
+  this.epoch++
+  clearTimeout(this.deadline)
+  this.peer?.destroy()
+  this.peer=this.link=null
+ },
+ fail(reason){
+  this.stop()
+  Net.ready=Net.pending=Net.connected=false
+  Net.ui()
+  pop('<h2>直连未建立</h2><p>'+reason+'</p><p>'+(Net.synced?'可保留已同步的局面，改用回合接力。':'请让房主先转为接力，再粘贴发来的口令。')+'</p><nav>'+
+   btn('一键切换为回合接力','Relay.takeover()',false,'gold')+btn('重试直连','Direct.start()')+'</nav>')
+ },
+ async start(){
+  this.stop()
+  closeM()
+  const epoch=this.epoch,live=()=>epoch===this.epoch
+  const host=Net.seat===0,id='isle-dusk-room-'+Net.session.roomCode
+  const fail=()=>{if(live())this.fail('当前网络拦截了点对点直连，或搭档尚未接入。')}
+  Net.connected=true;Net.ready=false;Net.ui()
+  if(Net.synced&&s.lobby)Net.room()
+  else Net.toast('正在尝试直连…')
+  try{await loadPeer()}catch{if(live())this.fail('直连组件加载失败或超过 8 秒。');return}
+  if(!live())return
+  this.deadline=setTimeout(fail,10000)
+  try{
+   const peer=this.peer=new Peer(host?id:undefined,{debug:0,secure:true,config:{iceServers:['stun:stun.qq.com:3478','stun:stun.miwifi.com:3478','stun:stun.l.google.com:19302'].map(urls=>({urls}))}})
+   const attach=conn=>{
+    if(!live()||this.link){conn.close();return}
+    this.link=conn
+    conn.on('close',fail);conn.on('error',fail)
+    conn.on('open',()=>{
+     if(!live())return
+     if(host){
+      clearTimeout(this.deadline)
+      conn.send({type:'restore',state:s,rev:Net.rev})
+      localMessage({type:'presence',hostOnline:true,guestOnline:true})
+     }
+    })
+    conn.on('data',m=>{
+     if(!live()||!m)return
+     if(host){
+      if(m.type==='intent')localMessage({...m,fromSeat:1})
+     }else if(m.type==='restore'){
+      clearTimeout(this.deadline)
+      localMessage(m)
+      localMessage({type:'presence',hostOnline:true,guestOnline:true})
+     }else if(m.type==='state_sync'||m.type==='error')localMessage(m)
+    })
+   }
+   peer.on('error',()=>{if(!this.link?.open)fail()})
+   if(host)peer.on('connection',attach)
+   else peer.on('open',()=>{if(live())attach(peer.connect(id,{reliable:true,serialization:'json'}))})
+  }catch{fail()}
+ },
+ send(m){
+  if(m.type==='state_sync'){
+   if(this.link?.open)this.link.send(m)
+   localMessage(m)
+  }else if(this.link?.open)this.link.send(m.type==='reject'?{type:'error',msg:'进度已更新，请重试'}:m)
+  else return false
+  return true
+ }
+}
+
+async function deflateBytes(bytes,decoder=false){
+ const Codec=decoder?DecompressionStream:CompressionStream
+ const reader=new Blob([bytes]).stream().pipeThrough(new Codec('deflate-raw')).getReader()
+ let size=0,parts=[]
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  if((size+=value.length)>256000){await reader.cancel();throw Error('size')}
+  parts.push(value)
+ }
+ return new Uint8Array(await new Blob(parts).arrayBuffer())
+}
+async function encodeTurn(packet){
+ let bytes=new TextEncoder().encode(JSON.stringify(packet)),prefix='u'
+ try{bytes=await deflateBytes(bytes);prefix='z'}catch{}
+ let binary=''
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return prefix+btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+async function decodeTurn(text){
+ const match=text.trim().match(/(?:#turn=|^ISLE:)([zu])([\w-]+)$/)
+ if(!match||match[2].length>350000)throw Error()
+ let bytes=Uint8Array.from(atob(match[2].replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ if(match[1]==='z')bytes=await deflateBytes(bytes,true)
+ const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),q=data.state
+ if(data.kind!=='relay'||data.v!==3||!validRoom(data.room)||!Number.isSafeInteger(data.rev)||data.rev<1||!safeState(q)||q.i!==data.nextSeat||q.lobby||q.proposal)throw Error()
+ if(!Number.isSafeInteger(q.day)||q.day<1||!Number.isInteger(q.round)||![null,0,1,2].includes(q.w)||
+ !['天气','搜寻','捕猎','落空','整理','交换','建造','夜晚','独行','结局'].includes(q.phase)||
+ (q.phase==='捕猎'&&q.hand?.at(-1)?.k!=='兽')||
+ ![q.deck,q.hand,q.drop,q.logs,...q.p.map(p=>p.bag)].every(Array.isArray)||
+ !q.logs.every(l=>typeof l==='string')||!q.p.every(p=>Number.isSafeInteger(p.f)&&typeof p.alive==='boolean')||
+ ![...q.base,...q.plans,...q.p.flatMap(p=>p.gear)].every(i=>ideas[i])||
+ ![...q.deck,...q.hand,...q.drop,...q.p.flatMap(p=>p.bag)].every(c=>typeof c?.k==='string'&&typeof c.n==='string'))throw Error()
+ return data
+}
+const Relay={
+ form(){
+  return '<p>粘贴搭档发来的完整链接或 ISLE: 口令。</p><textarea id="relayInput" placeholder="ISLE:…" aria-label="回合口令"></textarea><nav>'+btn('接收回合',"Relay.read($('relayInput').value)",false,'gold')+'</nav><p id="relayError"></p>'
+ },
+ paste(){pop('<h2>接收回合</h2>'+this.form())},
+ create(){
+  pop('<h2>回合接力 · 选择双方角色</h2>'+[0,1].map(i=>'<p>'+(i?'搭档':'我')+'</p><select id="r'+i+'" onchange="rolePreview(this)">'+roles.map((r,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+r+' · '+skills[j]+'</option>').join('')+'</select>').join('')+'<p id="tip">由你先行动。换人时将链接或口令发给搭档。</p><nav>'+btn('开始接力','Relay.begin()',false,'gold')+'</nav>')
+  rolePreview($('r0'));rolePreview($('r1'))
+ },
+ begin(){
+  const a=+$('r0').value,b=+$('r1').value
+  if(a===b)return $('tip').textContent='请选择不同角色'
+  const old=s
+  fresh(a,b,'coop',false,true)
+  const state=s
+  s=old
+  Net.open({mode:'relay',seat:0,state,rev:1,roomCode:roomCode()})
+ },
+ takeover(){
+  const seat=Net.seat,rev=Net.rev,code=Net.session.roomCode,state=Net.synced?structuredClone(s):null
+  Net.leave()
+  if(!state||seat===1&&state.lobby)return this.paste()
+  if(state.lobby){
+   const [a,b]=state.lobby.roles
+   this.create()
+   $('r0').value=a;$('r1').value=b
+   rolePreview($('r0'));rolePreview($('r1'))
+   return
+  }
+  if(state.proposal){delete state.proposal;state.logs.unshift('已取消未扣料的提案，请重新发起。')}
+  Net.open({mode:'relay',seat,state,rev:rev+1,roomCode:code})
+ },
+ panel(){
+  const waiting=s.i!==Net.seat
+  $('play').classList.toggle('relay-wait',waiting)
+  $('handoff')?.remove()
+  if(waiting&&!Net.pending)$('play').insertAdjacentHTML('beforeend','<div class="handoff-box" id="handoff"><strong>轮到搭档了</strong>'+
+   btn('复制本回合链接发给搭档','Relay.copy(false)')+btn('复制短口令','Relay.copy(true)')+btn('粘贴回传链接','Relay.paste()')+'</div>')
+ },
+ async copy(short){
+  if(Net.mode!=='relay'||!Net.active||Net.pending)return
+  const code=await encodeTurn({v:3,kind:'relay',rev:Net.rev,nextSeat:s.i,room:Net.session.roomCode,state:s,fxNote:s.logs[0]})
+  const url=sharePage()
+  url.hash='turn='+code
+  const value=short?'ISLE:'+code:url.href
+  try{await navigator.clipboard.writeText(value);Net.toast(short?'回合口令已复制':'回合链接已复制')}
+  catch{window.prompt('复制后发给搭档',value)}
+ },
+ async read(text){
+  try{
+   const data=await decodeTurn(text)
+   if(Net.active){
+    if(Net.mode!=='relay'||data.room!==Net.session.roomCode||data.rev<=Net.rev||data.nextSeat!==Net.seat)throw Error()
+   }
+   const session={roomCode:data.room,seat:data.nextSeat,mode:'relay',rev:data.rev,state:data.state}
+   if(Net.active)Net.leave()
+   Net.open(session)
+   if(location.hash.startsWith('#turn='))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+   Net.toast('已接收第 '+s.day+' 天的进度')
+  }catch{
+   if(!$('relayError')||!$('modal').open)this.paste()
+   $('relayError').textContent='无法接收，请确认口令完整、来自同一局且是发给你的新回合。'
+  }
+ }
+}
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#turn='))Relay.read(location.hash)})
+function rolePreview(select){
+ if(!select.parentElement.classList.contains('role-line')){
+  const line=document.createElement('div')
+  line.className='role-line'
+  select.before(line);line.append(select)
+ }
+ select.parentElement.querySelector('.portrait')?.remove()
+ select.insertAdjacentHTML('beforebegin',portrait(+select.value))
+}
+
+const Net = {
+ active:false, seat:null, rev:0, pending:false, connected:false, ready:false,
+ sessionKey:'isle-online-session',
+ setup(code='',mode='p2p'){
+  this.choice=mode
+  if(this.active)return this.room()
+  const tabs='<div class="channels">'+Object.entries(routes).map(([key,[label,hint]])=>`<button aria-pressed="${mode===key}" onclick="Net.setup(document.getElementById('roomInput')?.value||'','${key}')">${label}<span>${hint}</span></button>`).join('')+'</div>'
+  const head='<h2>线上联机</h2>'+tabs
+  if(mode==='relay')return pop(head+'<p>双方各自打开游戏，换人时发送链接或口令。仅与信任的朋友分享完整局面。</p>'+btn('新建接力','Relay.create()',false,'gold')+Relay.form())
+  pop(head+'<p>'+(mode==='p2p'?'请保持页面开启。搭档可直接输入房号，直连失败时可切换接力。':'房主创建房间后，将邀请链接发给搭档。')+'</p>'+
+   btn('创建房间',"Net.enter('create')",false,'gold')+
+   '<p>已有房间</p><input id="roomInput" maxlength="6" placeholder="6 位房号" autocomplete="off"> '+
+   btn('加入房间',"Net.enter('join')")+
+   '<details><summary>服务器地址（高级）</summary><input id="wsBase" placeholder="wss://xxx.workers.dev"></details><p id="netError"></p>')
+  $('roomInput').value=code
+  if(mode==='p2p')return $('wsBase').parentElement.remove()
+  $('wsBase').value=ONLINE_WS_BASE
+  if(location.protocol==='file:'&&!ONLINE_WS_BASE)$('wsBase').parentElement.open=true
+ },
+ enter(role){
+  const code=role==='join'?$('roomInput').value.trim().toUpperCase():roomCode()
+  if(!validRoom(code))return $('netError').textContent='请检查六位房号'
+  if(this.choice==='p2p')return this.open({mode:'p2p',roomCode:code,role})
+  let base=$('wsBase').value.trim().replace(/^http/,'ws').replace(/\/$/,'')
+  try{
+   if(!base)base='wss://isle-dusk-duo.isle-haven-7286.workers.dev'
+   const url=new URL(base)
+   if(!['ws:','wss:'].includes(url.protocol)||url.username||url.password||url.origin!==base)throw Error()
+   localStorage.setItem('isle-ws-base',base)
+   ONLINE_WS_BASE=base
+  }catch{return $('netError').textContent='请填写完整的 wss:// 服务器地址，本地调试可用 ws://'}
+  this.open({roomCode:code,base,role})
+ },
+ open(session){
+  closeM()
+  this.offline=s
+  this.oldAngle=wheelAngle
+  this.copiedUntil=0
+  this.session=session
+  this.active=true
+  this.seat=null
+  this.rev=0
+  this.synced=false
+  this.queue=Promise.resolve()
+  this.mode=session.mode||'ws'
+  if(this.mode!=='ws')return localTransport(session)
+  this.connect()
+  if(this.active)this.panel()
+ },
+ connect(){
+  const session=this.session
+  const params=new URLSearchParams({role:session.role})
+  if(session.token)params.set('token',session.token)
+  let socket
+  try{socket=new WebSocket(session.base+'/ws/'+session.roomCode+'?'+params)}
+  catch{return this.leave('无法连接，请检查服务器地址')}
+  this.socket=socket
+  this.last=Date.now()
+  this.heartbeat=setInterval(()=>{
+   if(Date.now()-this.last>55000)socket.close()
+   else this.send({type:'ping'})
+  },25000)
+  socket.onmessage=e=>{
+   this.last=Date.now()
+   this.queue=this.queue.then(async()=>{
+    if(this.socket===socket)await this.receive(JSON.parse(e.data),socket)
+   }).catch(()=>{if(this.socket===socket)this.leave('房间数据无效，请检查服务器')})
+  }
+  socket.onclose=e=>{
+   if(this.socket!==socket)return
+   clearInterval(this.heartbeat)
+   if(e.code===4001)return this.leave('该座位已在另一页面恢复')
+   if(!session.token)return this.leave('连接失败，请核对服务器地址和房号')
+   this.ready=this.connected=this.pending=false
+   this.ui()
+   this.retry=setTimeout(()=>this.connect(),1500)
+  }
+ },
+ send(packet){
+  if(this.mode==='p2p')return Direct.send(packet)
+  if(this.mode==='relay'){localMessage(packet);return true}
+  if(this.socket?.readyState!==1)return false
+  this.socket.send(JSON.stringify(packet))
+  return true
+ },
+ leave(message=''){
+  clearTimeout(this.retry);clearInterval(this.heartbeat)
+  const socket=this.socket
+  this.socket=null
+  socket?.close()
+  this.active=this.connected=this.ready=this.synced=this.pending=false
+  try{sessionStorage.removeItem(this.sessionKey)}catch{}
+  if(!message&&/^https?:$/.test(location.protocol)){
+   const url=new URL(location.href)
+   url.searchParams.delete('room');url.searchParams.delete('mode');url.hash=''
+   history.replaceState(null,'',url)
+  }
+  closeM()
+  s=this.offline
+  wheelAngle=this.oldAngle
+  $('onlineBar').hidden=true
+  document.body.classList.remove('online')
+  this.skipSave=true
+  try{settle()}finally{this.skipSave=false}
+  if(message)pop('<h2>联机提示</h2><p id="netMsg"></p>'),$('netMsg').textContent=message
+ },
+ restore(){
+  let saved
+  try{saved=JSON.parse(sessionStorage.getItem(this.sessionKey))}catch{}
+  if(location.hash.startsWith('#turn=')){
+   if(saved?.mode==='relay'&&validRoom(saved.roomCode)&&safeState(saved.state))this.open(saved)
+   return Relay.read(location.hash)
+  }
+  if(['relay','p2p'].includes(saved?.mode)&&validRoom(saved.roomCode)&&safeState(saved.state))return this.open(saved)
+  if(saved?.token&&saved.base&&/^[A-HJ-NP-Z2-9]{6}$/.test(saved.roomCode))return this.open(saved)
+  let code=new URL(location.href).searchParams.get('room')
+  if(code)this.setup(code.toUpperCase(),new URL(location.href).searchParams.get('mode')==='p2p'?'p2p':'ws')
+ },
+ async copy(){
+  if(this.mode==='relay')return Relay.copy(false)
+  const url=this.mode==='p2p'||this.session.base==='wss://isle-dusk-duo.isle-haven-7286.workers.dev'?sharePage():new URL(this.session.base.replace(/^ws/,'http'))
+  url.searchParams.set('room',this.session.roomCode)
+  if(this.mode==='p2p')url.searchParams.set('mode','p2p')
+  try{await navigator.clipboard.writeText(url.href)
+   this.copiedUntil=Date.now()+1800
+   this.copyLabel()
+   clearTimeout(this.copyTimer)
+   this.copyTimer=setTimeout(()=>this.copyLabel(),1800)
+   if(!$('modal').open)this.toast('邀请链接已复制')}
+  catch{window.prompt('复制邀请链接',url.href)}
+ },
+ toast(text){
+  $('netToast').textContent=text
+  clearTimeout(this.fade)
+  this.fade=setTimeout(()=>$('netToast').textContent='',2800)
+ },
+ room(){
+  if(this.mode==='relay')return Relay.paste()
+  if(this.mode==='p2p'&&!this.connected)return Direct.fail('直连已断开。')
+  if(!this.synced)return this.toast('正在连接房间…')
+  if(s.proposal&&s.proposal.from!==this.seat)return this.confirm()
+  const modal=$('modal')
+  const scroll=modal.querySelector('.lobby-body')?.scrollTop||0
+  modal.classList.add('lobby-modal')
+  modal.innerHTML=lobbyMarkup(this,s.lobby)
+  if(!modal.open)modal.showModal()
+  modal.querySelector('.lobby-body').scrollTop=scroll
+  this.copyLabel()
+ },
+ copyLabel(){
+  const label=$('modal').querySelector('.lobby-copy span')
+  if(label)label.textContent=Date.now()<this.copiedUntil?'已复制 ✓':'复制邀请链接'
+ },
+ ui(){
+  if(!this.active)return
+  document.body.classList.add('online')
+  const bar=$('onlineBar')
+  bar.hidden=false
+  bar.innerHTML=this.mode==='relay'?btn('接力 · '+(s.i===this.seat?'轮到你':'待发搭档'),'Relay.copy(true)')+btn('粘贴回传链接','Relay.paste()')+btn('退出房间','Net.leave()'):btn((this.mode==='p2p'?'直连 · ':'云端 · ')+this.session.roomCode,'Net.copy()')+
+   '<span class="'+(this.ready?'paired':this.connected?'waiting':'offline')+'">● '+(this.ready?'已联机':this.connected?'等待搭档':this.session.token?'重连中':'连接中')+'</span>'+
+   btn('房间','Net.room()')+btn('退出房间','Net.leave()')
+  const locked=!this.synced||!this.ready||this.pending||busy||s.lobby||s.proposal||s.i!==this.seat
+  if(locked)document.querySelectorAll('#play button,#shop button').forEach(b=>b.disabled=true)
+  $('turnNotice')?.remove()
+  let msg=!this.synced?'正在获取进度':!this.ready?'等待搭档连接':s.lobby?'进入房间选角':s.proposal?'等待确认':s.i!==this.seat?'等待对方（'+name(P())+'）操作…':''
+  if(msg&&s.phase!=='结局'){
+   const div=document.createElement('div')
+   div.id='turnNotice'
+   div.textContent='● '+msg
+   $('play').prepend(div)
+  }
+  if(this.mode==='relay')Relay.panel()
+ },
+ panel(){
+  if(!this.active)return
+  if(!this.synced||s.lobby){
+   $('play').innerHTML='<div class="panel"><h3>线上联机</h3><p>等待双方准备</p></div>'
+  }else{
+   const nav=$('play').querySelector('nav')
+   const actions={
+    '天气':['spin'],'搜寻':['collect','flip'],'捕猎':has(P(),9)?['repel','spin']:['spin'],
+    '落空':['next'],'交换':['trade','begin'],'建造':[canPass()?'pass':'dusk'],
+    '夜晚':['rest','explore'],'独行':['quit','continue'],'结局':['leave']
+   }
+   nav.querySelectorAll('button').forEach((b,i)=>{
+    const action=actions[s.phase]?.[i]
+    b.onclick=()=>action==='trade'?trade():action==='leave'?this.leave():this.act(action)
+    if(action==='leave')b.textContent='退出房间'
+   })
+   if(s.phase==='整理')$('play').querySelectorAll('.cards button').forEach((b,i)=>b.onclick=()=>this.act('discard',i))
+  }
+  this.ui()
+ },
+ async receive(m,socket){
+  if(m.type==='pong')return
+  if(m.type==='error'){
+   if(m.fatal)return this.leave(m.msg)
+   this.pending=false;this.toast(m.msg);render();return
+  }
+  if(m.type==='welcome'){
+   this.seat=m.seat
+   Object.assign(this.session,{seat:m.seat,token:m.token})
+   try{sessionStorage.setItem(this.sessionKey,JSON.stringify(this.session))}catch{}
+   this.connected=true
+   if(!m.state&&this.seat===0){
+    fresh(0,1,'coop',false,true)
+    s.lobby={roles:[0,1],ready:false}
+    this.publish(null)
+    return
+   }
+   if(!m.state)return
+  }
+  if(m.type==='presence'){
+   this.ready=m.hostOnline&&m.guestOnline
+   if(!this.ready)this.pending=false
+   if(this.synced){
+    render()
+    if(s.lobby)this.room()
+    else if(this.ready&&s.proposal&&s.proposal.from!==this.seat)this.confirm()
+   }else this.ui()
+   return
+  }
+  if(m.type==='intent'&&this.seat===0){
+   if(m.rev!==this.rev||!this.authorize(1,m.action,m.payload))this.send({type:'reject'})
+   return
+  }
+  if(!['welcome','state_sync','restore'].includes(m.type))return
+  // Keep network text out of generated markup and event handlers.
+  if(!safeState(m.state))throw Error('Invalid snapshot')
+  if(m.type==='state_sync'&&m.rev<=this.rev)return
+  this.pending=true
+  if(m.fx&&!safeEffect(m.fx))throw Error('Invalid effect')
+  if(m.fx&&this.synced)await this.animate(m.fx,socket)
+  if(this.socket!==socket)return
+  const old=s
+  s=m.state
+  this.synced=true
+  this.pending=false
+  this.rev=m.rev
+  checkpoint()
+  wheelAngle=s.angle||0
+  if(old.lobby||old.proposal||s.proposal)closeM()
+  settle()
+  if(s.lobby)this.room()
+  if(s.proposal&&s.proposal.from!==this.seat)this.confirm()
+  if(m.fx?.type==='reject')this.toast('提案已拒绝')
+  if(m.fx?.type==='collect')$('crew').children[old.i]?.classList.add('bounce')
+  if(m.fx?.type==='pass')$('play').classList.add('handoff')
+  if(m.fx?.type==='reveal')$('rail').scrollLeft=$('rail').scrollWidth
+ },
+ publish(fx){
+  this.pending=true
+  return this.send({type:'state_sync',state:s,rev:this.rev+1,fx})
+ },
+ act(action,payload=null){
+  if(!this.active||!this.synced||!this.connected||busy||this.pending)return
+  if(!this.ready&&action!=='role')return this.toast('请等待搭档上线')
+  const ok=this.mode==='relay'?this.authorize(this.seat,action,payload):this.seat===0?this.authorize(0,action,payload):this.sendIntent(action,payload)
+  if(!ok)return this.toast('当前操作不可用')
+  this.pending=true
+  closeM();this.ui()
+ },
+ sendIntent(action,payload){
+  return this.send({type:'intent',action,payload,rev:this.rev})
+ },
+ authorize(seat,action,payload){
+  if(this.pending||(!this.ready&&action!=='role'))return false
+  const original=s
+  s=structuredClone(original)
+  try{
+   let fx=applyOnline(seat,action,payload)
+   // Relay mode uses the local two-player preview, without an extra round trip.
+   if(this.mode==='relay'&&fx!==false&&s.proposal)fx=applyOnline(1-seat,'answer',true)
+   return fx!==false&&this.publish(fx)
+  }catch{return false}
+  finally{s=original}
+ },
+ confirm(){
+  const req=s.proposal
+  const build=req.type==='coop_build_req'
+  const what=build?'合建':'交换'
+  let detail
+  if(build){
+   const after=pay(req.id,req.from)
+   const before=s.p[this.seat],me=after[this.seat]
+   const used=Object.keys(materials).map(k=>{
+    const count=p=>p.bag.reduce((n,c)=>n+(c.k===k?c.q:0),0)
+    const delta=count(before)-count(me)
+    return delta?k+' ×'+delta:''
+   }).filter(Boolean)
+   if(before.f>me.f)used.push('粮 ×'+(before.f-me.f))
+   detail=ideas[req.id][0]+' · '+ideas[req.id][3]+'<p>你将支付：'+(used.join('、')||'无需支付')+'</p>'
+  }else detail=req.items.map((v,i)=>name(s.p[i])+' 交出 '+(v===-1?'食物 ×1':label(s.p[i].bag[v]))).join('<br>')
+  pop('<h2>'+what+'提案</h2><p>'+detail+'</p><nav>'+btn('拒绝',"Net.act('answer',false)")+btn('同意'+what,"Net.act('answer',true)",false,'gold')+'</nav>')
+ },
+ async animate(fx,socket){
+  lockTable()
+  if(fx.type==='spin'){
+   if($('needle'))$('needle').style.transform='rotate('+fx.wheelAngle+'deg)'
+   await pause(1060)
+  }
+  if(fx.type==='flip')await showFlip(fx.card)
+  if(fx.type==='collect'&&(s.hand.length||s.meat))await showCollect()
+  if(fx.bust&&this.socket===socket){
+   $('play').classList.add('crash');cue('bust');await pause(380)
+  }
+ }
+}
+function safeEffect(obj){
+ if(typeof obj==='string')return !/[<"&'\x60]/.test(obj)
+ if(!obj||typeof obj!=='object')return true
+ return Object.values(obj).every(safeEffect)
+}
+function safeState(state){
+ if(state?.mode!=='coop'||state.p?.length!==2||![0,1].includes(state.i))return false
+ // All game strings are generated by the game, never supplied by players.
+ if(!safeEffect(state))return false
+ return state.p.every(p=>Number.isInteger(p.r)&&roles[p.r]&&p.gear.every(Number.isInteger))&&
+  state.plans.every(Number.isInteger)&&state.base.every(Number.isInteger)&&
+  (!state.lobby||state.lobby.roles.every(Number.isInteger))
+}
+function validSwap(items){
+ return Array.isArray(items)&&items.length===2&&!items.every(i=>i===-1)&&items.every((v,i)=>{
+  const p=s.p[i]
+  return p.alive&&Number.isInteger(v)&&(v===-1?p.f>0&&p.bag.length<cap(p):v>=0&&v<p.bag.length)
+ })
+}
+function applyOnline(seat,action,data){
+ if(s.lobby){
+  const lobby=s.lobby
+  if(action==='role'&&Number.isInteger(data)&&roles[data]){
+   lobby.roles[seat]=data
+   lobby.ready=false
+  }else if(lobby.roles[0]===lobby.roles[1])return false
+  else if(action==='ready'&&seat===1)lobby.ready=true
+  else if(action==='start'&&seat===0&&lobby.ready)fresh(...lobby.roles,'coop',false,true)
+  else return false
+  return null
+ }
+ if(s.proposal){
+  const req=s.proposal
+  if(action!=='answer'||req.from===seat||typeof data!=='boolean')return false
+  delete s.proposal
+  if(!data){note('搭档拒绝了提案');return {type:'reject'}}
+  if(req.type==='coop_build_req')return pay(req.id,req.from,true)?null:false
+  if(!validSwap(req.items))return false
+  executeSwap(req.items)
+  return null
+ }
+ if(s.i!==seat||!P().alive||s.phase==='结局')return false
+ const ph=s.phase
+ if(action==='reveal')return uncover(seat)?{type:'reveal'}:false
+ if(action==='spin'&&['天气','捕猎'].includes(ph)){
+  const j=Math.floor(Math.random()*8),prev=s.angle||0
+  s.angle=prev+1080+(360+j*45-prev%360)%360
+  resolveSpin(j)
+  return {type:'spin',j,wheelAngle:s.angle,bust:s.phase==='落空'?{type:'bust'}:null}
+ }
+ if(action==='flip'&&ph==='搜寻'){
+  const card=draw()
+  return card?{type:'flip',cardName:card.n,card,bust:s.phase==='落空'?{type:'bust'}:null}:null
+ }
+ if(action==='collect'&&ph==='搜寻'){collect();return {type:'collect'}}
+ if(action==='discard'&&ph==='整理'&&Number.isInteger(data)&&P().bag[data])discard(data)
+ else if(action==='repel'&&ph==='捕猎'&&has(P(),9)&&stock('木'))repel()
+ else if(action==='next'&&ph==='落空')next()
+ else if(action==='trade_req'&&ph==='交换'&&validSwap(data))s.proposal={type:action,from:seat,items:data}
+ else if(action==='begin'&&ph==='交换')beginBuilding()
+ else if(action==='pass'&&canPass()){passBuilding(true);return {type:'pass'}}
+ else if(action==='dusk'&&ph==='建造'&&!canPass())dusk()
+ else if(action==='explore'&&ph==='夜晚'&&P().f>=nightCost())explore()
+ else if(action==='rest'&&ph==='夜晚')next()
+ else if(action==='quit'&&ph==='独行')end('放弃离岛')
+ else if(action==='continue'&&ph==='独行')s.phase='夜晚'
+ else if(action==='craft'&&activeArtisan()===P()&&Number.isInteger(data?.index)&&Object.hasOwn(materials,data.k)){
+  if(!convertMaterial(P(),data.index,data.k))return false
+ }else if(action==='build'&&Number.isInteger(data)&&!ideas[data]?.[4]){
+  if(!pay(data,seat,true))return false
+ }else if(action==='coop_build_req'&&Number.isInteger(data?.id)&&ideas[data.id]?.[4]){
+  const preview=pay(data.id,seat)
+  if(!preview)return false
+  s.proposal={type:action,from:seat,id:data.id,preview}
+ }else return false
+ return null
+}
+
+
+scene();soundIcon()
+Net.skipSave=location.hash.startsWith('#turn=')||new URL(location.href).searchParams.has('room')
+try{if(sessionStorage.getItem(Net.sessionKey))Net.skipSave=true}catch{}
+try{s=JSON.parse(localStorage.getItem('isle-v3'))}catch{}
+if(s&&Object.hasOwn(modes,s.mode)){migrateSave();render()}else fresh()
+Net.skipSave=false
+Net.restore()
+</script></html>
+
+
+
+
+
