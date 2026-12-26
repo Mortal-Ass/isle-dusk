@@ -76,7 +76,7 @@ html:not([data-tide="5"]) .surge{display:none}
 .captain{grid-column:1/-1}.captain .portrait{width:56px;height:64px}.captain strong{color:#ffcf7b;font-size:20px}.captain b{font:bold 19px var(--font-display)}
 .slots,.seals{display:flex;gap:5px;padding:0;background:transparent;border:0;flex-wrap:wrap}.slots span{width:32px;height:32px;border-radius:5px;border:1px solid #af8547;background:#25170d;color:#ffd689;position:relative;display:grid;place-items:center}.slots span:empty{border-style:dashed;opacity:.65}.slots sub{position:absolute;right:0;bottom:-2px;background:#452916;border-radius:3px}
 .seals{flex:none}.seals i,.stamp{display:inline-block;border-radius:30px;background:#483629;color:#b9a287;padding:5px;box-shadow:inset 0 0 0 2px #91673a}.stamp{padding:6px 8px;margin:2px;font-size:12px}.lit{background:#972b1f!important;color:#ffda87!important;box-shadow:inset 0 0 0 2px #dea254,0 0 7px #ea9e535c!important}
-.captain>small{color:#ffba86}.boat-blueprint button{padding:4px 10px;font-size:13px}.launch{background:#ffcd7b;color:#39210a}.gold:disabled{color:#654b37;filter:saturate(.25)}.ending{width:100%;border-radius:5px}.forecast{margin:6px 0}.forecast strong{display:inline-block;padding:3px 12px;border-radius:20px;text-shadow:none;color:#fff}.level0{background:#6e9b64}.level1{background:#f3c46d;color:#39230b!important}.level2{background:#e86a33;color:#271306!important}.level3{background:#c73e3a;animation:alarm .9s infinite alternate}
+.captain>small{color:#ffba86}.boat-blueprint button{padding:4px 10px;font-size:13px}.launch{background:#ffcd7b;color:#39210a}.gold:disabled{color:#654b37;filter:saturate(.25)}.forecast{margin:6px 0}.forecast strong{display:inline-block;padding:3px 12px;border-radius:20px;text-shadow:none;color:#fff}.level0{background:#6e9b64}.level1{background:#f3c46d;color:#39230b!important}.level2{background:#e86a33;color:#271306!important}.level3{background:#c73e3a;animation:alarm .9s infinite alternate}
 #play .panel button{margin:4px}.boat-blueprint small{display:block;max-height:36px;overflow:auto}dialog nav{flex-wrap:wrap}dialog #events{accent-color:#883322}
 @media(max-width:1100px){.slots{gap:3px}.slots span{width:25px;height:27px}.seals{gap:2px}.seals i{padding:3px}.captain .portrait{width:44px;height:54px}.captain b,.captain strong{font-size:16px}}
 @media(max-width:720px){#day{padding:4px 7px;font-size:10px;white-space:nowrap}html[data-tide="0"] #day{padding-left:23px}.captain .portrait{display:block;margin-right:7px}.captain small{font-size:11px}.captain{padding:10px}.slots span{width:23px}.seals i{font-size:11px}.captain .row{gap:3px}.forecast{font-size:12px}.search{width:100%}.boat-blueprint small{max-height:none}#play .panel{padding:10px}.deck{right:0;top:4%}}
@@ -138,7 +138,7 @@ html[data-pressure="3"] body:after{box-shadow:inset 0 0 12vmin #a40f0fb3;animati
 @media(prefers-reduced-motion:reduce){.turn .flip{transform:rotateY(180deg)}body:after{animation:none!important}}
 #play.handoff .panel{animation:handoff .55s ease-out}
 #play.handoff h3{color:#ffde94}
-@keyframes handoff{from{opacity:.45;transform:translateX(16px);box-shadow:0 0 25px #efb456}to{opacity:1;transform:none}}
+@keyframes handoff{from{opacity:.45;transform:translateY(5px);box-shadow:0 0 25px #efb456}to{opacity:1;transform:none}}
 @media(max-width:420px){#play .panel h3{font-size:16px}#play nav .gold{font-size:15px;padding-inline:6px}}
 #onlineBar{position:fixed;z-index:6;top:0;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:10px;background:#21170ff2;height:36px;font-size:13px}
 #onlineBar[hidden]{display:none}#onlineBar button{padding:3px 9px;color:#ffd998}
@@ -221,7 +221,7 @@ dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;paddin
  .seat-top{font-size:11px}
  .seat-middle{flex-direction:column;text-align:center}
 }
-#crew .portrait,.seat-middle .portrait,.role-pick .portrait,.result-face .portrait{
+#crew .portrait,.seat-middle .portrait,.role-pick .portrait{
  position:relative;display:inline-block;vertical-align:middle;flex:none;width:56px;height:64px;border:2px solid #c9913f;border-radius:10px;overflow:hidden;background:#dec9a0;box-shadow:0 2px 4px #25160742}
 .portrait img,.portrait svg,.portrait:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .portrait:after{content:"";box-shadow:inset 0 0 8px #2b1e1459;border-radius:8px;pointer-events:none}
@@ -229,9 +229,9 @@ dialog.lobby-modal{width:min(580px,94vw);max-width:100vw;max-height:96dvh;paddin
 .role-pick .portrait{width:46px;height:52px;float:none;margin:0}
 .role-pick.selected .portrait{border-color:#ffe19a;box-shadow:0 0 9px #ffbf5266}
 .role-pick.taken:after{z-index:2}
-.result-face{display:flex;gap:10px;align-items:center;margin:6px 0}
 
-.result-face .portrait{float:none;margin:0}
+
+
 .channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;background:#1f1610;border-radius:10px;margin:14px 0;gap:3px}
 .channels button{border:1px solid transparent;background:none;padding:9px 2px;font-size:13px;font-weight:bold}
 .channels button[aria-pressed=true]{border-color:#f3c46d;background:linear-gradient(#f5d38d,#c48736);color:#281a0b}
@@ -345,7 +345,7 @@ dialog.setup-modal{width:min(560px,94vw);max-width:100vw;max-height:96dvh;paddin
 #play .artisan-tools button{margin:0;padding:6px 10px}
 #artisanButton{border-color:#ddad61;background:linear-gradient(#336055,#19382e);color:#fff0c4;font-size:14px}
 #artisanButton:disabled{opacity:.66}
-.craft-issue{color:#ffce95;font-size:12px}
+
 .material-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
 .material-grid button{display:grid;justify-items:center;align-content:center;gap:4px;background:#f8ebcf;color:#483019;font-size:12px;border:1px solid #ad8954;padding:9px 2px}
 .material-grid button[aria-pressed=true]{background:linear-gradient(#493423,#251911);color:#ffdf95;box-shadow:0 0 0 2px #ebad41}
@@ -371,7 +371,145 @@ dialog.setup-modal{width:min(560px,94vw);max-width:100vw;max-height:96dvh;paddin
 }
 @media(max-width:365px){.weather-legend small{font-size:10px}}
 
-</style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
+#play.play-panel{width:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#play.play-panel .weather-legend{width:100%;margin:0}
+#play.play-panel .panel{width:100%;padding:14px 16px;border-radius:10px;background:linear-gradient(#302218eb,#201610f2);border:1.5px solid #8a6533;box-shadow:0 8px 20px #0006;text-align:left}
+.phase-heading,.phase-content,.phase-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phase-heading,.phase-content{justify-content:space-between}
+.phase-heading{width:100%;position:relative;color:#f0c97e;padding-bottom:10px;margin-bottom:10px}
+.phase-heading:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,#f0c97e33,#f0c97e55,#f0c97e08)}
+.phase-heading h3{font:700 16px/1.35 var(--font-display);margin:0;color:#f0c97e}
+.phase-heading #turnNotice{font-size:12px;line-height:1.4;background:#f3c46d29;border:1px solid #f3c46d73;color:#f7d488;padding:3px 10px;border-radius:999px;animation:none;margin-left:auto}
+#play .phase-heading.wheel-title{background:#21160ed9;padding:5px 12px;border:1px solid #8a6533;border-radius:9px;margin:0}
+.wheel-title:after{display:none}
+#play.play-panel .phase-content{font-size:13px;min-height:26px}
+.phase-tools{margin-left:auto;justify-content:flex-end}
+#play .phase-tools button{height:32px;padding:0 12px;font-size:12.5px;margin:0;border-radius:7px}
+#play .phase-tools button:disabled{opacity:.55}
+#play .phase-content .cards{width:100%}
+#play .phase-heading h3{min-width:0}
+#play .phase-heading #turnNotice{white-space:nowrap}
+@media(max-width:400px){
+ #play.play-panel .phase-heading h3{font-size:14px}
+ #play.play-panel .phase-heading #turnNotice{font-size:11px;padding:3px 6px}
+}
+#play.play-panel nav{display:flex;width:100%;gap:10px;padding:0}
+#play.play-panel nav button{flex:1;min-width:0;width:100%;height:46px;border-radius:9px;margin:0;line-height:1.2}
+#play.play-panel nav button:disabled{background:rgba(58,42,30,.72);border:1.5px solid rgba(168,132,78,.4);color:rgba(232,214,176,.55);box-shadow:none;text-shadow:none;cursor:not-allowed;animation:none}
+#play.play-panel .hint{width:100%;font-size:13px}
+#play.play-panel .search{max-height:none}
+#play.play-panel .search .phase-heading{margin:0;padding-bottom:6px}
+#play.play-panel .search .forecast{margin:4px auto}
+.search .phase-content{color:#efdfbe}
+.search .cards:empty{display:none}
+#play.play-panel .search .bar{margin:3px 0 6px}
+#play.play-panel .search .find{width:74px;padding:2px}
+#play.play-panel .search .find svg.ico{width:32px;height:32px}
+#play.play-panel .search .cards{padding-bottom:0}
+#play.play-panel .deck{top:24%;right:5%}
+#play.play-panel.relay-wait nav,#play.play-panel.relay-wait .wheel-title{display:none}
+#play.play-panel .handoff-box{width:100%;flex:none}
+@media(max-width:560px){
+ #play.play-panel .panel{padding:12px}
+ #play.play-panel .deck{right:1%}
+ .phase-heading{gap:4px}
+ .phase-heading #turnNotice{padding:3px 7px;font-size:11px}
+ .phase-heading h3,#play.play-panel .phase-heading h3{font-size:15px}
+ #play .phase-tools button{padding:0 8px}
+ #play.play-panel .phase-content{gap:5px}
+ #play.play-panel .search{max-height:360px}
+}
+@media(min-width:721px) and (max-height:760px){
+ #play.play-panel .panel{padding:11px 14px}
+ #play.play-panel .search{padding:7px 12px}
+ #play.play-panel .search .phase-heading{padding-bottom:4px}
+ #play.play-panel .search .cards{padding-top:3px}
+}
+.trade-board{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:10px;align-items:stretch}
+.trade-arrow{width:100%;align-self:center;filter:drop-shadow(0 2px 2px #4b2c1940)}
+.trade-col{background:linear-gradient(#fbf4e4,#ead7b1);border:1px solid #b89662;border-radius:10px;padding:11px;box-shadow:0 3px 8px #4729141a}
+.trade-person{display:flex;align-items:center;gap:10px}
+.trade-person .portrait{position:relative;float:none;flex:none;width:40px;height:46px;border:2px solid #c9913f;border-radius:8px;margin:0;overflow:hidden}
+.trade-person strong{font:700 16px var(--font-display)}
+.trade-person small{margin:2px 0 0}
+.trade-label{margin:10px 0 8px;padding-top:8px;border-top:1px solid #b8966277;font-size:12px;color:#725437}
+.trade-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trade-chip{position:relative;display:grid;align-items:center;grid-template-columns:20px 1fr;column-gap:4px;min-height:58px;text-align:left;padding:9px 4px 6px 6px;border-radius:7px;background:linear-gradient(#fff9ea,#f4dfb5);border:1px solid #bd965e;box-shadow:0 2px 3px #58341922;font-size:12px;color:#3a2a1e}
+.trade-chip .ico{width:20px;height:20px;grid-row:1/3;justify-self:center}
+.trade-chip span{line-height:1.2;font-weight:700}
+.trade-chip small{font-size:11px;margin:2px 0 0}
+.trade-chip em{position:absolute;left:-3px;top:-6px;padding:1px 5px;font:10px var(--font-ui);border:1px solid #ce9e41;border-radius:4px;background:#ffdf91;color:#663510}
+.trade-chip.selected{background:#3a2a1e;border-color:#f3c46d;box-shadow:0 0 0 1px #f3c46d,0 2px 6px #53290044;color:#fff3d9}
+.trade-chip.selected small{color:#ffda88}
+.trade-chip.selected:after{content:'✓';position:absolute;right:0;top:-5px;background:#f3c46d;border-radius:50%;width:17px;text-align:center;font:bold 12px/17px sans-serif;color:#35220e}
+.trade-empty{grid-column:1/-1;padding:12px 2px;text-align:center;border:1px dashed #ae915f;border-radius:7px;color:#836b4c;font-size:12px}
+.trade-preview{padding:10px 14px;border-radius:8px;background:#2b1e1414;border:1px dashed #a38659;text-align:center;font-size:13px;color:#2c2218}
+.trade-preview b{white-space:nowrap}
+.trade-error{font-weight:bold;color:#932d20}
+.trade-alert{display:block;color:#ffe194;background:linear-gradient(#674323,#422814);margin-top:7px;padding:6px;border-radius:6px}
+.trade-review .trade-items{grid-template-columns:1fr}
+.trade-review .trade-chip{grid-template-columns:30px 1fr;font-size:15px;padding:12px}
+.trade-review .trade-label{font-weight:bold;color:#784519}
+.trade-modal .gold:disabled{background:#c3a980;color:#715838;box-shadow:none;border-color:#b89b6a}
+@media(max-width:560px){
+ .trade-modal .setup-body{padding:12px}
+ .trade-board{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:5px}
+ .trade-col{padding:9px 6px}
+ .trade-person{gap:6px}
+ .trade-person small{font-size:11px}
+ .trade-items{gap:8px 5px}
+ .trade-items .trade-chip{grid-template-columns:1fr;text-align:center;justify-items:center;padding:9px 1px 4px;font-size:11px;min-height:70px;gap:2px}
+ .trade-chip .ico{grid-row:auto}
+ .trade-chip small{font-size:11px;margin:0}
+ .trade-preview{padding:9px 5px;font-size:12px}
+ .trade-review .trade-chip{font-size:14px}
+}
+
+body.finished{overflow:hidden}
+.finished #air:after,.finished #tide,.finished #bay i{display:none}
+.finished #bay *{animation-play-state:paused!important}
+#finalScreen[hidden]{display:none}
+#finalScreen{position:fixed;inset:0;display:flex;z-index:15;overflow:auto;padding:18px 12px;isolation:isolate;background:radial-gradient(ellipse at 50% 38%,#50342375,#080e16ed 83%);backdrop-filter:blur(6px);overscroll-behavior:contain}
+#finalScreen.defeated{background:radial-gradient(ellipse at center,#15364299,#07141df5);backdrop-filter:blur(7px) saturate(.38)}
+.embers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;width:3px;height:3px;background:#ffe493;border-radius:50%;box-shadow:0 0 8px 1px #ffad40;animation:glints 10s linear infinite}
+@keyframes glints{0%{opacity:0;transform:translate(0,-2vh)}25%,72%{opacity:.8}100%{opacity:0;transform:translate(35px,102vh)}}
+.ending-card{position:relative;width:min(500px,100%);margin:auto;border-radius:14px;overflow:hidden;flex:none;border:2px solid #a27a40;background:linear-gradient(#332317 36%,#251913);box-shadow:0 26px 70px #000b,inset 0 0 0 1px #fff0ba33;text-align:center;color:#f6e3bc}
+.ending-hero{display:block;width:100%;height:140px}
+.ending-badge{position:relative;width:max-content;margin:-19px auto 9px;padding:4px 16px;background:linear-gradient(#b37c38,#67411e);color:#fff0c3;border-radius:20px;border:1px solid #e7bc72;font:bold 12px var(--font-display);letter-spacing:.15em;box-shadow:0 3px 8px #160b0566}
+.defeated .ending-badge{background:linear-gradient(#804844,#4a2c2b);border-color:#bf8472;color:#ffdac5}
+#endingTitle{font:700 24px/1.4 var(--font-display);color:#f7d488;letter-spacing:.08em;text-shadow:0 2px 12px #f3c46d73;padding:0 12px}
+.ending-cast{display:flex;justify-content:center;align-items:center;gap:22px;margin:14px 0 10px}
+.survivor{width:132px;position:relative;text-align:center;font-size:13px}
+.survivor .portrait{display:block;float:none;position:relative;margin:0 auto 8px;width:64px;height:72px;border-radius:10px;overflow:hidden;border:2px solid #c9913f;box-shadow:0 0 14px #f0ac4344}
+.solo-cast .portrait{width:68px;height:78px}
+.survivor.lost .portrait{filter:grayscale(.8);opacity:.75}
+.survivor em{position:absolute;top:51px;left:50%;transform:translateX(-50%);padding:1px 8px;background:#562b23;border:1px solid #bc8366;border-radius:6px;color:#ffe5b9;font:11px var(--font-ui)}
+.cast-compass{display:grid;place-items:center;margin-bottom:23px;border:1px solid #9b753d;border-radius:50%;width:30px;height:30px;color:#c59250}
+.cast-compass svg.ico{height:23px;width:23px}
+.ending-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px;margin:0 18px 16px;border-radius:9px;border:1px solid #c9913f47;background:#120c0873}
+.ending-stats small{display:block;color:#ceaf84;font-size:12px;margin-bottom:5px}
+.ending-stats strong{font:700 16px var(--font-display);line-height:24px}
+.ending-stats .rank{display:inline-block;width:28px;background:linear-gradient(#fff0a2,#d99838);color:#543117;border-radius:6px;box-shadow:0 0 10px #ffcf4844}
+.end-awards{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:-3px 18px 15px}
+.end-awards span{border-radius:14px;border:1px solid #b88443;padding:3px 8px;font-size:12px;background:#69431e;color:#ffdc91}
+.ending-actions{display:flex;gap:10px;padding:0 18px 18px;align-items:stretch}
+.ending-actions button{min-width:0;min-height:46px;height:auto;flex:1;border-radius:9px;padding:8px 6px}
+.ending-actions .gold{flex:1.8;min-width:0}
+.ending-actions .gold:disabled{background:#473426;border:1px solid #84613f;color:#e4c59a;box-shadow:none;text-shadow:none}
+@media(max-width:560px){
+ #endingTitle{font-size:21px}
+ .ending-cast{gap:8px}
+ .survivor{width:min(122px,36%)}
+ .ending-stats{gap:4px;padding:10px 5px;margin:0 12px 13px}
+ .ending-stats small{font-size:11px}
+ .ending-stats strong{font-size:14px}
+ .ending-actions{padding:0 12px 16px;gap:8px}
+ .ending-actions button,.ending-actions .gold{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.embers{display:none}}
+
+</style><div id="bay" aria-hidden="true"></div><main class="game-shell"><header class="topbar"><h1 id="brand"></h1><div id="day"></div><div class="tools"></div></header><div class="stage"><div class="col-left"><section id="crew"></section><div class="goal-banner">造船离岛，或独取宝藏<small>合造逃生船　/　个人收集 3 张线索</small></div><section id="play"></section><section id="built"></section><section class="boat-blueprint" id="boat"></section></div><div class="col-right"><section id="shop"></section><section id="log"></section></div></div></main><div id="finalScreen" hidden></div><dialog id="modal"></dialog><div id="onlineBar" hidden></div><div id="netToast" role="status"></div><script>
 let ONLINE_WS_BASE=''
 try{ONLINE_WS_BASE=localStorage.getItem('isle-ws-base')||''}catch{}
 
@@ -388,7 +526,7 @@ const $=id=>document.getElementById(id),roles=['冒险家','厨娘','猎手','�
 ['围栏',9,'木绳','花 1 木驱兽',1],
 ['铁锤',10,'木铁','废铁 ×2'],
 ['背包',11,'布布绳','容量 +1'],
-['手铲',12,'木铁铁','草堆 +2'],
+['手铲',12,'木铁铁','草堆 ×2'],
 ['蓑衣',13,'布布草绳','暴雨探索 +5'],
 ['长矛',14,'木木铁铁','捕猎 +1'],
 ['风干肉',15,'食食木绳','猎获食物 +2'],
@@ -406,7 +544,7 @@ function makeDeck(){
  return deck
 }
 let s,busy=false
-const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").classList.remove("lobby-modal","setup-modal");$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),baseRation=w=>[1,solo()?2:3,3][w],cost=(p,w=s.w)=>baseRation(w)-2*((w===1&&has(p,1))||(w===2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
+const shuffle=a=>{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},btn=(label,fn,off=false,cl='')=>`<button class="${cl}" onclick="${fn}" ${off?'disabled':''}>${label}</button>`,pop=h=>{$("modal").className="";$('modal').innerHTML=btn('×','closeM()',false,'x')+h;$('modal').showModal();$('modal').scrollTop=0},closeM=()=>$('modal').close(),note=t=>s.logs.unshift(t),P=()=>s.p[s.i],has=(p,n)=>p.alive&&(ideas[n]?.[4]===1?s.base.includes(n):p.gear.includes(n)),cap=p=>(solo()?6:5)+2*has(p,5)+Number(has(p,11)),clues=p=>p.bag.filter(c=>c.k=='宝').length,name=p=>roles[p.r],sum=()=>s.hand.reduce((a,c)=>a+c.v,0),limit=()=> (s.night?(solo()?6:5):[10,5,0][s.w])+(s.boost||0)+2*(P().r==0)+3*has(P(),0)+2*has(P(),4)+2*has(P(),17)+5*((s.w==2&&has(P(),13))||(s.w==1&&has(P(),19))),baseRation=w=>[1,solo()?2:3,3][w],cost=(p,w=s.w)=>baseRation(w)-2*((w===1&&has(p,1))||(w===2&&has(p,2))),label=c=>c.n+(c.q>1?'×'+c.q:'')
 const solo=()=>s.mode==='solo', req=id=>solo()?({0:'木木绳',2:'木木草布',4:'木绳布布',7:'木木木布布食食食食'}[id]||ideas[id][2]):ideas[id][2]
 const stock=k=>P().bag.reduce((a,c)=>a+(c.k==k?c.q:0),0)
 const inCamp=()=>s.phase===(solo()?'营地建造':'建造')
@@ -506,7 +644,7 @@ function collect(){let p=P();let f=s.meat||0;s.meat=0;for(let c of s.hand){
  if(c.k=='食'||c.k=='兽'){if(c.k=='食')f+=c.q;s.drop.push(c);continue}
  let q=c.q
  if(c.k=='木'&&has(p,16)||c.k=='铁'&&has(p,10))q*=2
- if(c.k=='草'&&has(p,12))q+=2
+ if(c.k=='草'&&has(p,12))q*=2
  p.bag.push({...c,q,source:c})}
 p.f+=f;note(name(p)+' 收队 · '+s.hand.length+' 张牌，食物 +'+f);s.hand=[];after()}
 function after(){if(clues(P())>=3)return end(solo()?'秘宝现世':name(P())+' 独吞宝藏 · 单独获胜');if(P().bag.length>cap(P())){s.phase='整理';return}next()}
@@ -577,10 +715,87 @@ function requestBuild(id){
  const preview=pay(id,s.i)
  if(preview)Net.act('coop_build_req',{id,preview})
 }
-function trade(){let h='<h2>一物换一物</h2>'+(Net.active&&Net.mode==='relay'?'<p>接力交换将立即生效，请先与搭档商定双方物品。</p>':'');s.p.forEach((p,i)=>h+='<p>'+name(p)+' 交出</p><select id="t'+i+'">'+(p.f?'<option value="-1">食物 ×1</option>':'')+p.bag.map((c,j)=>'<option value="'+j+'">'+label(c)+'</option>').join('')+'</select>');pop(h+'<nav>'+btn('取消','closeM()')+btn('交换','swapItems()',false,'gold')+'</nav><p id="err"></p>')}
-function swapItems(){let a=s.p.map((p,i)=>{let v=$('t'+i).value;return v===''?null:+v});if(a.some(v=>v===null)||a.every(v=>v<0)||a.some((v,i)=>v<0&&s.p[i].bag.length>=cap(s.p[i]))){$('err').textContent='请检查物资和背包空位，食物不能换食物。';return}
-if(Net.active)return Net.act('trade_req',a)
-executeSwap(a);closeM();render()}
+function swapProblem(items){
+ if(s.phase!=='交换'||solo()||s.p.some(p=>!p.alive))return '当前无法交换'
+ if(!Array.isArray(items)||items.length!==2||items.some(v=>!Number.isInteger(v)))return '请从双方各选 1 件要交换的物品'
+ if(items.every(v=>v===-1))return '不能用食物交换食物'
+ for(let i=0;i<2;i++){
+  const p=s.p[i],v=items[i]
+  if(v===-1&&p.f>0){
+   if(p.bag.length>=cap(p))return name(p)+' 背包已满，无法接收物资'
+  }else if(v<0||v>=p.bag.length)return '物资已变化，请重新选择'
+ }
+ return ''
+}
+function swapItem(i,v){
+ return v===-1?{k:'食',n:'食物',q:1}:s.p[i].bag[v]
+}
+function swapLabel(i,v){
+ const c=swapItem(i,v)
+ return c.n+' ×'+c.q
+}
+function swapPreview(items){
+ const err=swapProblem(items)
+ if(err)return '<span class="'+(items.includes(null)?'':'trade-error')+'">'+err+'</span>'
+ const winner=s.p.find((p,i)=>clues(p)-Number(swapItem(i,items[i]).k==='宝')+Number(swapItem(1-i,items[1-i]).k==='宝')>=3)
+ const detail=items.map((v,i)=>playerName(i)+'交出 <b>['+swapLabel(i,v)+']</b>').join(' ⇄ ')
+ return detail+(winner?'<strong class="trade-alert">⚠ 交换后 '+name(winner)+' 将集齐 3 张线索直接获胜！</strong>':'')
+}
+function trade(incoming=false){
+ if(s.phase!=='交换'||s.p.some(p=>!p.alive))return
+ const ws=Net.active&&Net.mode==='ws'
+ const items=incoming?s.proposal.items.slice():[null,null]
+ const modal=$('modal')
+ const order=incoming?[1-Net.seat,Net.seat]:[0,1]
+ const token=(i,v)=>{
+  const c=swapItem(i,v),tag=incoming?'div':'button'
+  return `<${tag} class="trade-chip${c.k==='宝'?' clue-chip':''}" data-index="${v}" title="${swapLabel(i,v)}">
+    ${icon(c.k)}<span>${c.n}</span><small>×${c.q}</small>${c.k==='宝'?'<em>线索</em>':''}</${tag}>`
+ }
+ const column=i=>{
+  const p=s.p[i]
+  const choices=incoming?[items[i]]:[...(p.f>0?[-1]:[]),...p.bag.keys()]
+  return `<section class="trade-col" data-seat="${i}">
+   <div class="trade-person">${portrait(p.r)}<div><strong>${name(p)}</strong><small>${playerName(i)} · ${p.f} 粮</small></div></div>
+   <div class="trade-label">${incoming?(i===Net.seat?'你将交出':'对方交出'):'选择交出物资'}</div>
+   <div class="trade-items">${choices.map(v=>token(i,v)).join('')||'<span class="trade-empty">暂无可交换物资</span>'}</div>
+  </section>`
+ }
+ const arrow='<svg class="trade-arrow" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#6e4929" stroke="#d9ab61"/><circle cx="18" cy="18" r="14.5" fill="none" stroke="#b58a53"/><path d="M9 14h18l-5-5M27 22H9l5 5" stroke="#ffe2a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+ modal.className='setup-modal trade-modal'+(incoming?' trade-review':'')
+ modal.innerHTML=`<header class="setup-head"><strong>${icon('星')}${incoming?'交换提案':'一物换一物'}</strong>
+ <button aria-label="关闭" onclick="closeM()">×</button></header>
+ <div class="setup-body"><div class="trade-board">${column(order[0])}${arrow}${column(order[1])}</div>
+ <div class="trade-preview" aria-live="polite"></div>
+ ${Net.active&&!ws?'<div class="setup-note">接力交换立即生效，请先与搭档商定。</div>':''}
+ <div class="setup-actions"><button id="tradeCancel">${incoming?'拒绝':'取消'}</button>
+ <button id="tradeSubmit" class="gold">${incoming?'同意交换':ws?'发起交换':'确认交换'}</button></div></div>`
+ const chips=modal.querySelectorAll('button.trade-chip')
+ function update(){
+  for(const b of chips){
+   const chosen=items[+b.closest('.trade-col').dataset.seat]===+b.dataset.index
+   b.classList.toggle('selected',chosen)
+   b.setAttribute('aria-pressed',chosen)
+  }
+  modal.querySelector('.trade-preview').innerHTML=swapPreview(items)
+  $('tradeSubmit').disabled=!validSwap(items)
+ }
+ for(const b of chips)b.onclick=()=>{
+  const i=+b.closest('.trade-col').dataset.seat,v=+b.dataset.index
+  items[i]=items[i]===v?null:v
+  update()
+ }
+ $('tradeCancel').onclick=()=>incoming?Net.act('answer',false):closeM()
+ $('tradeSubmit').onclick=()=>{
+  if(!validSwap(items))return update()
+  if(incoming)return Net.act('answer',true)
+  if(Net.active)return Net.act('trade_req',items)
+  executeSwap(items);closeM();render()
+ }
+ update()
+ modal.showModal()
+ modal.querySelector('.setup-body').scrollTop=0
+}
 function executeSwap(a){
 let items=a.map((v,i)=>v<0?(s.p[i].f--,null):s.p[i].bag.splice(v,1)[0]);items.forEach((c,i)=>c?s.p[1-i].bag.push(c):s.p[1-i].f++);note('交换成功');for(let p of s.p)if(clues(p)>=3)end(name(p)+' 独吞宝藏 · 单独获胜')}
 function ideaCost(){return solo()&&inCamp()&&s.freeIdeaDay!==s.day?0:1}
@@ -608,8 +823,7 @@ const Voyage={
   this.picks=[s.p[0].r,s.p[1]?.r??(s.p[0].r+1)%4]
   this.events=false
   const modal=$('modal')
-  modal.classList.remove('lobby-modal')
-  modal.classList.add('setup-modal')
+  modal.className='setup-modal'
   const tile=(name,badge,caption)=>`<div class="setup-card-title">${name}<em>${badge}</em></div><small>${caption}</small>`
   modal.innerHTML=`<header class="setup-head"><strong><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" fill="none"/><path d="M12 0l2 9 7-6-6 7 9 2-9 2 6 7-7-6-2 9-2-9-7 6 6-7-9-2 9-2-6-7 7 6Z"/><circle cx="12" cy="12" r="1.6" fill="#382119"/></svg>${relay?'回合接力':'新航程'}</strong>
    <button aria-label="关闭" onclick="closeM()">×</button></header>
@@ -732,17 +946,91 @@ const criteria=['6 天内造船','单局建造 5 座营地设施','集齐 3 条�
 function badges(){
  return '<p>孤岛求生通关印章</p>'+roles.map((r,i)=>'<span class="stamp '+(meta.stamps.includes(i)?'lit':'')+'">'+r+'</span>').join('')+awards.map((a,i)=>'<div class="line">'+(meta.badges.includes(i)?'已获得':'未获得')+'　<b>'+a+'</b>　'+criteria[i]+'</div>').join('')
 }
-function finale(){
- const idx=['扬帆远航','秘宝现世','饥寒交迫','海啸吞岛'].indexOf(s.result)
- let sky=['#408396','#170f21','#273340','#381f32'][idx],light=['#ffe4a2','#a85b26','#87989c','#d66143'][idx]
- let art=[
- '<circle cx="307" cy="81" r="48" fill="#fff9cc"/><path fill="#176572" d="M0 97H480V170H0Z"/><path stroke="#ffc77d" stroke-width="3" d="M250 100h110m-80 6h56m-72 7h82m-56 10h64m-88 10h77m-81 10h103"/><path fill="#2b2728" d="M81 105H241L211 130H116ZM163 104V11H166V104Z"/><path fill="#fff2c9" d="M157 23Q143 74 95 97H157ZM172 33Q214 57 220 96H172Z"/><path fill="#963329" d="M166 11l36 6-36 7Z"/><path d="M340 31l13 6 14-7m9 16 12 5 10-7" stroke="#483126" fill="none"/>',
- '<path fill="#1c151a" d="M0 0H480V170H0ZM71 137L120 53 154 41 178 62 198 15 280 10 326 35 346 85 369 59 405 144Z" fill-rule="evenodd"/><path stroke="#6e3824" stroke-width="8" d="M115 138L137 84M359 138L338 84"/><path fill="#fff4a2" d="M137 95Q114 72 145 46Q135 69 151 76L143 95ZM336 95Q314 72 341 46Q331 69 351 76L343 95Z"/><path fill="#633419" stroke="#f9bb49" stroke-width="5" d="M183 135V90H298V135ZM183 85Q167 31 239 35Q311 31 298 85Z"/><ellipse fill="#ffe682" cx="240" cy="86" rx="59" ry="9"/><path fill="#ffe088" d="M230 91H250V111H230Z"/>'+repeat(20,i=>'<circle cx="'+(173+i*39%137)+'" cy="'+(24+i*17%57)+'" r="2" fill="#ffed96"/>'),
- '<circle cx="321" cy="45" r="25" fill="#d2d3be"/><path fill="#33434a" d="M0 111L64 78 160 100 243 63 351 95 426 74 480 85V170H0Z"/><path fill="#14232a" d="M0 119L480 104V170H0ZM47 125L132 34 173 126ZM133 34L223 61 263 118 176 126Z"/><path fill="#685449" d="M95 125L133 55 150 125Z"/><path stroke="#665750" stroke-width="8" d="M269 128L345 146M268 146L343 128"/><path fill="none" stroke="#c2c4c285" stroke-width="4" d="M305 132Q335 100 305 85T316 26"/>',
- '<path fill="#261d26" d="M0 105L256 127V137H0ZM35 107V165H50V107ZM160 115V170H176V115Z"/><path fill="#0b3348" stroke="#c1ebed" stroke-width="6" d="M-8 152Q187 171 245 78Q345 -42 465 53Q337 14 386 96L497 115V185H-8Z"/><path fill="none" stroke="#659eab" stroke-width="5" d="M180 165Q266 134 307 65T426 33M290 180Q323 144 335 89T407 39M415 153Q332 82 390 53"/>'+repeat(29,i=>'<circle cx="'+(243+i*103%219)+'" cy="'+(9+i*11%57)+'" r="'+(1+i%4)+'" fill="#e1f3fa"/>')
- ][idx]
- let win=idx<2
- pop(`<svg class="ending" viewBox="0 0 480 166"><defs><linearGradient id="endSky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs><rect width="480" height="166" fill="url(#endSky)"/>${art}</svg><div class="result-face">${portrait(P().r)}<h2>${s.result}</h2></div><p>${['你升起船帆，在晨光中驶离孤岛。','三条线索指向遗迹深处。石门开启，秘道通向海湾之外。','口粮耗尽，营地里的最后一点火光熄灭了。','第十二夜，巨浪越过栈桥，淹没了营地。'][idx]}</p><p>生存 ${s.day} 天　翻牌 ${s.draws} 张　建造 ${s.base.length+P().gear.length} 项　线索 ${clues(P())}/3</p><p>本局新成就　${s.unlocks.map(i=>awards[i]).join('、')||'暂无'}</p><span class="stamp ${meta.stamps.includes(P().r)?'lit':''}">${name(P())} · ${s.newStamp?'新印章':meta.stamps.includes(P().r)?'已通关':'未通关'}</span><nav>${btn('再来一局','setup()',false,'gold')}</nav>`)
+function endingArt(idx){
+ const palette=[['#87536c','#ffac5d','#feefb2','#20747b'],['#150f23','#482235','#ed9a36','#32212b'],['#08192c','#193c58','#628390','#183943'],['#08192c','#1c4e60','#86b6b9','#0c465e']][idx]
+ const [top,mid,light,sea]=palette
+ const dots=(count,tint)=>repeat(count,i=>`<circle fill="${tint}" cx="${(i*139+31)%500}" cy="${(i*i*11+13)%99}" r="${.4+i%3*.4}" opacity="${.32+i%5*.13}"/>`)
+ const palms=`<g id="islandPalm" fill="currentColor"><path d="M0 0Q-1-31-20-55Q6-37 6 0Z"/><path d="M-17-51Q-48-64-58-38Q-40-49-17-51Q-42-81-55-61Q-38-64-17-51Q-30-85-8-82Q-18-63-17-51Q9-77 20-56Q-2-60-17-51Q12-55 18-33Q-1-47-17-51Q-38-50-38-22Q-29-43-17-51Z"/></g>`
+ const island='<path d="M-10 89Q57 60 103 95L145 113L169 124H-10Z"/><use href="#islandPalm" transform="translate(65 96) scale(1.12)"/><use href="#islandPalm" transform="translate(84 104) scale(-.72 .72)"/>'
+ const shimmer=repeat(62,i=>`<path opacity="${.12+(i%4)*.1}" d="M${(i*89)%510-10} ${85+(i*23)%53}h${6+(i*7)%35}"/>`)
+ const torch='<path d="M-3 33L-6 0H6L3 33" fill="#7e4220"/><path fill="#e3903b" d="M-8-7H8V2H-8Z"/><circle r="55" fill="url(#firelight)"/><path fill="#ffad2c" d="M-5-5Q-19-20 0-40Q-4-25 6-22L8-30Q19-10 4-5Z"/><path fill="#fff3a7" d="M-3-5Q-8-10-1-26Q0-16 5-14L3-6Z"/>'
+ const scenes=[
+ `<circle cx="312" cy="67" r="140" fill="url(#firelight)"/>
+ <g fill="#fff2b1" opacity=".24">${repeat(13,i=>'<path d="M312 66L300 -185H355Z" transform="rotate('+(i*14-80)+' 312 66)"/>')}</g>
+ <path d="M0 48Q66 24 99 44L164 54H0M500 28Q448 14 424 32L367 39H500" fill="#ffc383" opacity=".77"/>
+ <circle cx="312" cy="70" r="30" fill="#fff7c6"/>
+ <path fill="#9e6060" d="M0 84L42 49L103 72L127 69L153 83M500 84L466 53L440 56L407 71L380 82Z"/>
+ <path fill="url(#tideSea)" d="M0 81H500V145H0Z"/><g stroke="#fff3c0">${shimmer}</g>
+ <g stroke="#ffda80" stroke-width="2.5" stroke-linecap="round">${repeat(16,i=>'<path d="M'+(281+i*7%29)+' '+(82+i*3.4)+'h'+(56-i*2.5)+'"/>')}</g>
+ <path d="M142 98Q201 107 269 96L249 113H163Z" fill="#321f26"/><path d="M150 101Q209 110 261 99" fill="none" stroke="#b97939" stroke-width="3"/>
+ <path d="M200 103V13M145 99L199 25L267 97M161 101L201 36" fill="none" stroke="#462327" stroke-width="2"/>
+ <path d="M204 26Q248 46 254 91Q228 82 204 95Z" fill="#fff7cd"/><path d="M195 34Q189 69 150 92Q172 86 195 94Z" fill="#ffdd99"/>
+ <path d="M212 33Q234 61 233 88M195 42Q184 75 168 89" stroke="#b47445" opacity=".5" fill="none"/>
+ <path fill="#a5362c" d="M201 13q15-6 30 2l-30 7Z"/><path stroke="#503336" fill="none" stroke-width="2" d="M357 21q9-3 14 4 5-9 14-8m-48 18q6-3 10 2 5-6 11-5M98 22q10-3 15 4 5-8 13-6"/>
+ <path fill="#132732" d="M0 98L49 118L117 130L161 140H0ZM500 79L474 86L428 123L373 140H500Z"/>`,
+ `<circle cx="250" cy="77" r="141" fill="url(#firelight)"/><path fill="#24192a" d="M0 0H500V140H0ZM88 121L146 65L161 13L201 30L233 11L273 21L319 7L352 57L415 126Z" fill-rule="evenodd"/>
+ <path fill="#100e1d" d="M0 0H159L115 47L98 90L122 106L43 140H0ZM500 0H326L363 36L399 57L384 94L446 140H500Z"/>
+ <path d="M0 127L137 101L220 127L362 101L500 116V142H0" fill="#31202a"/>
+ <g transform="translate(131 81) rotate(-12)">${torch}</g><g transform="translate(369 81) rotate(12)">${torch}</g>
+ <path d="M192 81L187 45Q250 15 313 45L308 81Z" fill="#83451f" stroke="#eba848" stroke-width="4"/>
+ <path d="M200 74L198 51Q250 27 302 51L300 74Z" fill="#32191d" stroke="#d98034" stroke-width="2"/>
+ <circle cx="250" cy="73" r="81" fill="url(#firelight)"/>
+ <path d="M192 79H308L301 121H199Z" fill="#69331b" stroke="#f7bb46" stroke-width="4"/><path d="M210 79V120M290 79V120" stroke="#cb792e" stroke-width="8"/>
+ <path fill="#ffdf76" d="M240 83H260V101H240Z"/><circle cx="250" cy="91" r="3" fill="#483125"/>
+ ${repeat(45,i=>'<ellipse cx="'+(196+i*37%108)+'" cy="'+(76-i*i%14)+'" rx="6" ry="3" stroke="#f0a839" fill="#ffed8c"/>')}
+ <g transform="translate(250 39)" stroke="#ffe595" fill="none"><circle r="17"/><circle r="13"/><path d="M0-24L4-4L22 0L4 4L0 22L-4 4L-22 0L-4-4Z" fill="#fff5c7"/></g>${dots(37,'#ffe198')}`,
+ `${dots(48,'#e8f7ff')}<circle cx="303" cy="42" r="71" fill="url(#moonlight)"/><circle cx="303" cy="42" r="20" fill="#d4e5de"/>
+ <path d="M0 85L112 61L170 83L227 69L266 84L409 56L500 78V144H0Z" fill="#193348"/>
+ <path fill="url(#tideSea)" d="M0 86H500V145H0Z"/><g stroke="#a6cfe5">${shimmer}</g>
+ <g fill="#071820" color="#071820">${island}<g transform="translate(500 15) scale(-.95 .95)">${island}</g>
+ <path d="M0 99Q153 78 279 113T500 95V140H0Z"/>
+ <path d="M109 108L169 40L232 108Z" fill="#102431" stroke="#304557"/><path d="M169 40L147 105H111Z" fill="#3d5054"/><path d="M169 40L158 108H183Z"/></g>
+ <ellipse cx="270" cy="109" rx="43" ry="14" fill="url(#firelight)" opacity=".55"/><path stroke="#3f3030" stroke-linecap="round" stroke-width="7" d="M245 104l51 12m-53-2 51-11"/>
+ <path d="M257 108l11 2m8-3 6-1" stroke="#f57438" stroke-width="2"/><path d="M270 105C252 83 302 85 271 60Q257 44 279 28" stroke="#d2dde3" stroke-width="3" opacity=".32" fill="none"/>`,
+ `<path fill="#112739" d="M0 0H500V28Q450 8 416 18Q370 34 305 12Q269 35 214 25Q163 60 116 37Q73 55 0 44Z"/>
+ <path d="M173 13l-26 32 17-5-30 37 18-29-14 4Z" fill="#c2f0ef" opacity=".75"/>
+ <g fill="#081f2d" color="#081f2d">${island}<path d="M98 104L117 79L140 104ZM82 111H217V118H82Z"/></g>
+ <path fill="url(#tideSea)" d="M0 137C147 137 229 121 271 63C312 4 387 1 424 66C350 21 327 85 405 96L500 66V145H0Z"/>
+ <path fill="#c6e6da" d="M64 134Q215 128 270 59Q314 2 379 17Q423 29 431 79L409 55L410 65Q361 31 368 72Q334 49 374 35Q322 22 272 75Q225 119 142 134Z"/>
+ <g fill="none" stroke="#549da4" stroke-width="3">${repeat(9,i=>'<path d="M'+(150+i*33)+' 143Q'+(283+i*5)+' 84 '+(297+i*6)+' 59T388 36"/>')}</g>
+ ${repeat(58,i=>'<circle cx="'+(252+i*91%189)+'" cy="'+(8+i*43%55)+'" r="'+(i%3+1)+'" fill="#d8ffff" opacity=".72"/>')}
+ <path d="M0 141Q80 97 143 130T287 116T437 116L500 94V141Z" fill="#052438"/>`
+ ]
+ return `<svg class="ending-hero" viewBox="0 0 500 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+ <linearGradient id="endSky" x2="0" y2="1"><stop stop-color="${top}"/><stop offset=".45" stop-color="${mid}"/><stop offset=".7" stop-color="${light}"/></linearGradient>
+ <linearGradient id="tideSea" x2="0" y2="1"><stop stop-color="${sea}"/><stop offset="1" stop-color="#082433"/></linearGradient>
+ <linearGradient id="fadeEnd" x2="0" y2="1"><stop offset=".67" stop-color="#332317" stop-opacity="0"/><stop offset="1" stop-color="#332317"/></linearGradient>
+ <radialGradient id="firelight"><stop stop-color="#ffef9c"/><stop offset=".45" stop-color="#ffb437" stop-opacity=".63"/><stop offset="1" stop-color="#ff9733" stop-opacity="0"/></radialGradient>
+ <radialGradient id="moonlight"><stop stop-color="#c6f2ee" stop-opacity=".7"/><stop offset="1" stop-color="#cfedff" stop-opacity="0"/></radialGradient>${palms}</defs>
+ <rect width="500" height="140" fill="url(#endSky)"/>${scenes[idx]}<rect width="500" height="140" fill="url(#fadeEnd)"/></svg>`
+}
+function setEnding(ended){
+ const layer=$('finalScreen')
+ document.body.classList.toggle('finished',ended)
+ document.querySelector('.game-shell').inert=ended
+ layer.hidden=!ended
+ if(!ended){layer.innerHTML='';return}
+ const treasure=/秘宝|宝藏/.test(s.result)
+ const idx=treasure?1:/扬帆|成功离岛|独自离岛/.test(s.result)?0:/海啸/.test(s.result)?3:2
+ const win=idx<2
+ const score=win?(treasure||s.day<=6?'S':s.day<=9?'A':'B'):'—'
+ const badge=treasure?'✦ 秘宝真结局 ✦':win?'✦ 胜利结局 ✦':'航程中断'
+ const cast=s.p.map(p=>`<div class="survivor${p.alive?'':' lost'}">${portrait(p.r)}${p.alive?'':'<em>已出局</em>'}<span>${name(p)} · 剩 ${p.f} 粮</span></div>`).join('<span class="cast-compass">'+icon('星')+'</span>')
+ const stats=[['存活天数','第 '+s.day+' 天'],['建成营地',s.base.filter(i=>i!==7).length+' 座'],['收集线索',s.p.reduce((n,p)=>n+clues(p),0)+' 张'],['本次评级',score]]
+ const stamps=(s.newStamp?['新印章 · '+name(P())]:[]).concat((s.unlocks||[]).map(i=>awards[i]))
+ const cloud=Net.active&&Net.mode==='ws'
+ const relay=Net.active&&Net.mode==='relay'
+ const actions=cloud?'':relay?btn('复制结局链接','Relay.copy(false)',false,'gold')+btn('退出接力','Net.leave()'):btn('再来一局','setup()',false,'gold')+btn('查看本局日志','historyLog()')
+ const sparks=win?repeat(22,i=>`<i style="left:${(i*61)%100}%;animation-delay:-${i*1.33}s;animation-duration:${6+i%9}s"></i>`):''
+ layer.className=win?'victorious':'defeated'
+ layer.innerHTML=`<div class="embers" aria-hidden="true">${sparks}</div><section class="ending-card" aria-labelledby="endingTitle">
+  ${endingArt(idx)}<div class="ending-badge">${badge}</div><h2 id="endingTitle">${s.result}</h2>
+  <div class="ending-cast${solo()?' solo-cast':''}">${cast}</div>
+  <div class="ending-stats">${stats.map(([key,value],i)=>'<div><small>'+key+'</small><strong class="'+(i===3&&win?'rank':'')+'">'+value+'</strong></div>').join('')}</div>
+  ${stamps.length?'<div class="end-awards">'+stamps.map(a=>'<span>✦ '+a+'</span>').join('')+'</div>':''}
+  <div class="ending-actions${cloud?' rematch-actions':''}">${actions}</div>
+ </section>`
 }
 function atmosphere(){
  let one=solo(),day=s.day,t=one?(day<4?1:day<7?2:day<10?3:day<12?4:5):0
@@ -975,8 +1263,7 @@ function craftIssue(p){
 }
 function craftEntry(p){
  const issue=craftIssue(p)
- return '<button id="artisanButton" class="mini" onclick="workshop()" '+(issue?'disabled':'')+'>工匠转换 · '+(solo()?'免费':'1 粮')+'</button>'+
- (issue?'<small class="craft-issue">'+issue+'</small>':'')
+ return '<button id="artisanButton" class="mini" title="'+(issue||'转换 1 单位材料')+'" onclick="workshop()" '+(issue?'disabled':'')+'>工匠转换 · '+(solo()?'免费':'1 粮')+'</button>'
 }
 function workshop(){
  const p=activeArtisan()
@@ -1046,42 +1333,68 @@ $('day').innerHTML=icon(s.night?'星':ishine())+'第 '+s.day+' 天 · '+(s.night
 function ishine(){return ['晴','雾','雨'][s.w]||'晴'}
 atmosphere();$('crew').innerHTML=solo()?profile():s.p.map(plate).join('')
 showBuilt();blueprint();camp(ph)
-let deck='<div class="deck">'+icon('书')+'牌堆 '+s.round+(solo()?' 轮':'/3')+'<br>余 '+s.deck.length+' 张</div>'
-if(ph=='事件'){h='偶数日清晨 · '+events[s.day/2-1][0];actions=btn('查看事件','eventDialog()',false,'gold')}
-if(ph=='天气'){h=wheel+deck+weatherLegend();actions=btn('转动转盘，决定天气','spin()',false,'gold')}
-if(['搜寻','捕猎'].includes(ph)){
-let percent=limit()?100*sum()/limit():100
-h='<div class="search">'+row('<b>探索 '+sum()+' / '+limit()+'</b>','<small>牌堆 '+s.round+(solo()?' 轮':'/3')+' · 余 '+s.deck.length+' 张</small>')+'<div class="bar"><div class="'+(percent>=90?'danger':percent>=65?'hot':'')+'" style="width:'+Math.min(100,percent)+'%"></div></div>'+riskLine()+(s.meat?'猎物 +'+s.meat+' 粮　':'')+(percent>=90?'谨慎翻牌，超限将失去本次收获':'翻牌寻找物资，收队保留收获')+'<div class="cards">'+s.hand.map((c,i)=>'<div class="find" style="transform:rotate('+(i%3-1)*4+'deg)"><small>'+c.v+' 点 · '+({食:'食物',兽:'野兽',宝:'线索'}[c.k]||'物资')+'</small>'+icon(c.k)+label(c)+'</div>').join('')+'</div></div>'
-if(ph=='捕猎'){let beast=s.hand.at(-1);h=wheel+deck+'<div class="hint">'+beast.n+' · 捕猎须 &gt; '+beast.v+'　加成 +'+huntBonus(p)+'　成功 +'+reward(beast)+' 粮</div>';actions=(has(p,9)?btn('驱离 −1 木','repel();render()',!p.bag.some(c=>c.k=='木')):'')+btn('转盘捕猎','spin()',false,'gold')}
-else actions=btn(s.hand.length||s.meat?'收队入袋':'跳过','bankHand()',false,'bank')+btn('翻一张','flipCard()',false,'gold draw')}
-if(ph=='落空'){h='<p>本次收获已弃置。</p>';actions=go('继续','next()')}
-if(ph=='整理'){h='背包已满，点选要丢弃的牌<div class="cards">'+p.bag.map((c,i)=>btn(label(c),'discard('+i+');render()')).join('')+'</div>'}
-if(ph=='交换'){h='双方可一物换一物，也可以直接进入建造。';actions=btn('交换物资','trade()',s.p.some(q=>!q.alive))+go('进入建造','beginBuilding()')}
-if(ph=='营地建造'){
- h=(s.day==12?'最后的出航机会，入夜海啸将至。':'营地已开放。')+' 在点子牌上点击建造。'
- actions=go(s.day==12?'放弃出航，入夜':'扣除口粮，入夜','dusk()')
+const play=$('play')
+play.className='play-panel'+(ph==='捕猎'?' hunt':'')
+setEnding(ph==='结局')
+if(ph==='结局'){
+ play.innerHTML=''
+ Net.panel()
+ return
 }
-else if(ph=='建造'){
- h='绿牌由本人制作，蓝牌可合付。<br>今晚口粮：'+s.p.filter(q=>q.alive).map(q=>name(q)+' '+cost(q)+' 粮').join('、')
- actions=canPass()?btn('结束玩家一建造，轮到玩家二','passBuilding()',false,'gold') : go('扣除口粮，入夜','dusk()')
+const deck='<div class="deck">'+icon('书')+'牌堆 '+s.round+(solo()?' 轮':'/3')+'<br>余 '+s.deck.length+' 张</div>'
+const alive=s.p.filter(q=>q.alive),amounts=alive.map(q=>cost(q))
+const ration=s.w==null||s.night?'':'今晚口粮：'+(new Set(amounts).size>1?alive.map((q,i)=>name(q)+' '+amounts[i]).join(' · '):(alive.length>1?'每人 ':'')+amounts[0]+' 粮')
+const title=(caption,extra='')=>'<div class="phase-heading '+extra+'"><h3>'+caption+'</h3>'+(!Net.active?'<span id="turnNotice">● 你的回合</span>':'')+'</div>'
+const actor=solo()?'':playerName(s.i)+' · '
+const tools=[]
+let heading=ph
+if(ph==='事件'){h='偶数日清晨 · '+events[s.day/2-1][0];actions=btn('查看事件','eventDialog()',false,'gold')}
+if(ph==='天气'||ph==='捕猎'){
+ const hunt=ph==='捕猎'
+ h=(Net.active?title(actor+(hunt?'转盘捕猎':'今日天气'),'wheel-title'):'')+wheel+deck
+ if(hunt){
+  const beast=s.hand.at(-1)
+  h+='<div class="hint">'+beast.n+' · 须 &gt; '+beast.v+' · 捕猎加成 +'+huntBonus(p)+' · 成功 +'+reward(beast)+' 粮'+(ration?'<br>'+ration:'')+'</div>'
+  actions=(has(p,9)?btn('驱离 −1 木','repel();render()',!stock('木')):'')+btn('转盘捕猎','spin()',false,'gold')
+ }else{
+  h+=weatherLegend()
+  actions=btn('转动转盘，决定天气','spin()',false,'gold')
+ }
 }
-if(ph=='独行'){h='搭档已经断粮。幸存者可以继续探索。';actions=btn('结束','end(\'放弃离岛\');render()')+go('独自继续',"s.phase='夜晚'")}
-if(ph=='夜晚'){h='夜探上限 '+limit()+' 点，仅当晚有效。';actions=btn('休息','next();render()')+go('夜探 −'+nightCost()+' 粮','explore()',p.f<nightCost())}
-if(ph=='结局'&&solo()){h='<h2>'+s.result+'</h2>';actions=btn('查看结算','finale()',false,'gold')}
-else if(ph=='结局'){h='<div class="result-face">'+s.p.map(p=>portrait(p.r)).join('')+'</div><h2>'+s.result+'</h2>';actions=btn('再来一局','setup()',false,'gold')}
-const artisan=activeArtisan()
-if(inCamp()&&solo()||artisan){
- const salvageButton=solo()?btn(s.recycled?'拆解已用':'漂流拆解','salvage()',s.recycled):''
- h+='<div class="artisan-tools">'+salvageButton+(artisan?craftEntry(artisan):'')+'</div>'
+if(ph==='搜寻'){
+ const percent=limit()?100*sum()/limit():100
+ heading=actor+(s.night?'夜探':'探索')+' '+sum()+' / '+limit()
+ h='<div class="phase-content"><span>'+(ration||'夜间搜寻')+'</span><small>牌堆 '+s.round+(solo()?' 轮':'/3')+' · 余 '+s.deck.length+' 张</small></div>'+
+  '<div class="bar"><div class="'+(percent>=90?'danger':percent>=65?'hot':'')+'" style="width:'+Math.min(100,percent)+'%"></div></div>'+
+  riskLine()+(s.meat?'猎物 +'+s.meat+' 粮　':'')+
+  '<div class="cards">'+s.hand.map((c,i)=>'<div class="find" style="transform:rotate('+(i%3-1)*4+'deg)"><small>'+c.v+' 点 · '+({食:'食物',兽:'野兽',宝:'线索'}[c.k]||'物资')+'</small>'+icon(c.k)+label(c)+'</div>').join('')+'</div>'
+ actions=btn(s.hand.length||s.meat?'收队入袋':'跳过','bankHand()',false,'bank')+btn('翻一张','flipCard()',false,'gold draw')
 }
-const heading=ph==='建造'?playerName(s.i)+' · 营地建造（'+name(p)+'）':ph
-$('play').className=ph=='捕猎'?'hunt':''
-const showForecast=!s.night&&['搜寻','交换','建造','营地建造'].includes(ph)
-const reminder=s.w!=null&&!s.night&&['搜寻','捕猎','整理','交换','落空','营地建造'].includes(ph)?
- '<div class="ration">今晚口粮 · '+weather[s.w]+' '+(solo()?'':'每人 ')+cost(p)+' 粮</div>':''
-$('play').innerHTML=(showForecast?weatherLegend():'')+(['天气','搜寻','捕猎'].includes(ph)?h:'<div class="panel"><h3>'+heading+'</h3>'+h+'</div>')+reminder+'<nav>'+actions+'</nav>'
+if(ph==='落空'){h='本次收获已弃置。'+ration;actions=go('继续','next()')}
+if(ph==='整理'){h='背包已满，点选要丢弃的牌。'+ration+'<div class="cards">'+p.bag.map((c,i)=>btn(label(c),'discard('+i+');render()')).join('')+'</div>'}
+if(ph==='交换'||inCamp()){
+ heading=actor+(ph==='交换'?'交换物资':'营地建造')+'（'+name(p)+'）'
+ h=ration
+ if(ph==='交换'){
+  tools.push(btn('交换物资','trade()',alive.length<2,'trade-open'))
+  actions=go('进入建造','beginBuilding()')
+ }else{
+  if(solo())tools.push(btn(s.recycled?'拆解已用':'漂流拆解','salvage()',s.recycled))
+  actions=canPass()?btn('结束玩家一建造，轮到玩家二','passBuilding()',false,'gold'):go(solo()&&s.day===12?'放弃出航，入夜':'扣除口粮，入夜','dusk()')
+ }
+ const artisan=activeArtisan()
+ if(artisan)tools.push(craftEntry(artisan))
+}
+if(ph==='独行'){h='搭档已经断粮。幸存者可以继续探索。';actions=btn('结束',"end('放弃离岛');render()")+go('独自继续',"s.phase='夜晚'")}
+if(ph==='夜晚'){h='夜探上限 '+limit()+' 点，仅当晚有效。';actions=btn('休息','next();render()')+go('夜探 −'+nightCost()+' 粮','explore()',p.f<nightCost())}
+const forecast=!s.night&&['搜寻','交换','建造','营地建造'].includes(ph)?weatherLegend():''
+if(!['天气','捕猎'].includes(ph)){
+ const content=ph==='搜寻'?h:'<div class="phase-content"><span>'+h+'</span>'+(tools.length?'<div class="phase-tools">'+tools.join('')+'</div>':'')+'</div>'
+ h='<div class="panel'+(ph==='搜寻'?' search':'')+'">'+title(heading)+content+'</div>'
+}
+play.innerHTML=forecast+h+'<nav>'+actions+'</nav>'
 Net.panel()
-if(!$('modal').open&&solo()){if(ph=='事件')eventDialog();if(ph=='结局')finale()}
+if(!$('modal').open&&solo()&&ph==='事件')eventDialog()
 }
 function lobbyMarkup(net,lobby){
  const me=net.seat,other=1-me,choices=lobby?.roles||s.p.map(p=>p.r)
@@ -1346,9 +1659,9 @@ const Net = {
  ending(){
   const host=this.seat===0
   const label=host?'回到候船室（再来一把）':this.rematch?'已申请 · 等待房主开新局':'申请再来一局'
-  const nav=$('play').querySelector('nav')
+  const nav=$('finalScreen').querySelector('.ending-actions')
   if(!nav)return
-  nav.className='rematch-actions'
+  nav.className='ending-actions rematch-actions'
   nav.innerHTML=(host&&this.rematch?'<strong>搭档想再来一局</strong>':'')+
     btn(label,'Net.again()',!this.connected||this.pending||(!host&&this.rematch),'gold')+btn('退出房间','Net.leave()')
  },
@@ -1413,8 +1726,7 @@ const Net = {
   if(s.proposal&&s.proposal.from!==this.seat)return this.confirm()
   const modal=$('modal')
   const scroll=modal.querySelector('.lobby-body')?.scrollTop||0
-  modal.classList.remove('setup-modal')
-  modal.classList.add('lobby-modal')
+  modal.className='lobby-modal'
   modal.innerHTML=lobbyMarkup(this,s.lobby)
   if(!modal.open)modal.showModal()
   modal.querySelector('.lobby-body').scrollTop=scroll
@@ -1435,16 +1747,20 @@ const Net = {
   const locked=!this.synced||!this.ready||this.pending||busy||s.lobby||s.proposal||s.i!==this.seat
   if(locked)document.querySelectorAll('#play button,#shop button').forEach(b=>b.disabled=true)
   $('turnNotice')?.remove()
-  let msg=!this.synced?'正在获取进度':!this.ready?'等待搭档连接':s.lobby?'进入房间选角':s.proposal?'等待确认':s.i!==this.seat?'等待对方（'+name(P())+'）操作…':''
-  if(s.phase==='交换'&&this.ready&&s.p[this.seat]===activeArtisan()&&!s.proposal)msg='交换阶段 · 可使用工匠转换'
-  if(msg&&s.phase!=='结局'){
-   const div=document.createElement('div')
-   div.id='turnNotice'
-   div.textContent='● '+msg
-   $('play').prepend(div)
+  const msg=!this.synced?'正在获取进度':!this.ready?'等待搭档连接':s.proposal?'等待确认':s.i!==this.seat?'等待对方操作…':'你的回合'
+  const header=$('play').querySelector('.phase-heading')
+  if(header&&s.phase!=='结局'){
+   const badge=document.createElement('span')
+   badge.id='turnNotice'
+   badge.textContent='● '+msg
+   header.append(badge)
+  }
+  if(this.synced&&s.phase==='结局'){
+   if(this.mode==='ws')this.ending()
+   return
   }
   if(this.mode==='relay')Relay.panel()
-  if(this.synced&&this.mode==='ws'&&s.phase==='结局')this.ending()
+
   if(this.synced&&this.ready&&!busy&&!this.pending&&!s.proposal&&$('artisanButton')){
    $('artisanButton').disabled=!!craftIssue(activeArtisan())
   }
@@ -1455,16 +1771,15 @@ const Net = {
    $('play').innerHTML='<div class="panel"><h3>线上联机</h3><p>等待双方准备</p></div>'
   }else{
    const nav=$('play').querySelector('nav')
-   if(this.mode==='ws'&&s.phase==='结局')return this.ui()
+   if(s.phase==='结局')return this.ui()
    const actions={
     '天气':['spin'],'搜寻':['collect','flip'],'捕猎':has(P(),9)?['repel','spin']:['spin'],
-    '落空':['next'],'交换':['trade','begin'],'建造':[canPass()?'pass':'dusk'],
-    '夜晚':['rest','explore'],'独行':['quit','continue'],'结局':['leave']
+    '落空':['next'],'交换':['begin'],'建造':[canPass()?'pass':'dusk'],
+    '夜晚':['rest','explore'],'独行':['quit','continue']
    }
    nav.querySelectorAll('button').forEach((b,i)=>{
     const action=actions[s.phase]?.[i]
-    b.onclick=()=>action==='trade'?trade():action==='leave'?this.leave():this.act(action)
-    if(action==='leave')b.textContent='退出房间'
+    b.onclick=()=>this.act(action)
    })
    if(s.phase==='整理')$('play').querySelectorAll('.cards button').forEach((b,i)=>b.onclick=()=>this.act('discard',i))
   }
@@ -1527,7 +1842,7 @@ const Net = {
   this.rev=m.rev
   checkpoint()
   wheelAngle=s.angle||0
-  if(old.lobby||old.proposal||s.proposal||s.lobby||$('craftDialog')&&$('modal').open)closeM()
+  if(old.lobby||old.proposal||s.proposal||s.lobby||s.phase==='结局'||$('modal').classList.contains('trade-modal')||$('craftDialog')&&$('modal').open)closeM()
   settle()
   if(s.lobby)this.room()
   if(s.proposal&&s.proposal.from!==this.seat)this.confirm()
@@ -1565,10 +1880,10 @@ const Net = {
  },
  confirm(){
   const req=s.proposal
-  const build=req.type==='coop_build_req'
-  const what=build?'合建':'交换'
+  if(req.type==='trade_req')return trade(true)
+  const what='合建'
   let detail
-  if(build){
+  {
    const after=pay(req.id,req.from)
    const before=s.p[this.seat],me=after[this.seat]
    const used=Object.keys(materials).map(k=>{
@@ -1578,7 +1893,7 @@ const Net = {
    }).filter(Boolean)
    if(before.f>me.f)used.push('粮 ×'+(before.f-me.f))
    detail=ideas[req.id][0]+' · '+ideas[req.id][3]+'<p>你将支付：'+(used.join('、')||'无需支付')+'</p>'
-  }else detail=req.items.map((v,i)=>name(s.p[i])+' 交出 '+(v===-1?'食物 ×1':label(s.p[i].bag[v]))).join('<br>')
+  }
   pop('<h2>'+what+'提案</h2><p>'+detail+'</p><nav>'+btn('拒绝',"Net.act('answer',false)")+btn('同意'+what,"Net.act('answer',true)",false,'gold')+'</nav>')
  },
  async animate(fx,socket){
@@ -1607,12 +1922,7 @@ function safeState(state){
   state.plans.every(Number.isInteger)&&state.base.every(Number.isInteger)&&
   (!state.lobby||state.lobby.roles.every(Number.isInteger))
 }
-function validSwap(items){
- return Array.isArray(items)&&items.length===2&&!items.every(i=>i===-1)&&items.every((v,i)=>{
-  const p=s.p[i]
-  return p.alive&&Number.isInteger(v)&&(v===-1?p.f>0&&p.bag.length<cap(p):v>=0&&v<p.bag.length)
- })
-}
+function validSwap(items){return !swapProblem(items)}
 function applyOnline(seat,action,data){
  if(s.lobby){
   const lobby=s.lobby
